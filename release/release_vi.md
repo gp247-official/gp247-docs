@@ -4,14 +4,14 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.12.0** (2026-11-26).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.13.0** (2026-11-29).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
 
 | Package | Tối thiểu khuyến nghị | Mới nhất |
 | --- | --- | --- |
-| gp247/core | **3.16.0** | 3.19.0 |
+| gp247/core | **3.20.5** | 3.20.5 |
 | gp247/front | **3.11.0** | 3.15.0 |
 | gp247/shop | **3.12.0** | 3.16.0 |
 | gp247/mcp | **2.0.1** | 2.1.1 |
@@ -36,10 +36,10 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
   `composer require … -W` và `php artisan gp247:update` — xem [Nâng cấp lên dòng 3.x](../install-upgrade/upgrade_vi.md).
 
 ## Điểm mới nổi bật
+- **Màn sao lưu gọn hơn** — mỗi mục cài đặt một dòng tóm tắt, bảng tiến độ ghi các bước *(S-Cart 3.13)*
+- **Hoàn tác phục hồi an toàn hơn** — xem trước những gì sẽ quay lại, gõ mã xác nhận *(S-Cart 3.13)*
+- **Báo lỗi qua Slack, Google Chat** — lỗi của site gửi thẳng tới nhóm chat của bạn *(S-Cart 3.13)*
 - **Dữ liệu của tôi** — khách tự tải bản sao dữ liệu và tự xoá tài khoản, có thời gian chờ để đổi ý *(S-Cart 3.12)*
-- **Yêu cầu dữ liệu cá nhân** — xử lý mọi yêu cầu xem, xoá dữ liệu của khách trên một màn, có hạn xử lý *(S-Cart 3.12)*
-- **Hạn lưu giữ dữ liệu** — tự dọn dữ liệu cũ theo số ngày bạn đặt, không cần cron *(S-Cart 3.12)*
-- **Chọn tỉnh, phường từ danh sách** — gõ để tìm, tra theo mã bưu chính khi có plugin địa chỉ *(S-Cart 3.12)*
 
 ## Cập nhật thế nào
 **Bước 1 —** Sao lưu cơ sở dữ liệu và thư mục site.
@@ -62,6 +62,31 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.13.0 — 2026-11-29
+**Sao lưu dễ theo dõi hơn; báo lỗi của site gửi thẳng tới Slack, Google Chat.**
+
+**✨ Mới**
+- **Màn sao lưu gọn hơn** — cài đặt chia theo mục, mỗi mục một dòng tóm tắt; bảng tiến độ ghi các bước và kết quả lần chạy cuối
+  ([tài liệu](../backup/backup-and-restore_vi.md))
+- **Hoàn tác phục hồi an toàn hơn** — xem trước bảng và số bản ghi sẽ quay lại, gõ mã xác nhận, tự sao lưu các bảng trước khi hoàn tác
+  ([tài liệu](../backup/restore-guide_vi.md))
+- **Báo lỗi qua Slack, Google Chat** — màn Webhook gửi lỗi của site tới Slack, Google Chat hoặc dịch vụ nhận `{"text"}` (Mattermost,
+  Discord…) ([tài liệu](../system/error-reporting_vi.md))
+- **Cho lập trình viên:** form cấu hình có ghi chú, ví dụ dưới từng ô và nút xoá giá trị bí mật đã lưu; bộ xử lý source map của Livewire
+  ghi đè được từ `app/GP247/`
+
+**🛡️ Thư viện bên thứ ba:** Symfony (routing, http-kernel, mailer) — [xem chi tiết](#thư-viện-bên-thứ-ba). **Nên cập nhật ngay.**
+
+**🔧 Cải thiện:** file sao lưu mang vào nay báo rõ site chưa đổi gì và gợi ý phục hồi từ nó; tải file sao lưu lên có ô mật khẩu riêng;
+xoá, kiểm lại bản sao lưu mở hộp thoại ghi rõ bản nào
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update` rồi `php artisan gp247:update`
+- *(Đang nhận báo lỗi qua Chatwork)* Chatwork không còn được hỗ trợ — chuyển sang Slack, Google Chat hoặc webhook bên thứ ba ở màn **Webhook**
+- `composer update` kéo symfony/routing, http-kernel, mailer ≥ 7.4.24 — kiểm bằng `composer audit`
+
+<sub>Gồm core 3.20.5 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.13.0)</sub>
 
 ### S-Cart 3.12.0 — 2026-11-26
 **Khách tự tải, tự xoá dữ liệu của mình; địa chỉ chọn từ danh sách.**
@@ -175,30 +200,10 @@ với đường dẫn không còn trang nào (vd lấy từ Nhật ký 404); tra
 
 <sub>Gồm core 3.15.0 · front 3.11.0 · shop 3.12.0 · mcp 2.1.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.9.0)</sub>
 
-### S-Cart 3.8.0 — 2026-11-15
-**Khách sắp xếp sản phẩm theo ý mình; thư viện extension hiện đủ, ghi rõ bản cần core mới.**
-
-**✨ Mới**
-- **Sắp xếp sản phẩm cho khách** — Nổi bật, Mới nhất, Bán chạy, Giá thấp/cao, Tên A–Z; sắp theo giá dùng đúng giá khuyến mãi
-  đang chạy
-- **Thanh lọc sản phẩm gọn hơn** — tìm kiếm và sắp xếp chung một hàng, khoảng giá và thương hiệu một hàng, Enter là lọc giá
-- **Thư viện extension trực tuyến hiện đủ** — extension cần core mới hơn ghi rõ "Cần core X.Y+" thay vì nút Cài; lọc nhóm tính
-  trên cả thư viện
-- **Cho lập trình viên:** dữ liệu mẫu `gp247:shop-sample` dùng bộ ảnh S-Cart thay ảnh ngẫu nhiên
-
-**🔧 Cải thiện:** thẻ `og:image` chỉ dùng ảnh của trang hoặc ảnh chia sẻ của cửa hàng; origin bổ sung của MCP server hoạt động
-trở lại; site cài mới không chạy lại migration cũ ở lần `gp247:update` đầu
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update`
-- Ảnh chia sẻ mẫu `org.jpg` đã bỏ: muốn có ảnh khi chia sẻ link, đặt ảnh của bạn ở **Thông tin website**
-- *(Link cũ có `sort_asc` / `sort_desc`)* nay hiển thị theo thứ tự mặc định do quản trị đặt
-
-<sub>Gồm core 3.14.0 · front 3.9.1 · shop 3.11.1 · mcp 2.0.3 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.8.0)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.8.0](https://github.com/gp247-official/s-cart/releases/tag/3.8.0) | 2026-11-15 | Khách sắp xếp sản phẩm theo ý mình; thư viện extension hiện đủ |
 | [S-Cart 3.7.0](https://github.com/gp247-official/s-cart/releases/tag/3.7.0) | 2026-11-13 | Tên và nội dung hiển thị đúng như bạn gõ — hết `&amp;` |
 | [S-Cart 3.6.1](https://github.com/gp247-official/s-cart/releases/tag/3.6.1) | 2026-11-11 | Sao lưu và phục hồi chắc hơn cho site thật và shared host |
 | [S-Cart 3.6.0](https://github.com/gp247-official/s-cart/releases/tag/3.6.0) | 2026-11-09 | Sao lưu và phục hồi có sẵn trong S-Cart, chạy được cả trên shared host |
@@ -240,15 +245,19 @@ Lỗi của PHP và web server do chính nhà phát hành của chúng vá, khô
 
 ## Thư viện bên thứ ba
 Lỗi của thư viện mà GP247 dùng (Livewire, Symfony…) do chính nhà phát hành thư viện vá; GP247 nâng mức tối thiểu khi cần.
-Mã của GP247 không dùng tính năng bị ảnh hưởng của hai lỗi dưới đây, nhưng plugin bên thứ ba có thể dùng — vẫn nên cập nhật.
+Với lỗi của Livewire và symfony/mime, mã của GP247 không dùng tính năng bị ảnh hưởng, nhưng plugin bên thứ ba có thể dùng — vẫn nên
+cập nhật cả bộ.
 
 | Sự cố | Mức độ | Đã vá ở |
 | --- | --- | --- |
+| **symfony/routing** — URL tạo ra có thể trỏ sang host khác (CVE-2026-133746, CVE-2026-133754) | Chưa công bố | symfony/routing 7.4.24 · 8.1.12 |
+| **symfony/http-kernel** — URL của `asset()` có thể đi theo header chuyển tiếp không tin cậy (CVE-2026-133743) | Chưa công bố | symfony/http-kernel 7.4.24 · 8.1.12 |
+| **symfony/mailer** — mail có thể gửi không mã hoá khi bị chặn giữa đường (CVE-2026-133751, CVE-2026-133755) | Chưa công bố | symfony/mailer 7.4.24 · 8.1.12 |
 | **Livewire** — vượt kiểm tra quyền (GHSA-mhf7-xp6r-6qrc) | Trung bình | livewire/livewire 4.4.8 (core 3.10.2 yêu cầu bản này) |
 | **symfony/mime** — chèn header email (CVE-2026-45070) | Trung bình | symfony/mime 7.4.22 |
 
 **Cần làm gì**
-- **Cập nhật:** `composer update`, rồi kiểm bằng `composer show livewire/livewire symfony/mime`.
+- **Cập nhật:** `composer update`, rồi kiểm bằng `composer show livewire/livewire "symfony/*"`.
 - **Kiểm mọi thư viện cùng lúc:** `composer audit` liệt kê các thư viện trong site đang có lỗi đã công bố.
 
 ## Báo lỗ hổng bảo mật
@@ -257,4 +266,4 @@ trước khi có bản vá.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-26 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-11-29 · ✍️ **Tác giả (Author):** GP247</sub>

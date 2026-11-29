@@ -4,14 +4,14 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.12.0** (2026-11-26).
+and how to update. Latest release: **S-Cart 3.13.0** (2026-11-29).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.16.0** | 3.19.0 |
+| gp247/core | **3.20.5** | 3.20.5 |
 | gp247/front | **3.11.0** | 3.15.0 |
 | gp247/shop | **3.12.0** | 3.16.0 |
 | gp247/mcp | **2.0.1** | 2.1.1 |
@@ -37,10 +37,10 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
   `composer require … -W` and `php artisan gp247:update` — see [Upgrading to the 3.x line](../install-upgrade/upgrade.md).
 
 ## Highlights
+- **Tidier backup screen** — one summary line per settings section, a progress panel with steps *(S-Cart 3.13)*
+- **Safer undo of a restore** — preview what will roll back, type a confirmation code *(S-Cart 3.13)*
+- **Error reports to Slack, Google Chat** — site errors go straight to your team chat *(S-Cart 3.13)*
 - **My data** — customers download a copy of their data and delete their own account, with time to change their mind *(S-Cart 3.12)*
-- **Personal data requests** — handle every request to see or erase a customer's data on one screen, with due dates *(S-Cart 3.12)*
-- **Data retention** — old data is cleaned after the number of days you set, no cron needed *(S-Cart 3.12)*
-- **Province and ward picked from a list** — type to search, look up by postcode with an address plugin *(S-Cart 3.12)*
 
 ## How to update
 **Step 1 —** Back up the database and the site folder.
@@ -63,6 +63,31 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.13.0 — 2026-11-29
+**Easier-to-follow backups; site error reports straight to Slack and Google Chat.**
+
+**✨ New**
+- **Tidier backup screen** — settings split into sections, each summed up in one line; a progress panel shows the steps and how the
+  last job ended ([docs](../backup/backup-and-restore.md))
+- **Safer undo of a restore** — preview the tables and row counts that will roll back, type a confirmation code, the tables are saved
+  before the undo ([docs](../backup/restore-guide.md))
+- **Error reports to Slack, Google Chat** — the Webhook screen sends site errors to Slack, Google Chat or any service taking `{"text"}`
+  (Mattermost, Discord…) ([docs](../system/error-reporting.md))
+- **For developers:** config forms show notes, examples under each field and a remove action for saved secrets; the Livewire
+  source-map handler can be overridden from `app/GP247/`
+
+**🛡️ Third-party libraries:** Symfony (routing, http-kernel, mailer) — [see details](#third-party-libraries). **Update now.**
+
+**🔧 Improvements:** an imported backup file now says the site has not changed yet and offers to restore from it; uploading a backup
+file has its own password field; delete and check again open a dialog naming the backup
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update`
+- *(Receiving error reports through Chatwork)* Chatwork is no longer supported — switch to Slack, Google Chat or a third-party webhook on the **Webhook** screen
+- `composer update` pulls symfony/routing, http-kernel and mailer 7.4.24 or later — check with `composer audit`
+
+<sub>Includes core 3.20.5 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.13.0)</sub>
 
 ### S-Cart 3.12.0 — 2026-11-26
 **Customers download and delete their own data; addresses picked from a list.**
@@ -180,30 +205,10 @@ row on wide screens
 
 <sub>Includes core 3.15.0 · front 3.11.0 · shop 3.12.0 · mcp 2.1.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.9.0)</sub>
 
-### S-Cart 3.8.0 — 2026-11-15
-**Shoppers sort products their way; the extension library shows everything and which core each needs.**
-
-**✨ New**
-- **Product sorting for shoppers** — Featured, Newest, Best selling, Price low/high, Name A–Z; price sorting uses the running
-  promotion price
-- **Tidier product filter bar** — search and sort on one row, price range and brands on another, Enter applies the price
-- **Full online extension library** — extensions that need a newer core say "Needs core X.Y+" instead of Install; group
-  filters count across the whole library
-- **For developers:** `gp247:shop-sample` uses the S-Cart photo set instead of random images
-
-**🔧 Improvements:** `og:image` uses only the page image or the store's share image; extra allowed origins of the MCP server
-work again; a fresh site no longer re-runs old upgrade migrations on its first `gp247:update`
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update`
-- The sample share image `org.jpg` is gone: set your own under **Website information** if you want an image when links are shared
-- *(Old links with `sort_asc` / `sort_desc`)* now show the default order set in the admin
-
-<sub>Includes core 3.14.0 · front 3.9.1 · shop 3.11.1 · mcp 2.0.3 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.8.0)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.8.0](https://github.com/gp247-official/s-cart/releases/tag/3.8.0) | 2026-11-15 | Customers sort products their way; the extension library shows everything |
 | [S-Cart 3.7.0](https://github.com/gp247-official/s-cart/releases/tag/3.7.0) | 2026-11-13 | Names and content show exactly as you type them — no more `&amp;` |
 | [S-Cart 3.6.1](https://github.com/gp247-official/s-cart/releases/tag/3.6.1) | 2026-11-11 | Sturdier backup and restore for live sites and shared hosting |
 | [S-Cart 3.6.0](https://github.com/gp247-official/s-cart/releases/tag/3.6.0) | 2026-11-09 | Backup and restore built into S-Cart, ready for shared hosting |
@@ -245,15 +250,19 @@ Flaws in PHP and the web server are fixed by their own vendors, not by a GP247 r
 
 ## Third-party libraries
 Flaws in libraries GP247 uses (Livewire, Symfony…) are fixed by their own maintainers; GP247 raises its minimum when needed.
-GP247's own code does not use the affected features of the two flaws below, but third-party plugins may — update anyway.
+For the Livewire and symfony/mime flaws, GP247's own code does not use the affected features, but third-party plugins may — update
+the whole set anyway.
 
 | Issue | Severity | Fixed in |
 | --- | --- | --- |
+| **symfony/routing** — generated URLs could point to another host (CVE-2026-133746, CVE-2026-133754) | Not published | symfony/routing 7.4.24 · 8.1.12 |
+| **symfony/http-kernel** — `asset()` URLs could follow untrusted forwarded headers (CVE-2026-133743) | Not published | symfony/http-kernel 7.4.24 · 8.1.12 |
+| **symfony/mailer** — mail could be sent unencrypted under a man-in-the-middle (CVE-2026-133751, CVE-2026-133755) | Not published | symfony/mailer 7.4.24 · 8.1.12 |
 | **Livewire** — authorization bypass (GHSA-mhf7-xp6r-6qrc) | Medium | livewire/livewire 4.4.8 (required by core 3.10.2) |
 | **symfony/mime** — email header injection (CVE-2026-45070) | Medium | symfony/mime 7.4.22 |
 
 **What to do**
-- **Update:** `composer update`, then check with `composer show livewire/livewire symfony/mime`.
+- **Update:** `composer update`, then check with `composer show livewire/livewire "symfony/*"`.
 - **Check every library at once:** `composer audit` lists the libraries on your site that have a published flaw.
 
 ## Reporting a vulnerability
@@ -262,4 +271,4 @@ exposed before a fix is released.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-26 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-11-29 · ✍️ **Author:** GP247</sub>
