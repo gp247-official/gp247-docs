@@ -32,6 +32,7 @@ Cùng một chỉ mục phục vụ mọi nơi tìm sản phẩm:
 - **Thứ tự**: khi khách chưa chọn cách sắp xếp, sản phẩm khớp ở tên đứng trước, rồi SKU, từ khoá, thương hiệu, danh mục, mô tả.
   Khách chọn sắp xếp (giá, mới nhất…) thì theo lựa chọn đó.
 - **Từ khoá rất phổ biến**: khi khách chưa chọn sắp xếp và chưa lọc gì, cửa hàng một store chỉ liệt kê **1 000 sản phẩm liên quan nhất** — đủ cho việc tìm của khách và giữ trang tìm kiếm nhanh. Thêm bộ lọc (danh mục, thương hiệu, giá…) hoặc chọn cách sắp xếp thì xem được đủ mọi sản phẩm khớp.
+- **Tìm trong danh sách sản phẩm của trang quản trị, trên cửa hàng rất lớn**: khi mọi từ bạn gõ đều có ở hàng chục nghìn sản phẩm, danh sách hiện ngay, còn tổng số kết quả và số trang cuối hiện sau vài giây (thanh phân trang ghi "đang đếm…"; nút trang trước / sau vẫn bấm được). Gõ thêm từ hoặc chọn danh mục thì tổng hiện ngay như thường.
 
 ![Trang tìm kiếm: gõ không dấu "khong day" ra ba sản phẩm có chữ "không dây" trong tên](./images/product-search-storefront_vi.png)
 

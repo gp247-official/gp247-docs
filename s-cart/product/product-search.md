@@ -32,6 +32,7 @@ The same index serves every place products are searched:
 - **Order**: while the shopper has not picked a sort, name matches come first, then SKU, keywords, brand, category, description. When the
   shopper picks a sort (price, newest…), that order is used.
 - **Very common keywords**: while the shopper has picked no sort and no filter, a single-store shop lists the **1,000 most relevant products** — enough for shoppers and it keeps the search page fast. Adding a filter (category, brand, price…) or picking a sort lists every matching product.
+- **Searching the admin product list on a very large shop**: when every word you type appears in tens of thousands of products, the list shows at once and the total and the last page number appear a few seconds later (the pagination reads "counting…"; the previous / next buttons still work). Typing another word or picking a category shows the total at once as usual.
 
 ![Search page: the keyword "wireless" lists three products with "Wireless" in their name](./images/product-search-storefront_en.png)
 
