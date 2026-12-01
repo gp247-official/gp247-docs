@@ -64,7 +64,7 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 | [Tạo plugin thanh toán](./extension/create-payment-plugin_vi.md) | Từng bước có code: plugin chuyển khoản chạy được ngay + khung nối cổng thanh toán online (ghi tiền đúng một lần, webhook) | 2026-11-25 |
 | [Tạo plugin vận chuyển](./extension/create-shipping-plugin_vi.md) | Từng bước có code: plugin phí theo khối lượng chạy được ngay + khung nối hãng vận chuyển có API (vận đơn, webhook, thu hộ) | 2026-11-25 |
 | [Tạo plugin địa chỉ](./extension/create-address-plugin_vi.md) | Từng bước có code: plugin danh sách hai cấp chạy được ngay + tra mã bưu chính; khi nào trả lỗi, dữ liệu đi kèm, khối địa chỉ trong template | 2026-11-24 |
-| [Viết driver tìm kiếm sản phẩm](./extension/create-search-driver_vi.md) | Cắm search engine ngoài (Meilisearch, Typesense…) qua `ProductSearchDriver`: đăng ký, khung driver, đồng bộ, fallback và lọc lại của lõi (từ shop 3.17.0) | 2026-11-29 |
+| [Viết driver tìm kiếm sản phẩm](./extension/create-search-driver_vi.md) | Cắm search engine ngoài (Meilisearch, Typesense…) qua `ProductSearchDriver`: đăng ký, khung driver, đồng bộ, fallback và lọc lại của lõi (từ shop 3.17.0) | 2026-12-01 |
 | [Plugin an toàn khi cập nhật](./extension/create-plugin-update-safety_vi.md) | Cập nhật chạy thế nào, 7 quy tắc, hook `update()`, bảng dữ liệu riêng | 2026-11-17 |
 | [Khai báo dữ liệu cá nhân](./extension/declare-personal-data_vi.md) | Bảng của plugin có dữ liệu khách: khai báo bằng code hoặc `gp247.json`, quy tắc xoá / ẩn danh, mục hạn lưu giữ | 2026-11-25 |
 | [Plugin nâng cao](./extension/create-plugin-advanced_vi.md) | Cấu hình theo cửa hàng, khoá bí mật, trang / khối / điểm cắm storefront, mã giảm giá, menu | 2026-11-17 |
@@ -126,4 +126,4 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-29 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-01 · ✍️ **Tác giả (Author):** GP247</sub>

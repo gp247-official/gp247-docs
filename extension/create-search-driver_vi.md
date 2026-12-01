@@ -34,6 +34,7 @@ interface ProductSearchDriver
 | `ProductSearchResult::ids($ids, $total, $key)` | Kết quả của driver: mảng `product_id` theo thứ tự liên quan |
 | `SearchDocument` | `toArray()`: `id`, `store_id`, `status`, `sku`, `alias`, `texts[lang][name, keyword, description]`, `brand`, `categories[lang][]`, `price`, `price_promotion`, `sellable` |
 | `ProductSearch::touch($ids)` / `forget($ids)` | Báo lõi cập nhật chỉ mục sau khi plugin **ghi thẳng** bảng sản phẩm (không qua model) |
+| `RebuildAwareSearchDriver` (tuỳ chọn) | Interface thêm cho driver muốn biết lúc bắt đầu / kết thúc một lần dựng lại toàn bộ: `rebuildStarted()`, `rebuildFinished()` — xem [§4](#4-đồng-bộ) |
 
 Các lớp trên giữ tương thích trong cùng major. Không import lớp nội bộ khác của shop.
 
@@ -54,6 +55,10 @@ if (interface_exists(ProductSearchDriver::class)) {
 
 `interface_exists` giữ plugin chạy được trên shop cũ (chưa có dịch vụ tìm kiếm). Key trùng với driver đã đăng ký thì bản sau bị bỏ qua.
 Quản trị viên của cửa hàng gốc chọn driver ở **Cấu hình → Tìm kiếm**. Plugin bị tắt / gỡ ⇒ lõi tự dùng lại `database`.
+
+Driver vừa chọn **chưa trả lời tìm kiếm** cho tới khi nhận đủ sản phẩm qua một lần **dựng lại toàn bộ** (nút **Dựng lại chỉ mục** trên tab, hoặc lệnh
+`gp247:shop-search-index` không kèm `--store`). Trong lúc đó chỉ mục `database` trả lời và tab nhắc chủ site dựng lại — engine còn rỗng không làm
+cửa hàng "mất" kết quả tìm kiếm. Đổi sang driver khác thì phải dựng lại lần nữa.
 
 ## 3. Khung một driver
 
@@ -100,8 +105,17 @@ class MeiliDriver implements ProductSearchDriver
 
 - Lưu / nhân bản / xoá sản phẩm: lõi gọi `sync()` / `remove()` của driver đang chọn **sau** khi chỉ mục `database` đã cập nhật, sau khi trang đã trả lời.
   Lỗi của driver chỉ được báo, không làm hỏng thao tác lưu.
-- Dựng lại toàn bộ: `php artisan gp247:shop-search-index` dựng chỉ mục `database` rồi gọi `sync()` theo lô 200 cho driver đang chọn
-  (lỗi ⇒ mã thoát khác 0, chỉ mục `database` vẫn sẵn sàng).
+- Sản phẩm được lập lại sau khi đổi tên thương hiệu / danh mục (lập dần sau mỗi lượt tìm) cũng được gửi `sync()`.
+- Dựng lại toàn bộ — nút **Dựng lại chỉ mục** trên tab (chạy từng lát trên trình duyệt, không cần CLI) hoặc `php artisan gp247:shop-search-index`:
+  mỗi lát dựng chỉ mục `database` rồi gửi các sản phẩm của lát đó cho driver đang chọn, `sync()` theo lô 200. Mọi lô gửi được ⇒ driver
+  "đã đồng bộ" và bắt đầu trả lời tìm kiếm. Lỗi ⇒ chỉ mục `database` vẫn sẵn sàng, lệnh trả mã thoát khác 0. `--store=<id>` chỉ gửi sản phẩm
+  của store đó và không đổi trạng thái đồng bộ.
+- `sync()` / `remove()` ném lỗi (dịch vụ tắt, mạng chập chờn) ⇒ lõi ghi **mốc lệch**; tab **Tìm kiếm** và cảnh báo hệ thống báo "lệch từ … —
+  dựng lại". Tìm kiếm vẫn hỏi driver (lõi lọc lại kết quả); lần dựng lại toàn bộ thành công kế tiếp xoá mốc.
+- Dựng lại chỉ **ghi đè** tài liệu: sản phẩm bị xoá lúc dịch vụ ngoài tắt vẫn còn trong engine. Muốn dọn chúng, hiện thực thêm interface tuỳ
+  chọn `RebuildAwareSearchDriver` — lõi gọi `rebuildStarted()` trước lô đầu và `rebuildFinished()` sau lô cuối của một lần dựng lại toàn bộ
+  (dựng lại bị ngắt rồi chạy tiếp không gọi `rebuildStarted()` lần nữa). Ví dụ: đánh số thế hệ ở `rebuildStarted()`, ghi số đó vào mỗi tài liệu
+  khi `sync()`, rồi ở `rebuildFinished()` xoá các tài liệu mang thế hệ cũ. `rebuildFinished()` ném lỗi thì được coi như `sync()` lỗi.
 - Chỉ mục `database` **luôn được giữ** kể cả khi chọn driver ngoài — đó là đường fallback.
 
 ## 5. README của plugin

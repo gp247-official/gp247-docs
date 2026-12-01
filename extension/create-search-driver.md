@@ -35,6 +35,7 @@ interface ProductSearchDriver
 | `ProductSearchResult::ids($ids, $total, $key)` | A driver's answer: `product_id`s best first |
 | `SearchDocument` | `toArray()`: `id`, `store_id`, `status`, `sku`, `alias`, `texts[lang][name, keyword, description]`, `brand`, `categories[lang][]`, `price`, `price_promotion`, `sellable` |
 | `ProductSearch::touch($ids)` / `forget($ids)` | Tell the core to update the index after the plugin **writes product tables directly** (not through the model) |
+| `RebuildAwareSearchDriver` (optional) | Extra interface for a driver that wants to know when a full rebuild starts and finishes: `rebuildStarted()`, `rebuildFinished()` — see [§4](#4-synchronisation) |
 
 These classes stay compatible within a major version. Do not import other internal shop classes.
 
@@ -55,6 +56,10 @@ if (interface_exists(ProductSearchDriver::class)) {
 
 `interface_exists` keeps the plugin working on an older shop (without the search service). A key already registered is ignored the second time.
 The root store administrator picks the driver on **Configuration → Search**. When the plugin is disabled or removed, the core goes back to `database`.
+
+A newly chosen driver **does not answer searches** until it has received every product through one **full rebuild** (the **Rebuild index** button
+on the tab, or `gp247:shop-search-index` without `--store`). Meanwhile the `database` index answers and the tab asks the owner to rebuild — an
+empty engine never leaves the store without search results. Switching to another driver needs a new rebuild.
 
 ## 3. A driver skeleton
 
@@ -101,8 +106,18 @@ class MeiliDriver implements ProductSearchDriver
 
 - Saving / duplicating / deleting a product: the core calls `sync()` / `remove()` of the chosen driver **after** the `database` index is updated,
   after the page has answered. A driver failure is only reported; it never fails the save.
-- Full rebuild: `php artisan gp247:shop-search-index` builds the `database` index, then calls `sync()` in batches of 200 for the chosen driver
-  (failure ⇒ non-zero exit code, the `database` index stays ready).
+- Products re-indexed after a brand / category is renamed (a little after each search) are sent with `sync()` too.
+- Full rebuild — the **Rebuild index** button on the tab (runs slice by slice in the browser, no CLI needed) or `php artisan gp247:shop-search-index`:
+  each slice builds the `database` index, then sends the products of that slice to the chosen driver with `sync()` in batches of 200. When every
+  batch went through, the driver is "synced" and starts answering searches. On failure the `database` index stays ready and the command
+  exits non-zero. `--store=<id>` sends only the products of that store and leaves the sync state as it is.
+- When `sync()` / `remove()` throws (service down, flaky network) the core records a **drift mark**; the **Search** tab and the system alerts
+  say "out of sync since … — rebuild". Searches still go to the driver (the core re-filters); the next successful full rebuild clears the mark.
+- A rebuild only **overwrites** documents: products deleted while the service was down stay in the engine. To clean them up, also implement the
+  optional `RebuildAwareSearchDriver` interface — the core calls `rebuildStarted()` before the first batch and `rebuildFinished()` after the
+  last one of a full rebuild (a rebuild that was interrupted and resumed does not call `rebuildStarted()` again). For example: number a generation
+  in `rebuildStarted()`, stamp it on every document in `sync()`, then delete the documents of older generations in `rebuildFinished()`.
+  An exception from `rebuildFinished()` counts as a failed `sync()`.
 - The `database` index is **always kept**, even with an external driver chosen — it is the fallback path.
 
 ## 5. The plugin README

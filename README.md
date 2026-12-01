@@ -64,7 +64,7 @@ New to GP247? Read [About GP247](./about/gp247.md).
 | [Creating a payment plugin](./extension/create-payment-plugin.md) | Step by step with code: a bank transfer plugin that works right away + a skeleton for an online gateway (money recorded once, webhook) | 2026-11-25 |
 | [Creating a shipping plugin](./extension/create-shipping-plugin.md) | Step by step with code: a weight-based price plugin that works right away + a skeleton for a carrier with an API (shipments, webhook, COD) | 2026-11-25 |
 | [Creating an address plugin](./extension/create-address-plugin.md) | Step by step with code: a two-level list plugin that works right away + postal code lookup; when to return errors, bundled data, the address block in a template | 2026-11-24 |
-| [Writing a product search driver](./extension/create-search-driver.md) | Plug in an external search engine (Meilisearch, Typesense…) through `ProductSearchDriver`: registration, driver skeleton, sync, the core's fallback and re-filtering (from shop 3.17.0) | 2026-11-29 |
+| [Writing a product search driver](./extension/create-search-driver.md) | Plug in an external search engine (Meilisearch, Typesense…) through `ProductSearchDriver`: registration, driver skeleton, sync, the core's fallback and re-filtering (from shop 3.17.0) | 2026-12-01 |
 | [Update-safe plugins](./extension/create-plugin-update-safety.md) | How updates run, 7 rules, the `update()` hook, own data tables | 2026-11-17 |
 | [Declaring personal data](./extension/declare-personal-data.md) | A plugin table with customers' data: declare it in code or `gp247.json`, erasure / anonymisation rules, retention items | 2026-11-25 |
 | [Advanced plugins](./extension/create-plugin-advanced.md) | Per-store settings, secret keys, storefront pages / blocks / hooks, coupons, menus | 2026-11-17 |
@@ -126,4 +126,4 @@ New to GP247? Read [About GP247](./about/gp247.md).
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-29 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-01 · ✍️ **Author:** GP247</sub>

@@ -64,7 +64,7 @@ GP247 を初めてお使いの方は、[GP247について](./about/gp247_ja.md)�
 | [決済プラグインを作る](./extension/create-payment-plugin_ja.md) | コード付きの手順：すぐに動く銀行振込プラグイン＋オンライン決済ゲートウェイ接続の枠組み（入金を一度だけ記録、Webhook） | 2026-11-25 |
 | [配送プラグインを作る](./extension/create-shipping-plugin_ja.md) | コード付きの手順：すぐに動く重量別送料プラグイン＋API を持つ配送会社接続の枠組み（送り状、Webhook、代金引換） | 2026-11-25 |
 | [住所プラグインを作る](./extension/create-address-plugin_ja.md) | コード付きの手順：すぐに動く 2 階層の一覧プラグイン + 郵便番号検索、エラーを返すとき、同梱データ、テンプレートの住所ブロック | 2026-11-24 |
-| [商品検索ドライバーを作る](./extension/create-search-driver_ja.md) | `ProductSearchDriver` で外部検索エンジン（Meilisearch、Typesense など）を接続：登録、ドライバーの雛形、同期、コアのフォールバックと再フィルタ（shop 3.17.0 から） | 2026-11-29 |
+| [商品検索ドライバーを作る](./extension/create-search-driver_ja.md) | `ProductSearchDriver` で外部検索エンジン（Meilisearch、Typesense など）を接続：登録、ドライバーの雛形、同期、コアのフォールバックと再フィルタ（shop 3.17.0 から） | 2026-12-01 |
 | [更新に強いプラグイン](./extension/create-plugin-update-safety_ja.md) | 更新の仕組み、7 つのルール、`update()` フック、独自のデータテーブル | 2026-11-17 |
 | [個人データの宣言](./extension/declare-personal-data_ja.md) | 顧客データを持つプラグインのテーブル: コードまたは `gp247.json` で宣言、削除 / 匿名化のルール、保存期間の項目 | 2026-11-25 |
 | [高度なプラグイン](./extension/create-plugin-advanced_ja.md) | ストアごとの設定、秘密キー、ストアフロントのページ／ブロック／差し込みポイント、割引コード、メニュー | 2026-11-17 |
@@ -126,4 +126,4 @@ GP247 を初めてお使いの方は、[GP247について](./about/gp247_ja.md)�
 
 ---
 
-<sub>📅 **最終更新:** 2026-11-29 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2026-12-01 · ✍️ **作成者 (Author):** GP247</sub>

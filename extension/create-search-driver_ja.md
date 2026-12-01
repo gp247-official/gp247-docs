@@ -34,6 +34,7 @@ interface ProductSearchDriver
 | `ProductSearchResult::ids($ids, $total, $key)` | ドライバーの回答：関連度順の `product_id` |
 | `SearchDocument` | `toArray()`：`id`、`store_id`、`status`、`sku`、`alias`、`texts[lang][name, keyword, description]`、`brand`、`categories[lang][]`、`price`、`price_promotion`、`sellable` |
 | `ProductSearch::touch($ids)` / `forget($ids)` | プラグインがモデルを通さず**商品テーブルに直接書き込んだ**後に、インデックス更新をコアに伝える |
+| `RebuildAwareSearchDriver`（任意） | 全体の再作成の開始・終了を知りたいドライバー向けの追加インターフェース：`rebuildStarted()`、`rebuildFinished()`（[§4](#4-同期) 参照） |
 
 これらのクラスはメジャーバージョン内で互換性を保ちます。shop のその他の内部クラスは import しないでください。
 
@@ -54,6 +55,10 @@ if (interface_exists(ProductSearchDriver::class)) {
 
 `interface_exists` により、検索サービスのない古い shop でもプラグインが動きます。登録済みのキーと重複した登録は無視されます。ドライバーは
 ルートストアの管理者が**設定 → 検索**で選びます。プラグインを無効化・削除すると、コアは自動で `database` に戻ります。
+
+選んだばかりのドライバーは、**全体の再作成**（タブの**インデックスを再作成**ボタン、または `--store` なしの `gp247:shop-search-index`）で
+すべての商品を受け取るまで**検索に応答しません**。その間は `database` インデックスが回答し、タブが再作成を促します。空のエンジンのせいで
+ストアの検索結果がなくなることはありません。別のドライバーに切り替えた場合も、もう一度再作成が必要です。
 
 ## 3. ドライバーの雛形
 
@@ -100,8 +105,18 @@ class MeiliDriver implements ProductSearchDriver
 
 - 商品の保存・複製・削除：`database` インデックスの更新**後**、ページの応答後に、コアが選択中ドライバーの `sync()` / `remove()` を呼びます。
   ドライバーのエラーは報告されるだけで、保存は失敗しません。
-- 全体の再作成：`php artisan gp247:shop-search-index` が `database` インデックスを作成し、選択中ドライバーに 200 件ずつ `sync()` を呼びます
-  （エラー ⇒ 終了コード 0 以外。`database` インデックスは準備完了のまま）。
+- ブランド・カテゴリーの名前変更後に再登録された商品（検索のたびに少しずつ処理）も `sync()` で送信されます。
+- 全体の再作成：タブの**インデックスを再作成**ボタン（ブラウザーで少しずつ実行、CLI 不要）または `php artisan gp247:shop-search-index`。
+  各回で `database` インデックスを作成し、その回の商品を選択中ドライバーに 200 件ずつ `sync()` で送ります。すべて送信できればドライバーは
+  「同期済み」となり、検索に応答し始めます。エラー時も `database` インデックスは準備完了のままで、コマンドは 0 以外で終了します。
+  `--store=<id>` はそのストアの商品だけを送り、同期状態は変えません。
+- `sync()` / `remove()` が例外を投げた場合（サービス停止、ネットワーク不安定）、コアは**ずれの記録**を残し、**検索**タブとシステム通知が
+  「… からずれています — 再作成してください」と表示します。検索は引き続きドライバーに問い合わせ（結果はコアが再フィルタ）、次に全体の
+  再作成が成功すると記録は消えます。
+- 再作成はドキュメントを**上書き**するだけなので、サービス停止中に削除した商品はエンジンに残ります。片付けるには任意インターフェース
+  `RebuildAwareSearchDriver` も実装してください。コアは全体の再作成の最初の送信前に `rebuildStarted()`、最後の送信後に `rebuildFinished()`
+  を呼びます（中断後に再開した再作成では `rebuildStarted()` は再度呼ばれません）。例：`rebuildStarted()` で世代番号を決め、`sync()` で各
+  ドキュメントに付け、`rebuildFinished()` で古い世代のドキュメントを削除します。`rebuildFinished()` の例外は `sync()` の失敗と同じ扱いです。
 - 外部ドライバーを選んでいても、`database` インデックスは**常に維持**されます。これがフォールバック経路です。
 
 ## 5. プラグインの README
