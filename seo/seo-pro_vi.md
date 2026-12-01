@@ -63,7 +63,7 @@ Màn **SEO › [SeoPro] Sửa SEO hàng loạt** đưa sản phẩm, danh mục,
 ## Xem số liệu Google Search Console
 Màn **SEO › [SeoPro] Search Console** cho thấy lượt hiển thị, lượt nhấp, tỷ lệ nhấp và vị trí trung bình của từng trang trong **28 ngày**, gắn sẵn với sản phẩm, danh mục hay trang tương ứng.
 
-![Màn Search Console: danh sách trang bên trái, chi tiết trang đang chọn và từ khoá bên phải](../assets/SeoPro/seo-pro-search-console_vi.png)
+![Màn Search Console: số liệu cả website so với 28 ngày trước, các danh sách cơ hội bên trái, chi tiết trang đang chọn và từ khoá bên phải](../assets/SeoPro/seo-pro-search-console_vi.png)
 
 - **Tổng quan** — bốn ô trên đầu cho thấy lượt nhấp, lượt hiển thị, tỷ lệ nhấp và vị trí trung bình của cả website, kèm mức tăng giảm so với 28 ngày liền trước.
 - **Cơ hội** — ba danh sách trang đáng sửa trước nhất, mỗi danh sách tối đa 20 trang: **Hiển thị nhiều, ít người nhấp** (được hiển thị đủ nhiều, đứng trong top 20 kết quả nhưng tỷ lệ nhấp chưa bằng nửa mức trung bình của website), **Sắp lên trang 1** (đang ở trang kết quả thứ hai, vị trí 11–20, và được hiển thị nhiều) và **Đang tụt** (mất lượt nhấp hoặc tụt hạng so với 28 ngày trước). Nút **Sửa các trang này hàng loạt** mở màn Sửa SEO hàng loạt với đúng các trang đó.

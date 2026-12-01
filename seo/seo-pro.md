@@ -63,7 +63,7 @@ The **SEO › [SeoPro] Bulk SEO editor** screen puts products, categories, brand
 ## Google Search Console figures
 The **SEO › [SeoPro] Search Console** screen shows the impressions, clicks, click-through rate and average position of each page over **28 days**, already linked to the matching product, category or page.
 
-![Search Console screen: list of pages on the left, the chosen page with its searches on the right](../assets/SeoPro/seo-pro-search-console_en.png)
+![Search Console screen: site totals against the 28 days before, the opportunity lists on the left, the chosen page with its searches on the right](../assets/SeoPro/seo-pro-search-console_en.png)
 
 - **Overview** — four tiles at the top show the clicks, impressions, click-through rate and average position of the whole site, with the change since the 28 days before.
 - **Opportunities** — three lists of the pages most worth fixing first, up to 20 pages each: **Seen often, rarely clicked** (shown often enough, ranking in the top 20 results, but with a click-through rate below half the site average), **Close to page 1** (on the second results page, position 11–20, and shown often) and **Losing ground** (lost clicks or rank compared with the 28 days before). The **Edit these pages in the bulk editor** button opens the Bulk SEO editor with exactly those pages.
