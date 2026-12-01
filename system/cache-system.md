@@ -3,7 +3,7 @@
 # Cache Handling in GP247
 
 ## Introduction
-This document explains **how caching works in GP247**: what the admin "Config Cache Manager" screen contains, **what GP247 caches and what it does NOT**, how to **clear cache correctly**, and how to use the cache helper functions as a developer. It is for site owners and developers. After reading it you will know how to safely enable/disable cache, clear it when data looks "stale", and understand why product price/stock is **not** cached.
+This document explains **how caching works in GP247**: what the admin "Performance & cache" screen contains, **what GP247 caches and what it does NOT**, how to **clear cache correctly**, and how to use the cache helper functions as a developer. It is for site owners and developers. After reading it you will know how to safely enable/disable cache, clear it when data looks "stale", and understand why product price/stock is **not** cached.
 
 ## What cache is and where GP247 uses it
 
@@ -35,21 +35,50 @@ This means cache is stored in a **database table** — it works in **every envir
 
 > **Important technical note:** the `database` (and `file`) driver **does not support wildcard or tag-based cache clearing**. This is exactly why GP247 uses a "version-bump" mechanism to clear cache — see the section below.
 
-## The "Config Cache Manager" screen — each value
+## The "Performance & cache" screen
 
-Go to **Admin → Config → Cache** (Config Cache Manager). This screen writes straight to config; edits take effect immediately. The fields:
+> ℹ️ **Available since:** gp247/core 3.22.0 (before that the screen was called "Config Cache Manager" and only had the settings shown in the last part below).
+
+Go to **Admin → General management → Performance & cache**. This screen lets a site owner check that the cache works and clear or rebuild caches **without command-line access to the server** — most useful on shared hosting. Only accounts allowed to change system settings can open it; admins of a sub-store do not see it.
+
+![The Performance & cache screen: the Cache status block (the cache store keeps data between requests, database driver, config cache and route cache off), the Clear and rebuild caches block with three Run buttons, the When to use Redis or Memcached block, and the Lookup list cache section with 5 settings; the left menu has the General management group open with Performance & cache selected](./images/performance-cache_en.jpg)
+
+The screen has 4 blocks, top to bottom:
+
+| Block | Shows / does |
+| --- | --- |
+| **Cache status** | The cache driver in use; a red warning when the driver is `array` or `null` (keeps nothing between requests); with the `database` driver, how many expired rows are waiting to be cleaned. Same result as the `cache_store` line of `php artisan gp247:doctor`. Two more lines: whether Laravel's config cache and route cache are on or off. |
+| **Clear and rebuild caches** | The action buttons (table below). Each button asks for confirmation before it runs and is written to the admin operation log. |
+| **When to use Redis or Memcached** | A short guide to changing `CACHE_STORE` — see "Cache driver" above. |
+| **Lookup list cache (categories, pages, countries)** | The 5 settings (table at the end of this section), with one line saying what turning them on gains with the driver in use. |
+
+The buttons of **Clear and rebuild caches**:
+
+| Button | What it does | When to use it |
+| --- | --- | --- |
+| **Clear GP247 data cache** | Clears the cached category, page and country lists (same as `gp247_cache_clear('cache_all')`). It does **not** clear sign-ins, locks that stop duplicate runs, or other caches. | A list in admin still shows old data after an edit. |
+| **Clear sitemap cache** | The sitemap of **every** store is built again on its next visit. Only present when gp247/front is installed. | The sitemap does not list new products, pages or posts yet. |
+| **Rebuild config, route and view caches** | Same as `php artisan gp247:cache-rebuild`: the config and route caches are rebuilt **only if the site uses them**; compiled views are always cleared. It never turns on a cache the site does not use. The rebuild runs right after the page answers; reload the page to see the new status, and any error is written to the site error log. | After copying new files to the server, editing the `.env` file, or changing `CACHE_STORE`. |
+
+> Plugins can add their own button to this block (developers: register it in `gp247-config.admin.cache_actions`; the handler class implements `GP247\Core\Support\Cache\CacheAction`).
+
+### The "Lookup list cache" section — each value
+
+Click **Save** to store changes. The fields:
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| **Status** (`cache_status`) | On/Off | **Master switch.** Off → all caches below stop working (always read from DB). |
-| **Cache time** (`cache_time`) | Seconds | Default time-to-live (TTL) of a cache entry. Default **600** (10 minutes). Entering ≤ 0 or a non-number is clamped back to **600**. |
-| **Cache category** (`cache_category`) | On/Off | Enable caching of the admin **Category** title list. |
-| **Cache page** (`cache_page`) | On/Off | Enable caching of the admin **CMS page** title list. |
-| **Cache country** (`cache_country`) | On/Off | Enable caching of the **Country** list. |
+| **Status** (`cache_status`) | On/Off | **Master switch.** Off → all caches below stop working (always read from the DB). |
+| **Cache time** (`cache_time`) | Seconds | Default time-to-live (TTL) of a cache entry. Default **600** (10 minutes). A value ≤ 0 or non-numeric falls back to **600**. |
+| **Cache category** (`cache_category`) | On/Off | Caches the admin **Category** title list. |
+| **Cache page** (`cache_page`) | On/Off | Caches the admin **CMS Page** title list. |
+| **Cache country** (`cache_country`) | On/Off | Caches the **Country** list. |
 
-**Condition for a cache to run:** **both** switches must be on — `cache_status` (master) **and** that group's own flag. For example, categories are only cached when both `cache_status` **and** `cache_category` are on.
+**For a cache to run:** **both** switches must be on — `cache_status` (master) **and** that group's own flag. For example, categories are cached only when `cache_status` **and** `cache_category` are both on.
 
-> 📌 Since the 2026-08-12 update, 4 old no-op flags were **removed from the screen**: `cache_product`, `cache_news`, `cache_category_cms`, `cache_content_cms`. If an older build still shows them, those are "dead" flags (no reader anywhere).
+> 💡 With the `database` or `file` driver, turning this on barely speeds up the site: each list costs only one small query anyway. Turn it on when you use Redis or Memcached.
+
+> 📌 Since the 2026-08-12 update, 4 legacy flags that had no effect were **removed from the screen**: `cache_product`, `cache_news`, `cache_category_cms`, `cache_content_cms`. If an older build still shows them, they are "dead" flags (nothing reads them).
 
 ## What is cached, and what should NOT be cached
 
@@ -131,18 +160,16 @@ GP247 ships helper functions (declared in `vendor/gp247/core/src/Library/Helpers
 
 ## Troubleshooting
 
-- **Data looks "stale" after an edit:** open the Cache screen and clear the relevant group, or run Laravel's cache-clear command:
+- **Data looks "stale" after an edit:** on the **Performance & cache** screen, click **Clear GP247 data cache**. Avoid `php artisan cache:clear` on a live site: it clears **every** cache, including sign-in limits and locks that stop duplicate runs.
+
+- **Want to fully disable cache to test:** turn off the **Status** (`cache_status`) switch in "Lookup list cache" and click **Save** — everything then reads straight from the DB.
+- **After deploying new code or editing `.env`:** click **Rebuild config, route and view caches**, or run:
 
   ```
-  php artisan cache:clear
+  php artisan gp247:cache-rebuild
   ```
 
-- **Want to fully disable cache to test:** turn off the **Status** (`cache_status`) switch on the Cache screen — everything then reads straight from the DB.
-- **After deploying new code:** clear Laravel's config/route/view caches:
-
-  ```
-  php artisan optimize:clear
-  ```
+- **After "Rebuild …", a reload shows the config / route cache as "Off":** the rebuild did not succeed; the details are in the site error log (usually the `bootstrap/cache` folder is not writable). If the site fails afterwards, delete the `config.php` and `routes-v*.php` files in the `bootstrap/cache` folder (if present) with your host's file manager — the site then runs without the config / route cache.
 
 ## Q&A
 
@@ -153,13 +180,13 @@ For most sites the cached portion (a few admin title lists) is small, so the ben
 Because products carry **price and stock** that must be realtime. Caching them easily causes an old price / wrong stock after a change or after each order. That is a monetary risk, so GP247 deliberately does not cache products.
 
 **Q3: I renamed a category but the dropdown still shows the old name?**
-Since the 2026-08-12 update, editing/deleting a category **auto-clears** the cache correctly. If it still looks old (older build, or data changed outside admin), open the Cache screen and clear, or run `php artisan cache:clear`.
+Since the 2026-08-12 update, editing/deleting a category **auto-clears** the cache correctly. If it still looks old (older build, or data changed outside admin), open **Performance & cache** and click **Clear GP247 data cache**.
 
 **Q4: What value should I set for "Cache time"?**
 The default **600 seconds (10 minutes)** is reasonable. Set higher if data rarely changes; lower for fresher data. Entering 0 or a negative number is clamped to 600 to avoid an accidental "cache forever".
 
-**Q5: Does "Clear all" risk deleting important data?**
-No. `cache_all` only clears GP247's cache groups (`category`, `page`, `country`). It does **not** flush the whole system cache, so it never touches SEO/sitemap cache or other caches.
+**Q5: Does the "Clear GP247 data cache" button risk deleting important data?**
+No. The button (that is, `cache_all`) only clears GP247's cache groups (`category`, `page`, `country`). It does **not** flush the whole system cache, so it never touches SEO/sitemap cache or other caches.
 
 **Q6: My shared host has no Redis — does cache still work?**
 Yes. The default `CACHE_STORE=database` stores cache in a DB table and works fine on any shared host. Nothing extra to install.
@@ -176,6 +203,13 @@ No. Laravel removes an expired cache row only when that exact row is read again,
 **Q10: Can I set `CACHE_STORE=array` on a live site?**
 No. `array` keeps cache for one request only — sign-in limits, locks that stop duplicate runs and confirmation codes stop working. The "System alerts" block on the dashboard and `gp247:doctor` will flag it. Use `array` only when running tests.
 
+## Change history
+<!-- Only when logic/behavior changed. Newest row on top. One row per day: merge same-day changes into the existing row, never add a new row for the same date. -->
+
+| Date | GP247 version | Change |
+| --- | --- | --- |
+| 2026-12-02 | gp247/core 3.22.0 | The "Config Cache Manager" screen became "Performance & cache": cache status, buttons to clear the GP247 data cache / clear the sitemap cache / rebuild config-route-view caches, a Redis guide; the old settings became the "Lookup list cache" section |
+
 ---
 
-<sub>📅 **Last updated:** 2026-12-01 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-02 · ✍️ **Author:** GP247</sub>

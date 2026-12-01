@@ -3,7 +3,7 @@
 # Xử lý Cache trong GP247
 
 ## Giới thiệu
-Tài liệu này giải thích **cache (bộ nhớ đệm) trong GP247 hoạt động thế nào**: màn hình "Config Cache Manager" trong admin gồm những gì, GP247 **cache cái gì và KHÔNG cache cái gì**, cơ chế **xóa cache đúng cách**, và cách dùng các hàm cache cho lập trình viên. Dành cho chủ site và người phát triển. Đọc xong bạn biết bật/tắt cache an toàn, xóa cache khi dữ liệu bị "cũ", và hiểu vì sao giá/tồn kho sản phẩm **không** được cache.
+Tài liệu này giải thích **cache (bộ nhớ đệm) trong GP247 hoạt động thế nào**: màn hình "Hiệu năng & Cache" trong admin gồm những gì, GP247 **cache cái gì và KHÔNG cache cái gì**, cơ chế **xóa cache đúng cách**, và cách dùng các hàm cache cho lập trình viên. Dành cho chủ site và người phát triển. Đọc xong bạn biết bật/tắt cache an toàn, xóa cache khi dữ liệu bị "cũ", và hiểu vì sao giá/tồn kho sản phẩm **không** được cache.
 
 ## Cache là gì và GP247 dùng nó ở đâu
 
@@ -35,9 +35,36 @@ Nghĩa là cache được lưu trong **bảng cơ sở dữ liệu** — chạy 
 
 > **Lưu ý kỹ thuật quan trọng:** driver `database` (và `file`) **không hỗ trợ xóa cache theo mẫu (wildcard) hay theo tag**. Đây là lý do GP247 dùng cơ chế "version-bump" để xóa cache — xem mục bên dưới.
 
-## Màn hình "Config Cache Manager" — từng giá trị
+## Màn hình "Hiệu năng & Cache"
 
-Vào **Admin → Cấu hình → Cache** (Config Cache Manager). Màn này ghi thẳng vào cấu hình, chỉnh là có hiệu lực ngay. Các trường:
+> ℹ️ **Có từ:** gp247/core 3.22.0 (trước đó màn này tên là "Config Cache Manager" và chỉ có phần cấu hình ở mục cuối bên dưới).
+
+Vào **Admin → Quản lý chung → Hiệu năng & Cache**. Màn này giúp chủ site tự xem cache có chạy đúng không và tự xoá / dựng lại cache **mà không cần quyền chạy lệnh trên máy chủ** — hữu ích nhất với shared host. Chỉ tài khoản có quyền cấu hình hệ thống mới mở được; quản trị viên của cửa hàng con không thấy màn này.
+
+![Màn Hiệu năng & Cache: khối Trạng thái cache (bộ nhớ cache giữ được dữ liệu giữa các request, driver database, cache cấu hình và cache route đang tắt), khối Xoá và dựng lại cache với ba nút Thực hiện, khối Khi nào nên dùng Redis hoặc Memcached, và mục Cache danh sách tra cứu với 5 trường cấu hình; menu bên trái mở nhóm Quản lý chung, mục Hiệu năng & Cache đang chọn](./images/performance-cache_vi.jpg)
+
+Màn có 4 khối, đọc từ trên xuống:
+
+| Khối | Cho biết / làm gì |
+| --- | --- |
+| **Trạng thái cache** | Driver cache đang dùng; cảnh báo đỏ nếu driver là `array` hoặc `null` (không giữ dữ liệu giữa các request); với driver `database` thì số dòng đã hết hạn đang chờ dọn. Cùng kết quả với dòng `cache_store` của `php artisan gp247:doctor`. Thêm hai dòng: cache cấu hình và cache route của Laravel đang bật hay tắt. |
+| **Xoá và dựng lại cache** | Các nút thao tác (bảng dưới). Mỗi nút hỏi xác nhận trước khi chạy và được ghi vào nhật ký thao tác admin. |
+| **Khi nào nên dùng Redis hoặc Memcached** | Hướng dẫn ngắn đổi `CACHE_STORE` — xem mục "Cache driver" ở trên. |
+| **Cache danh sách tra cứu (danh mục, trang, quốc gia)** | 5 trường cấu hình (bảng ở cuối mục), kèm một dòng cho biết bật lên có lợi gì với driver đang dùng. |
+
+Các nút ở khối **Xoá và dựng lại cache**:
+
+| Nút | Làm gì | Khi nào dùng |
+| --- | --- | --- |
+| **Xoá cache dữ liệu GP247** | Xoá cache danh sách danh mục, trang, quốc gia (giống `gp247_cache_clear('cache_all')`). **Không** xoá phiên đăng nhập, khoá chống chạy trùng hay cache khác. | Danh sách ở admin vẫn hiện dữ liệu cũ sau khi sửa. |
+| **Xoá cache sitemap** | Sitemap của **mọi** cửa hàng được tạo lại ở lượt truy cập kế tiếp. Chỉ có khi site cài gp247/front. | Sitemap chưa có sản phẩm, trang hoặc bài viết mới. |
+| **Dựng lại cache cấu hình, route, view** | Giống lệnh `php artisan gp247:cache-rebuild`: cache cấu hình và cache route chỉ được dựng lại **nếu site đang dùng**; view đã biên dịch luôn được xoá. Không bật cache mà site đang tắt. Việc dựng lại chạy ngay sau khi trang trả lời; tải lại trang để xem trạng thái mới, lỗi (nếu có) ghi vào nhật ký lỗi của site. | Sau khi chép file mới lên máy chủ, sửa file `.env`, hoặc đổi `CACHE_STORE`. |
+
+> Plugin cũng có thể thêm nút của riêng mình vào khối này (lập trình viên: đăng ký vào `gp247-config.admin.cache_actions`, lớp xử lý cài giao diện `GP247\Core\Support\Cache\CacheAction`).
+
+### Mục "Cache danh sách tra cứu" — từng giá trị
+
+Bấm **Lưu** để ghi thay đổi. Các trường:
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -48,6 +75,8 @@ Vào **Admin → Cấu hình → Cache** (Config Cache Manager). Màn này ghi t
 | **Cache country** (`cache_country`) | Bật/Tắt | Bật cache danh sách **Quốc gia**. |
 
 **Điều kiện để một cache chạy:** cần **cả hai** công tắc cùng bật — `cache_status` (tổng) **và** cờ riêng của nhóm đó. Ví dụ danh mục chỉ được cache khi `cache_status` **và** `cache_category` đều bật.
+
+> 💡 Với driver `database` hoặc `file`, bật mục này gần như không làm site nhanh hơn: mỗi danh sách vốn chỉ tốn một truy vấn nhỏ. Nên bật khi dùng Redis hoặc Memcached.
 
 > 📌 Từ bản cập nhật 2026-08-12, 4 cờ cũ không còn tác dụng đã được **gỡ khỏi màn hình**: `cache_product`, `cache_news`, `cache_category_cms`, `cache_content_cms`. Nếu bản cũ của bạn còn thấy chúng, đó là các cờ "chết" (không nơi nào đọc).
 
@@ -131,18 +160,16 @@ GP247 cung cấp sẵn các hàm helper (khai báo trong `vendor/gp247/core/src/
 
 ## Xử lý sự cố thường gặp
 
-- **Dữ liệu bị "cũ" sau khi sửa:** vào màn Cache bấm xóa nhóm tương ứng, hoặc chạy lệnh xóa cache Laravel:
+- **Dữ liệu bị "cũ" sau khi sửa:** vào màn **Hiệu năng & Cache** bấm **Xoá cache dữ liệu GP247**. Tránh `php artisan cache:clear` trên site đang chạy: lệnh này xoá **toàn bộ** cache, kể cả giới hạn đăng nhập sai và khoá chống chạy trùng.
+
+- **Muốn tắt hẳn cache để kiểm tra:** tắt công tắc **Status** (`cache_status`) ở mục "Cache danh sách tra cứu" rồi bấm **Lưu** — mọi thứ sẽ đọc thẳng từ DB.
+- **Sau khi deploy code mới hoặc sửa `.env`:** bấm **Dựng lại cache cấu hình, route, view**, hoặc chạy:
 
   ```
-  php artisan cache:clear
+  php artisan gp247:cache-rebuild
   ```
 
-- **Muốn tắt hẳn cache để kiểm tra:** tắt công tắc **Status** (`cache_status`) trong màn Cache — mọi thứ sẽ đọc thẳng từ DB.
-- **Sau khi deploy code mới:** nên xóa cache cấu hình/route/view của Laravel:
-
-  ```
-  php artisan optimize:clear
-  ```
+- **Sau khi bấm "Dựng lại cache…", tải lại trang thấy cache cấu hình / route chuyển sang "Đang tắt":** việc dựng lại không thành công, chi tiết lỗi nằm trong nhật ký lỗi của site (thường là thư mục `bootstrap/cache` không ghi được). Nếu site lỗi sau đó, xoá các file `config.php` và `routes-v*.php` trong thư mục `bootstrap/cache` (nếu có) bằng trình quản lý file của hosting — site sẽ chạy không dùng cache cấu hình / route.
 
 ## Hỏi & Đáp (Q&A)
 
@@ -153,13 +180,13 @@ Với đa số site, phần được cache (vài danh sách tiêu đề ở admi
 Vì sản phẩm gắn với **giá và tồn kho** cần realtime. Cache chúng dễ gây giá cũ / tồn sai sau khi thay đổi hoặc sau mỗi đơn hàng. Đây là rủi ro tiền bạc, nên GP247 cố tình không cache sản phẩm.
 
 **Câu 3: Tôi sửa tên danh mục nhưng dropdown vẫn hiện tên cũ?**
-Từ bản 2026-08-12, việc sửa/xóa danh mục **tự** xóa cache đúng cách. Nếu vẫn thấy cũ (bản cũ hơn, hoặc dữ liệu đổi ngoài admin), vào màn Cache bấm xóa, hoặc chạy `php artisan cache:clear`.
+Từ bản 2026-08-12, việc sửa/xóa danh mục **tự** xóa cache đúng cách. Nếu vẫn thấy cũ (bản cũ hơn, hoặc dữ liệu đổi ngoài admin), vào màn **Hiệu năng & Cache** bấm **Xoá cache dữ liệu GP247**.
 
 **Câu 4: "Cache time" nên đặt bao nhiêu?**
 Mặc định **600 giây (10 phút)** là hợp lý. Đặt cao hơn nếu dữ liệu rất ít đổi; thấp hơn nếu muốn tươi nhanh. Nhập 0 hoặc số âm sẽ tự về 600 để tránh "cache vĩnh viễn" ngoài ý muốn.
 
-**Câu 5: "Xóa tất cả" có xóa nhầm dữ liệu quan trọng không?**
-Không. `cache_all` chỉ xóa các nhóm cache của GP247 (`category`, `page`, `country`). Nó **không** flush toàn bộ cache hệ thống, nên không đụng tới cache SEO/sitemap hay các cache khác.
+**Câu 5: Nút "Xoá cache dữ liệu GP247" có xóa nhầm dữ liệu quan trọng không?**
+Không. Nút này (tức `cache_all`) chỉ xóa các nhóm cache của GP247 (`category`, `page`, `country`). Nó **không** flush toàn bộ cache hệ thống, nên không đụng tới cache SEO/sitemap hay các cache khác.
 
 **Câu 6: Shared host của tôi không có Redis, cache vẫn chạy chứ?**
 Có. Mặc định `CACHE_STORE=database` lưu cache trong bảng CSDL, chạy tốt trên mọi shared host. Không cần cài thêm gì.
@@ -176,6 +203,13 @@ Không. Laravel chỉ xoá một dòng cache hết hạn khi có người đọc
 **Câu 10: Có được đặt `CACHE_STORE=array` cho site thật không?**
 Không. `array` chỉ giữ cache trong một request — giới hạn đăng nhập sai, khoá chống chạy trùng và mã xác nhận sẽ không còn tác dụng. Block "Cảnh báo hệ thống" trên dashboard và `gp247:doctor` sẽ báo. Chỉ dùng `array` khi chạy test.
 
+## Lịch sử thay đổi
+<!-- Chỉ ghi khi có thay đổi về logic/hành vi. Dòng mới nhất ở trên cùng. Mỗi ngày một dòng: cùng ngày thì gộp vào dòng có sẵn, không tách dòng mới. -->
+
+| Ngày | Phiên bản GP247 | Thay đổi |
+| --- | --- | --- |
+| 2026-12-02 | gp247/core 3.22.0 | Màn "Config Cache Manager" thành "Hiệu năng & Cache": thêm trạng thái cache, nút xoá cache dữ liệu GP247 / xoá cache sitemap / dựng lại cache cấu hình-route-view, hướng dẫn Redis; phần cấu hình cũ thành mục "Cache danh sách tra cứu" |
+
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-01 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-02 · ✍️ **Tác giả (Author):** GP247</sub>
