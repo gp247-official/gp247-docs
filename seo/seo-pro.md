@@ -65,7 +65,7 @@ The **SEO › [SeoPro] Search Console** screen shows the impressions, clicks, cl
 ![Search Console screen: list of pages on the left, the chosen page with its searches on the right](../assets/SeoPro/seo-pro-search-console_en.png)
 
 - **Shown often but rarely clicked** — the pages most worth fixing first, each with a button that opens its SEO editor. A page enters the list when it has been shown often enough, ranks in the top 20 results, but its click-through rate is below half the site average.
-- **All pages** — every page Google returns, 50 at a time, with a filter by address to find a page quickly.
+- **All pages** — every page Google returns, 50 at a time, with a filter by address to find a page quickly. Click the **Clicks**, **Impr.**, **CTR** or **Position** column header to sort by that column; click again to reverse the order.
 - **Details in the right-hand column** — click a page in either list: the right-hand column shows its 4 figures, an **Edit SEO** button and the searches that bring visitors (with the click rate and position of each). The column stays in view while you scroll the list.
 - **What the figures mean** — hover the ⓘ icon next to a column name. **Average position** is the average rank of the page whenever it was shown: lower is better, 1–10 is usually the first page.
 - **Figures refresh by themselves** when you open the screen and the saved copy is older than 12 hours; click **Refresh** to get them now.
@@ -236,4 +236,4 @@ The limits below are deliberate, so that one wrong action cannot hurt the rankin
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-02 · ✍️ **Author:** GP247</sub>

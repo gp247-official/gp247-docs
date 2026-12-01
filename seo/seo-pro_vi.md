@@ -65,7 +65,7 @@ Màn **SEO › [SeoPro] Search Console** cho thấy lượt hiển thị, lượ
 ![Màn Search Console: danh sách trang bên trái, chi tiết trang đang chọn và từ khoá bên phải](../assets/SeoPro/seo-pro-search-console_vi.png)
 
 - **Hiển thị nhiều nhưng ít người nhấp** — danh sách trang đáng sửa trước nhất, kèm nút mở thẳng màn sửa SEO. Một trang vào danh sách khi đã được hiển thị đủ nhiều, đứng trong top 20 kết quả nhưng tỷ lệ nhấp chưa bằng nửa mức trung bình của website.
-- **Tất cả các trang** — mọi trang Google trả về, 50 trang mỗi lần xem, có ô lọc theo địa chỉ để tìm nhanh một trang.
+- **Tất cả các trang** — mọi trang Google trả về, 50 trang mỗi lần xem, có ô lọc theo địa chỉ để tìm nhanh một trang. Bấm tiêu đề cột **Nhấp**, **Hiển thị**, **Tỷ lệ nhấp** hoặc **Vị trí** để sắp xếp theo cột đó; bấm lần nữa để đảo chiều.
 - **Chi tiết ở cột bên phải** — bấm một trang ở danh sách nào cũng được: cột phải hiện 4 chỉ số, nút **Sửa SEO** và từ khoá đưa khách tới (kèm tỷ lệ nhấp, vị trí của từng từ khoá). Cột này luôn nằm trong tầm nhìn khi bạn cuộn danh sách.
 - **Giải thích chỉ số** — rê chuột vào biểu tượng ⓘ cạnh tên cột. **Vị trí trung bình** là trung bình thứ hạng của trang trong các lần được hiển thị: càng nhỏ càng tốt, 1–10 thường là trang đầu.
 - **Số liệu tự làm mới** khi bạn mở màn và bản đã lưu cũ hơn 12 giờ; bấm **Làm mới** để lấy ngay.
@@ -236,4 +236,4 @@ Các giới hạn dưới đây có chủ đích, để một thao tác nhầm k
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-02 · ✍️ **Tác giả (Author):** GP247</sub>
