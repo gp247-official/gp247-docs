@@ -64,7 +64,7 @@ GP247 を初めてお使いの方は、[GP247について](./about/gp247_ja.md)�
 | [決済プラグインを作る](./extension/create-payment-plugin_ja.md) | コード付きの手順：すぐに動く銀行振込プラグイン＋オンライン決済ゲートウェイ接続の枠組み（入金を一度だけ記録、Webhook） | 2026-11-25 |
 | [配送プラグインを作る](./extension/create-shipping-plugin_ja.md) | コード付きの手順：すぐに動く重量別送料プラグイン＋API を持つ配送会社接続の枠組み（送り状、Webhook、代金引換） | 2026-11-25 |
 | [住所プラグインを作る](./extension/create-address-plugin_ja.md) | コード付きの手順：すぐに動く 2 階層の一覧プラグイン + 郵便番号検索、エラーを返すとき、同梱データ、テンプレートの住所ブロック | 2026-11-24 |
-| [商品検索ドライバーを作る](./extension/create-search-driver_ja.md) | `ProductSearchDriver` で外部検索エンジン（Meilisearch、Typesense など）を接続：登録、ドライバーの雛形、同期、コアのフォールバックと再フィルタ（shop 3.17.0 から） | 2026-12-01 |
+| [商品検索ドライバーを作る](./extension/create-search-driver_ja.md) | `ProductSearchDriver` で外部検索エンジン（Meilisearch、Typesense など）を接続：登録、ドライバーの雛形、同期、コアのフォールバックと再フィルタ（shop 3.17.0 から） | 2026-12-02 |
 | [更新に強いプラグイン](./extension/create-plugin-update-safety_ja.md) | 更新の仕組み、7 つのルール、`update()` フック、独自のデータテーブル | 2026-11-17 |
 | [個人データの宣言](./extension/declare-personal-data_ja.md) | 顧客データを持つプラグインのテーブル: コードまたは `gp247.json` で宣言、削除 / 匿名化のルール、保存期間の項目 | 2026-11-25 |
 | [高度なプラグイン](./extension/create-plugin-advanced_ja.md) | ストアごとの設定、秘密キー、ストアフロントのページ／ブロック／差し込みポイント、割引コード、メニュー | 2026-11-17 |
@@ -108,7 +108,7 @@ GP247 を初めてお使いの方は、[GP247について](./about/gp247_ja.md)�
 | [商品属性（Color/Size）](./s-cart/product/product-attribute_ja.md) | 属性グループと値＋追加料金；管理画面での設定；価格／カート／注文の流れ；価格の安全性 | 2026-11-22 |
 | [商品タグ（Product Tag）](./s-cart/product/product-tag_ja.md) | 商品へのタグの作成と割り当て；配送タイプとの違い；無効化と削除の違い（shop 2.1.6 から） | 2026-11-22 |
 | [商品とページの複製](./s-cart/product/product-duplicate_ja.md) | ボタン 1 つで商品 / コンテンツページの複製（非公開）を作成；コピーされるもの・されないもの（在庫、バーコード、レビュー）；販売開始前の確認（shop 3.13.0、front 3.12.0 から） | 2026-11-20 |
-| [商品検索](./s-cart/product/product-search_ja.md) | 検索インデックス：単語の先頭一致、アクセント記号なしの入力、スペースなしの日本語、商品名一致を優先；アップデート後にインデックスを一度作成（shop 3.17.0 から） | 2026-11-29 |
+| [商品検索](./s-cart/product/product-search_ja.md) | 検索インデックス：単語の先頭一致、アクセント記号なしの入力、スペースなしの日本語、商品名一致を優先；アップデート後にインデックスを一度作成（shop 3.17.0 から） | 2026-12-02 |
 | [顧客の個人データ](./s-cart/personal-data/personal-data_ja.md) | 顧客によるデータのダウンロード / 削除、アカウントのないお客様の請求、請求画面、データ保存期間（cron 不要）、プライバシーポリシー用のデータ一覧 | 2026-11-25 |
 
 ### 複数店舗とマーケットプレイス
