@@ -116,6 +116,10 @@ GP247 **auto-registers** the `queue:work` task in its scheduler. Thanks to this,
 
 → If the volume is very high, one pass per minute may not drain it. In that case use a **persistent worker** (option C) instead of cron.
 
+**Q9: I changed the SMTP settings in the admin — do I need to restart my persistent worker?**
+
+→ No. Before each mail taken from the queue, GP247 reads the saved settings again (SMTP, sender address, store name, email wording), so the next mail uses the new values. Restart the worker (`php artisan queue:restart`) only when you update the **code** (after `composer update`).
+
 ---
 
-<sub>📅 **Last updated:** 2026-11-07 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-01 · ✍️ **Author:** GP247</sub>

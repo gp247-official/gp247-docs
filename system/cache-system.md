@@ -170,6 +170,12 @@ Use `gp247_cache_set()` to store, and if you need bulk invalidation across store
 **Q8: Does turning off `cache_status` cause any harm?**
 No errors — lists simply read straight from the DB (a few extra queries). It is safe to turn off when you need to verify the latest data.
 
+**Q9: Does the `cache` table in the database keep growing?**
+No. Laravel removes an expired cache row only when that exact row is read again, so many old rows stay behind. GP247 cleans them itself: once an hour, after any visit, it removes up to 500 expired rows — no cron needed. The `cache_store` line of `php artisan gp247:doctor` shows how many rows are still waiting.
+
+**Q10: Can I set `CACHE_STORE=array` on a live site?**
+No. `array` keeps cache for one request only — sign-in limits, locks that stop duplicate runs and confirmation codes stop working. The "System alerts" block on the dashboard and `gp247:doctor` will flag it. Use `array` only when running tests.
+
 ---
 
-<sub>📅 **Last updated:** 2026-10-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-01 · ✍️ **Author:** GP247</sub>

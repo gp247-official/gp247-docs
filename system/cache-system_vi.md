@@ -170,6 +170,12 @@ Dùng `gp247_cache_set()` để lưu, và nếu cần vô hiệu hàng loạt th
 **Câu 8: Tắt `cache_status` có ảnh hưởng gì xấu không?**
 Không gây lỗi — chỉ là mọi danh sách sẽ đọc thẳng từ DB (thêm vài truy vấn). An toàn để tắt khi cần kiểm tra dữ liệu mới nhất.
 
+**Câu 9: Bảng `cache` trong CSDL có phình to mãi không?**
+Không. Laravel chỉ xoá một dòng cache hết hạn khi có người đọc lại đúng dòng đó, nên nhiều dòng cũ nằm lại. GP247 tự dọn: mỗi giờ, sau một lượt truy cập bất kỳ, xoá tối đa 500 dòng đã hết hạn — không cần cron. Dòng `cache_store` của `php artisan gp247:doctor` cho biết còn bao nhiêu dòng chờ dọn.
+
+**Câu 10: Có được đặt `CACHE_STORE=array` cho site thật không?**
+Không. `array` chỉ giữ cache trong một request — giới hạn đăng nhập sai, khoá chống chạy trùng và mã xác nhận sẽ không còn tác dụng. Block "Cảnh báo hệ thống" trên dashboard và `gp247:doctor` sẽ báo. Chỉ dùng `array` khi chạy test.
+
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-10-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-01 · ✍️ **Tác giả (Author):** GP247</sub>

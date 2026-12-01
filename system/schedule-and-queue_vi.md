@@ -116,6 +116,10 @@ GP247 **tự đăng ký sẵn** tác vụ `queue:work` vào bộ lịch. Nhờ �
 
 → Nếu lượng mail rất lớn, một lượt/phút có thể không rút kịp. Khi đó dùng **worker thường trực** (cách C) thay vì cron.
 
+**Câu 9: Đổi cấu hình SMTP trong admin rồi, worker thường trực có cần khởi động lại không?**
+
+→ Không. Trước mỗi mail lấy từ hàng đợi, GP247 đọc lại cấu hình đang lưu (SMTP, địa chỉ gửi, tên cửa hàng, câu chữ email), nên mail kế tiếp dùng ngay giá trị mới. Chỉ cần khởi động lại worker (`php artisan queue:restart`) khi cập nhật **mã nguồn** (sau `composer update`).
+
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-07 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-01 · ✍️ **Tác giả (Author):** GP247</sub>
