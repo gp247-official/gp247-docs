@@ -53,6 +53,7 @@ Màn **SEO › [SeoPro] Sửa SEO hàng loạt** đưa sản phẩm, danh mục,
 
 1. Chọn **loại nội dung** (sản phẩm, danh mục…) và **ngôn ngữ**.
 2. Chọn bộ lọc: **Thiếu tiêu đề**, **Thiếu mô tả**, **Trùng tiêu đề**, **Trùng mô tả**, **Quá dài**, **Quá ngắn**.
+   Khi đã kết nối Search Console, có thêm ba bộ lọc **Google: …** — bảng chỉ còn các trang trong danh sách cơ hội đó, mỗi dòng kèm số liệu Google và từ khoá khách đang tìm.
 3. Gõ thẳng vào ô cần sửa. Ô để trống hiện chữ xám — đó là giá trị Google đang thấy (tự sinh từ tên và mô tả sản phẩm).
 4. Bấm **Lưu thay đổi**. Lỡ tay thì bấm **Hoàn tác lần lưu gần nhất**.
 
@@ -64,9 +65,11 @@ Màn **SEO › [SeoPro] Search Console** cho thấy lượt hiển thị, lượ
 
 ![Màn Search Console: danh sách trang bên trái, chi tiết trang đang chọn và từ khoá bên phải](../assets/SeoPro/seo-pro-search-console_vi.png)
 
-- **Hiển thị nhiều nhưng ít người nhấp** — danh sách trang đáng sửa trước nhất, kèm nút mở thẳng màn sửa SEO. Một trang vào danh sách khi đã được hiển thị đủ nhiều, đứng trong top 20 kết quả nhưng tỷ lệ nhấp chưa bằng nửa mức trung bình của website.
-- **Tất cả các trang** — mọi trang Google trả về, 50 trang mỗi lần xem, có ô lọc theo địa chỉ để tìm nhanh một trang. Bấm tiêu đề cột **Nhấp**, **Hiển thị**, **Tỷ lệ nhấp** hoặc **Vị trí** để sắp xếp theo cột đó; bấm lần nữa để đảo chiều.
-- **Chi tiết ở cột bên phải** — bấm một trang ở danh sách nào cũng được: cột phải hiện 4 chỉ số, nút **Sửa SEO** và từ khoá đưa khách tới (kèm tỷ lệ nhấp, vị trí của từng từ khoá). Cột này luôn nằm trong tầm nhìn khi bạn cuộn danh sách.
+- **Tổng quan** — bốn ô trên đầu cho thấy lượt nhấp, lượt hiển thị, tỷ lệ nhấp và vị trí trung bình của cả website, kèm mức tăng giảm so với 28 ngày liền trước.
+- **Cơ hội** — ba danh sách trang đáng sửa trước nhất, mỗi danh sách tối đa 20 trang: **Hiển thị nhiều, ít người nhấp** (được hiển thị đủ nhiều, đứng trong top 20 kết quả nhưng tỷ lệ nhấp chưa bằng nửa mức trung bình của website), **Sắp lên trang 1** (đang ở trang kết quả thứ hai, vị trí 11–20, và được hiển thị nhiều) và **Đang tụt** (mất lượt nhấp hoặc tụt hạng so với 28 ngày trước). Nút **Sửa các trang này hàng loạt** mở màn Sửa SEO hàng loạt với đúng các trang đó.
+- **Tất cả các trang** — mọi trang Google trả về, 50 trang mỗi lần xem, có ô lọc theo địa chỉ để tìm nhanh một trang. Bấm tiêu đề cột **Nhấp**, **Hiển thị**, **Tỷ lệ nhấp** hoặc **Vị trí** để sắp xếp theo cột đó; bấm lần nữa để đảo chiều. Trang website đã chặn lập chỉ mục (tài khoản, giỏ hàng, thanh toán, tìm kiếm…) có nhãn **đã chặn** — Google sẽ gỡ dần, bạn không cần làm gì.
+- **Chi tiết ở cột bên phải** — bấm một trang ở danh sách nào cũng được: cột phải hiện 4 chỉ số, mức thay đổi so với 28 ngày trước, nút **Sửa SEO** và từ khoá đưa khách tới (kèm tỷ lệ nhấp, vị trí của từng từ khoá). Cột này luôn nằm trong tầm nhìn khi bạn cuộn danh sách.
+- **Sau khi sửa** — khi bạn đổi tiêu đề hoặc mô tả SEO ở màn Sửa SEO hàng loạt, trang đó vào danh sách này kèm số liệu Google trước khi sửa. Khoảng 30 ngày sau, bạn thấy tỷ lệ nhấp và vị trí trước và sau khi sửa. Đây là số tham khảo: lượt nhấp còn thay đổi theo mùa vụ, đối thủ và thay đổi của Google.
 - **Giải thích chỉ số** — rê chuột vào biểu tượng ⓘ cạnh tên cột. **Vị trí trung bình** là trung bình thứ hạng của trang trong các lần được hiển thị: càng nhỏ càng tốt, 1–10 thường là trang đầu.
 - **Số liệu tự làm mới** khi bạn mở màn và bản đã lưu cũ hơn 12 giờ; bấm **Làm mới** để lấy ngay.
 

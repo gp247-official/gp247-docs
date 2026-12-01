@@ -53,6 +53,7 @@ The **SEO › [SeoPro] Bulk SEO editor** screen puts products, categories, brand
 
 1. Choose the **content type** (products, categories…) and the **language**.
 2. Choose a filter: **Missing title**, **Missing description**, **Duplicate title**, **Duplicate description**, **Too long**, **Too short**.
+   Once Search Console is connected, three more **Google: …** filters limit the table to the pages of that opportunity list, each row with its Google figures and the searches people type.
 3. Type straight into the cell you want to change. An empty cell shows grey text — that is what Google sees now (generated from the product name and description).
 4. Click **Save changes**. If you make a mistake, click **Undo last save**.
 
@@ -64,9 +65,11 @@ The **SEO › [SeoPro] Search Console** screen shows the impressions, clicks, cl
 
 ![Search Console screen: list of pages on the left, the chosen page with its searches on the right](../assets/SeoPro/seo-pro-search-console_en.png)
 
-- **Shown often but rarely clicked** — the pages most worth fixing first, each with a button that opens its SEO editor. A page enters the list when it has been shown often enough, ranks in the top 20 results, but its click-through rate is below half the site average.
-- **All pages** — every page Google returns, 50 at a time, with a filter by address to find a page quickly. Click the **Clicks**, **Impr.**, **CTR** or **Position** column header to sort by that column; click again to reverse the order.
-- **Details in the right-hand column** — click a page in either list: the right-hand column shows its 4 figures, an **Edit SEO** button and the searches that bring visitors (with the click rate and position of each). The column stays in view while you scroll the list.
+- **Overview** — four tiles at the top show the clicks, impressions, click-through rate and average position of the whole site, with the change since the 28 days before.
+- **Opportunities** — three lists of the pages most worth fixing first, up to 20 pages each: **Seen often, rarely clicked** (shown often enough, ranking in the top 20 results, but with a click-through rate below half the site average), **Close to page 1** (on the second results page, position 11–20, and shown often) and **Losing ground** (lost clicks or rank compared with the 28 days before). The **Edit these pages in the bulk editor** button opens the Bulk SEO editor with exactly those pages.
+- **All pages** — every page Google returns, 50 at a time, with a filter by address to find a page quickly. Click the **Clicks**, **Impr.**, **CTR** or **Position** column header to sort by that column; click again to reverse the order. Pages the site already keeps out of search (account, cart, checkout, search…) carry a **not indexed** label — Google drops them over time, nothing to do.
+- **Details in the right-hand column** — click a page in any list: the right-hand column shows its 4 figures, the change since the 28 days before, an **Edit SEO** button and the searches that bring visitors (with the click rate and position of each). The column stays in view while you scroll the list.
+- **After editing** — when you change an SEO title or description on the Bulk SEO editor, the page joins this list with its Google figures before the change. About 30 days later you see its click-through rate and position before and after. Read them as a hint: clicks also move with the season, competitors and changes at Google.
 - **What the figures mean** — hover the ⓘ icon next to a column name. **Average position** is the average rank of the page whenever it was shown: lower is better, 1–10 is usually the first page.
 - **Figures refresh by themselves** when you open the screen and the saved copy is older than 12 hours; click **Refresh** to get them now.
 
