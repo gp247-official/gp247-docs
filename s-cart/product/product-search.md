@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 - **Fast on a large store** — the index is built in advance, so a search does not read every description again.
-- **Found however it is typed** — without accents, in any letter case, Japanese / Chinese / Korean without spaces.
+- **Found however it is typed** — without accents, in any letter case, Japanese / Chinese / Korean without spaces, half-width katakana or hiragana.
 - **Matches the beginning of a word** — `kett` finds "kettle", but a piece from the middle of a word does not.
 - **Keeps itself up to date, no cron needed** — saving or deleting a product updates that product in the index.
 - **A site updated from an older version builds the index once** — in **Configuration → Search**; meanwhile search keeps working the old way.
@@ -56,6 +56,8 @@ One index serves every place where products are searched:
 - **Letter case and accents do not matter**: `am dun nuoc` finds "Ấm đun nước"; `đ` typed as `d` works too.
 - **Japanese, Chinese and Korean need no spaces**: `電気ケトル` finds "ステンレス電気ケトル"; typing **one character** (`茶`) finds every product
   containing it (`緑茶`, `紅茶`).
+- **Half-width katakana and hiragana**: `ｹﾄﾙ` (common in data imported from point-of-sale systems and old spreadsheets) and `けとる` both find
+  "ケトル", and the other way round. Searching by the reading of a kanji does not work: `でんき` does not find "電気".
 - **SKUs** match from their start: `ZZ-KET` or `zzket` both find `ZZ-KET-001`.
 - **Order**: when the shopper has not picked a sort, products matching in the name come first, then SKU, keywords, brand, category,
   description. Products that match equally follow the **sort order you set** in the admin, then newer products first. When the shopper

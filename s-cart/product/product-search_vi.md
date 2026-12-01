@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 - **Nhanh trên cửa hàng lớn** — chỉ mục được dựng sẵn, mỗi lượt tìm không phải đọc lại mọi mô tả.
-- **Gõ thế nào cũng ra** — không dấu, không phân biệt hoa thường, tiếng Nhật / Trung / Hàn không cần dấu cách.
+- **Gõ thế nào cũng ra** — không dấu, không phân biệt hoa thường, tiếng Nhật / Trung / Hàn không cần dấu cách, katakana nửa độ rộng hay hiragana đều ra.
 - **Khớp phần đầu của từ** — gõ `kett` ra "kettle", nhưng một đoạn nằm giữa từ thì không.
 - **Tự cập nhật, không cần cron** — lưu hay xoá sản phẩm là chỉ mục của sản phẩm đó đổi theo.
 - **Site cập nhật từ bản cũ dựng chỉ mục một lần** — ở **Cấu hình → Tìm kiếm**; trong lúc chờ, tìm kiếm vẫn chạy theo cách cũ.
@@ -54,6 +54,8 @@ Cùng một chỉ mục phục vụ mọi nơi tìm sản phẩm:
 - **Gõ nhiều từ ⇒ sản phẩm phải khớp đủ mọi từ.** `ấm inox` chỉ ra sản phẩm có cả "ấm" lẫn "inox".
 - **Không phân biệt hoa thường, không cần dấu**: `am dun nuoc` ra "Ấm đun nước"; `đ` gõ thành `d` cũng được.
 - **Tiếng Nhật, Trung, Hàn không cần dấu cách**: `電気ケトル` ra "ステンレス電気ケトル"; gõ **một chữ** (`茶`) ra mọi sản phẩm chứa chữ đó (`緑茶`, `紅茶`).
+- **Katakana nửa độ rộng và hiragana**: `ｹﾄﾙ` (hay gặp khi nhập dữ liệu từ máy bán hàng, bảng tính cũ) và `けとる` đều ra "ケトル", và ngược lại.
+  Tìm theo cách đọc của chữ Hán thì không: `でんき` không ra "電気".
 - **Mã SKU** khớp từ đầu mã: `ZZ-KET` hoặc `zzket` đều ra `ZZ-KET-001`.
 - **Thứ tự**: khi khách chưa chọn cách sắp xếp, sản phẩm khớp ở tên đứng trước, rồi SKU, từ khoá, thương hiệu, danh mục, mô tả. Các sản
   phẩm khớp ngang nhau theo **thứ tự sắp xếp bạn đặt** trong trang quản trị, rồi sản phẩm mới hơn trước. Khách chọn sắp xếp (giá, mới
