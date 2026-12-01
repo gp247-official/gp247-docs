@@ -131,7 +131,7 @@ Ngay trên màn Email/SMTP, GP247 hiện một **khung nhắc nhở** tự đổ
 
 **Câu 6: Site nhiều cửa hàng (multi-store) thì gửi từ đâu?**
 
-→ Mỗi cửa hàng con **nhập SMTP riêng**; cửa hàng nào chưa nhập `smtp_host` thì tự dùng mailer mặc định `.env`.
+→ Mỗi cửa hàng con **nhập SMTP riêng**; cửa hàng nào chưa nhập `smtp_host` thì tự dùng mailer mặc định `.env`. Mail gửi qua hàng đợi cũng vậy: worker gửi bằng SMTP, địa chỉ người gửi và ngôn ngữ của cửa hàng nơi mail được tạo, link trong mail trỏ về tên miền của cửa hàng đó.
 
 **Câu 7: Mail cho khách và cho admin có gì khác nhau?**
 
@@ -151,4 +151,4 @@ Ngay trên màn Email/SMTP, GP247 hiện một **khung nhắc nhở** tự đổ
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-01 · ✍️ **Tác giả (Author):** GP247</sub>

@@ -131,7 +131,7 @@ Right above the Email/SMTP screen, GP247 shows a **reminder box** that adapts to
 
 **Q6: On a multi-store site, where does mail send from?**
 
-→ Each child store **enters its own SMTP**; any store without `smtp_host` falls back to the default `.env` mailer.
+→ Each child store **enters its own SMTP**; any store without `smtp_host` falls back to the default `.env` mailer. Queued mail works the same way: the worker sends with the SMTP, sender address and language of the store where the mail was created, and links in the mail point to that store's domain.
 
 **Q7: How do the customer and admin mails differ?**
 
@@ -151,4 +151,4 @@ Right above the Email/SMTP screen, GP247 shows a **reminder box** that adapts to
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-01 · ✍️ **Author:** GP247</sub>
