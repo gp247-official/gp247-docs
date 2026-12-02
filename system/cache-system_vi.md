@@ -37,20 +37,19 @@ Nghĩa là cache được lưu trong **bảng cơ sở dữ liệu** — chạy 
 
 ## Màn hình "Hiệu năng & Cache"
 
-> ℹ️ **Có từ:** gp247/core 3.22.0 (trước đó màn này tên là "Config Cache Manager" và chỉ có phần cấu hình ở mục cuối bên dưới).
+> ℹ️ **Có từ:** gp247/core 3.22.0 (trước đó màn này tên là "Config Cache Manager" và chỉ có 5 trường cấu hình cache danh sách — nay không còn, xem mục "Danh sách tra cứu tự dùng cache theo driver" bên dưới).
 
 Vào **Admin → Quản lý chung → Hiệu năng & Cache**. Màn này giúp chủ site tự xem cache có chạy đúng không và tự xoá / dựng lại cache **mà không cần quyền chạy lệnh trên máy chủ** — hữu ích nhất với shared host. Chỉ tài khoản có quyền cấu hình hệ thống mới mở được; quản trị viên của cửa hàng con không thấy màn này.
 
-![Màn Hiệu năng & Cache: khối Trạng thái cache (bộ nhớ cache giữ được dữ liệu giữa các request, driver database, cache cấu hình và cache route đang tắt), khối Xoá và dựng lại cache với ba nút Thực hiện, khối Khi nào nên dùng Redis hoặc Memcached, và mục Cache danh sách tra cứu với 5 trường cấu hình; menu bên trái mở nhóm Quản lý chung, mục Hiệu năng & Cache đang chọn](./images/performance-cache_vi.jpg)
+![Màn Hiệu năng & Cache: khối Trạng thái cache (bộ nhớ cache giữ được dữ liệu giữa các request, driver database, cache cấu hình và cache route đang tắt), khối Xoá và dựng lại cache với ba nút Thực hiện, khối Khi nào nên dùng Redis hoặc Memcached; menu bên trái mở nhóm Quản lý chung, mục Hiệu năng & Cache đang chọn](./images/performance-cache_vi.jpg)
 
-Màn có 4 khối, đọc từ trên xuống:
+Màn có 3 khối, đọc từ trên xuống:
 
 | Khối | Cho biết / làm gì |
 | --- | --- |
 | **Trạng thái cache** | Driver cache đang dùng; cảnh báo đỏ nếu driver là `array` hoặc `null` (không giữ dữ liệu giữa các request); với driver `database` thì số dòng đã hết hạn đang chờ dọn. Cùng kết quả với dòng `cache_store` của `php artisan gp247:doctor`. Thêm hai dòng: cache cấu hình và cache route của Laravel đang bật hay tắt. |
 | **Xoá và dựng lại cache** | Các nút thao tác (bảng dưới). Mỗi nút hỏi xác nhận trước khi chạy và được ghi vào nhật ký thao tác admin. |
 | **Khi nào nên dùng Redis hoặc Memcached** | Hướng dẫn ngắn đổi `CACHE_STORE` — xem mục "Cache driver" ở trên. |
-| **Cache danh sách tra cứu (danh mục, trang, quốc gia)** | 5 trường cấu hình (bảng ở cuối mục), kèm một dòng cho biết bật lên có lợi gì với driver đang dùng. |
 
 Các nút ở khối **Xoá và dựng lại cache**:
 
@@ -62,23 +61,20 @@ Các nút ở khối **Xoá và dựng lại cache**:
 
 > Plugin cũng có thể thêm nút của riêng mình vào khối này (lập trình viên: đăng ký vào `gp247-config.admin.cache_actions`, lớp xử lý cài giao diện `GP247\Core\Support\Cache\CacheAction`).
 
-### Mục "Cache danh sách tra cứu" — từng giá trị
+### Danh sách tra cứu tự dùng cache theo driver
 
-Bấm **Lưu** để ghi thay đổi. Các trường:
+Ba danh sách nhỏ — tên **danh mục**, tên **trang** (dùng ở các form admin) và **quốc gia** (dùng cả ở đăng ký, tài khoản, giỏ hàng, thanh toán) — tự quyết định có dùng cache hay không, **không cần cấu hình**:
 
-| Trường | Kiểu | Ý nghĩa |
-| --- | --- | --- |
-| **Status** (`cache_status`) | Bật/Tắt | **Công tắc tổng.** Tắt → toàn bộ cache bên dưới ngừng hoạt động (luôn đọc từ DB). |
-| **Cache time** (`cache_time`) | Số giây | Thời gian sống (TTL) mặc định của một mục cache. Mặc định **600** (10 phút). Nhập ≤ 0 hoặc không phải số sẽ tự về **600**. |
-| **Cache category** (`cache_category`) | Bật/Tắt | Bật cache danh sách tiêu đề **Danh mục** cho admin. |
-| **Cache page** (`cache_page`) | Bật/Tắt | Bật cache danh sách tiêu đề **Trang CMS** cho admin. |
-| **Cache country** (`cache_country`) | Bật/Tắt | Bật cache danh sách **Quốc gia**. |
+| Driver cache (`CACHE_STORE`) | Ba danh sách |
+| --- | --- |
+| `redis`, `memcached` (và `dynamodb`) | Dùng cache, giữ **10 phút** |
+| `database` (mặc định), `file`, `apc`, `octane`, `failover` và driver khác | Đọc thẳng từ CSDL — mỗi danh sách chỉ một truy vấn nhỏ, đọc cache cũng tốn ngang |
 
-**Điều kiện để một cache chạy:** cần **cả hai** công tắc cùng bật — `cache_status` (tổng) **và** cờ riêng của nhóm đó. Ví dụ danh mục chỉ được cache khi `cache_status` **và** `cache_category` đều bật.
+`apc` và `octane` là cache riêng của từng máy chủ (site chạy nhiều máy chủ sẽ không xoá đồng bộ), nên không được dùng cho ba danh sách này. Nếu nhiều site dùng chung một máy chủ Redis / Memcached, đặt `CACHE_PREFIX` riêng cho mỗi site trong `.env` để dữ liệu cache không lẫn nhau.
 
-> 💡 Với driver `database` hoặc `file`, bật mục này gần như không làm site nhanh hơn: mỗi danh sách vốn chỉ tốn một truy vấn nhỏ. Nên bật khi dùng Redis hoặc Memcached.
+Sửa / xoá danh mục hoặc trang thì cache của danh sách đó **tự xoá** ngay (cơ chế "version-bump" bên dưới). Muốn xoá ngay mọi danh sách: bấm **Xoá cache dữ liệu GP247**.
 
-> 📌 Từ bản cập nhật 2026-08-12, 4 cờ cũ không còn tác dụng đã được **gỡ khỏi màn hình**: `cache_product`, `cache_news`, `cache_category_cms`, `cache_content_cms`. Nếu bản cũ của bạn còn thấy chúng, đó là các cờ "chết" (không nơi nào đọc).
+> 📌 Trước gp247/core 3.22.0, màn này có 5 trường cấu hình: **Status**, **Cache time**, **Cache category**, **Cache page**, **Cache country**. Các trường này đã bỏ; giá trị cũ vẫn nằm trong CSDL nhưng không còn được dùng.
 
 ## Cái gì được cache, cái gì KHÔNG nên cache
 
@@ -162,7 +158,7 @@ GP247 cung cấp sẵn các hàm helper (khai báo trong `vendor/gp247/core/src/
 
 - **Dữ liệu bị "cũ" sau khi sửa:** vào màn **Hiệu năng & Cache** bấm **Xoá cache dữ liệu GP247**. Tránh `php artisan cache:clear` trên site đang chạy: lệnh này xoá **toàn bộ** cache, kể cả giới hạn đăng nhập sai và khoá chống chạy trùng.
 
-- **Muốn tắt hẳn cache để kiểm tra:** tắt công tắc **Status** (`cache_status`) ở mục "Cache danh sách tra cứu" rồi bấm **Lưu** — mọi thứ sẽ đọc thẳng từ DB.
+- **Muốn chắc chắn danh sách đọc dữ liệu mới nhất khi kiểm tra:** với driver `database` (mặc định) danh sách vốn đã đọc thẳng từ CSDL; với Redis / Memcached, bấm **Xoá cache dữ liệu GP247**.
 - **Sau khi deploy code mới hoặc sửa `.env`:** bấm **Dựng lại cache cấu hình, route, view**, hoặc chạy:
 
   ```
@@ -173,8 +169,8 @@ GP247 cung cấp sẵn các hàm helper (khai báo trong `vendor/gp247/core/src/
 
 ## Hỏi & Đáp (Q&A)
 
-**Câu 1: Bật cache có làm site nhanh hơn nhiều không?**
-Với đa số site, phần được cache (vài danh sách tiêu đề ở admin) nhỏ nên lợi ích khiêm tốn. Cache ở GP247 nhằm **giảm truy vấn lặp**, không phải để tăng tốc storefront. Storefront nhanh hay chậm phụ thuộc yếu tố khác (server, ảnh, số truy vấn).
+**Câu 1: Cache có làm site nhanh hơn nhiều không?**
+Với đa số site, phần GP247 cache (ba danh sách tra cứu) nhỏ nên lợi ích khiêm tốn, và chỉ có khi dùng Redis hoặc Memcached. Cache ở GP247 nhằm **giảm truy vấn lặp**, không phải để tăng tốc storefront. Storefront nhanh hay chậm phụ thuộc yếu tố khác (server, ảnh, số truy vấn).
 
 **Câu 2: Vì sao không có tùy chọn cache sản phẩm?**
 Vì sản phẩm gắn với **giá và tồn kho** cần realtime. Cache chúng dễ gây giá cũ / tồn sai sau khi thay đổi hoặc sau mỗi đơn hàng. Đây là rủi ro tiền bạc, nên GP247 cố tình không cache sản phẩm.
@@ -182,8 +178,8 @@ Vì sản phẩm gắn với **giá và tồn kho** cần realtime. Cache chúng
 **Câu 3: Tôi sửa tên danh mục nhưng dropdown vẫn hiện tên cũ?**
 Từ bản 2026-08-12, việc sửa/xóa danh mục **tự** xóa cache đúng cách. Nếu vẫn thấy cũ (bản cũ hơn, hoặc dữ liệu đổi ngoài admin), vào màn **Hiệu năng & Cache** bấm **Xoá cache dữ liệu GP247**.
 
-**Câu 4: "Cache time" nên đặt bao nhiêu?**
-Mặc định **600 giây (10 phút)** là hợp lý. Đặt cao hơn nếu dữ liệu rất ít đổi; thấp hơn nếu muốn tươi nhanh. Nhập 0 hoặc số âm sẽ tự về 600 để tránh "cache vĩnh viễn" ngoài ý muốn.
+**Câu 4: Vì sao không còn chỉnh thời gian cache hay bật / tắt từng danh sách?**
+Vì đó là quyết định kỹ thuật phụ thuộc driver cache, không phải lựa chọn kinh doanh. Với driver `database` / `file`, cache ba danh sách này không làm site nhanh hơn nên GP247 đọc thẳng; với Redis / Memcached GP247 tự cache 10 phút, và danh mục / trang tự xoá cache khi sửa.
 
 **Câu 5: Nút "Xoá cache dữ liệu GP247" có xóa nhầm dữ liệu quan trọng không?**
 Không. Nút này (tức `cache_all`) chỉ xóa các nhóm cache của GP247 (`category`, `page`, `country`). Nó **không** flush toàn bộ cache hệ thống, nên không đụng tới cache SEO/sitemap hay các cache khác.
@@ -194,8 +190,8 @@ Có. Mặc định `CACHE_STORE=database` lưu cache trong bảng CSDL, chạy t
 **Câu 7: Tôi là lập trình viên, muốn cache dữ liệu riêng thì dùng gì?**
 Dùng `gp247_cache_set()` để lưu, và nếu cần vô hiệu hàng loạt theo cửa hàng/ngôn ngữ thì áp dụng bộ đôi `gp247_cache_version()` + `gp247_cache_bump()` như ví dụ ở mục "Dành cho lập trình viên".
 
-**Câu 8: Tắt `cache_status` có ảnh hưởng gì xấu không?**
-Không gây lỗi — chỉ là mọi danh sách sẽ đọc thẳng từ DB (thêm vài truy vấn). An toàn để tắt khi cần kiểm tra dữ liệu mới nhất.
+**Câu 8: Đổi sang Redis thì cần làm gì để ba danh sách dùng cache?**
+Không cần làm gì thêm: đặt `CACHE_STORE=redis` trong `.env`, bấm **Dựng lại cache cấu hình, route, view** — GP247 tự nhận ra driver và dùng cache cho ba danh sách.
 
 **Câu 9: Bảng `cache` trong CSDL có phình to mãi không?**
 Không. Laravel chỉ xoá một dòng cache hết hạn khi có người đọc lại đúng dòng đó, nên nhiều dòng cũ nằm lại. GP247 tự dọn: mỗi giờ, sau một lượt truy cập bất kỳ, xoá tối đa 500 dòng đã hết hạn — không cần cron. Dòng `cache_store` của `php artisan gp247:doctor` cho biết còn bao nhiêu dòng chờ dọn.
@@ -208,7 +204,7 @@ Không. `array` chỉ giữ cache trong một request — giới hạn đăng nh
 
 | Ngày | Phiên bản GP247 | Thay đổi |
 | --- | --- | --- |
-| 2026-12-02 | gp247/core 3.22.0 | Màn "Config Cache Manager" thành "Hiệu năng & Cache": thêm trạng thái cache, nút xoá cache dữ liệu GP247 / xoá cache sitemap / dựng lại cache cấu hình-route-view, hướng dẫn Redis; phần cấu hình cũ thành mục "Cache danh sách tra cứu" |
+| 2026-12-02 | gp247/core 3.22.0 | Màn "Config Cache Manager" thành "Hiệu năng & Cache": thêm trạng thái cache, nút xoá cache dữ liệu GP247 / xoá cache sitemap / dựng lại cache cấu hình-route-view, hướng dẫn Redis; bỏ 5 trường cấu hình cache danh sách — danh mục / trang / quốc gia tự dùng cache khi driver lưu trong bộ nhớ (Redis, Memcached) |
 
 ---
 
