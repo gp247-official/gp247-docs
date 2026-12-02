@@ -4,24 +4,24 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.13.0** (2026-11-29).
+and how to update. Latest release: **S-Cart 3.14.0** (2026-12-02).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.20.5** | 3.20.5 |
-| gp247/front | **3.11.0** | 3.15.0 |
-| gp247/shop | **3.12.0** | 3.16.0 |
-| gp247/mcp | **2.0.1** | 2.1.1 |
+| gp247/core | **3.20.5** | 3.22.0 |
+| gp247/front | **3.11.0** | 3.16.0 |
+| gp247/shop | **3.12.0** | 3.17.0 |
+| gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Below** the "Recommended minimum" column → [update](#how-to-update) when you can.
 - **At or above it** → your site has all the important improvements, even if you have not reinstalled S-Cart.
 - **Third-party libraries** → also run `composer audit`; see [Third-party libraries](#third-party-libraries).
 
 > ⚠️ **Note:** always update **all the packages together** with the command in [How to update](#how-to-update) — Composer picks
-> versions that fit each other (e.g. `gp247/shop` 3.16.0 needs `gp247/core` ≥ 3.19). Which lines are still supported: see
+> versions that fit each other (e.g. `gp247/shop` 3.17.0 needs `gp247/core` ≥ 3.22). Which lines are still supported: see
 > [Support lifecycle](#support-lifecycle).
 
 ## Support lifecycle
@@ -37,10 +37,9 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
   `composer require … -W` and `php artisan gp247:update` — see [Upgrading to the 3.x line](../install-upgrade/upgrade.md).
 
 ## Highlights
-- **Tidier backup screen** — one summary line per settings section, a progress panel with steps *(S-Cart 3.13)*
-- **Safer undo of a restore** — preview what will roll back, type a confirmation code *(S-Cart 3.13)*
-- **Error reports to Slack, Google Chat** — site errors go straight to your team chat *(S-Cart 3.13)*
-- **My data** — customers download a copy of their data and delete their own account, with time to change their mind *(S-Cart 3.12)*
+- **Product search through an index** — typing without accents still finds products, name matches come first *(S-Cart 3.14)*
+- **Faster product lists on large stores** — no longer slow down as the catalog grows *(S-Cart 3.14)*
+- **Performance & cache screen** — clear and rebuild caches right in the admin *(S-Cart 3.14)*
 
 ## How to update
 **Step 1 —** Back up the database and the site folder.
@@ -63,6 +62,36 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.14.0 — 2026-12-02
+**Product search through an index; large stores open product lists much faster.**
+
+**✨ New**
+- **Product search through an index** — typing without accents still finds products, name matches come first; kept up to date on
+  save, no cron; shared by the storefront, the admin, the REST API and MCP ([docs](../s-cart/product/product-search.md))
+- **Faster product lists on large stores** — the home page, categories and all products no longer slow down as the catalog grows
+- **Performance & cache screen** — see the cache driver in use, clear the cache by group, rebuild the config and route caches right
+  in the admin, handy on shared hosting without a command line ([docs](../system/cache-system.md))
+- **Connect an external search engine** — pick a driver (e.g. Meilisearch) in **Configuration → Search**; it takes over only after
+  its first sync and you are told when it falls out of sync; half-width katakana and hiragana find full-width katakana
+- **For developers:** search driver contract ([docs](../extension/create-search-driver.md)); plugins add buttons to the
+  Performance & cache screen; `gp247:shop-search-index` command; `gp247:cache-rebuild` returns an error code when a cache cannot be
+  rebuilt
+
+**🔧 Improvements:** queued mail now goes out with the right store's settings and language and with settings just saved *(sites
+using a queue)*; the home page no longer shows the "New products" block twice; enabling, disabling or updating a plugin no longer
+hangs the admin on sites using the config cache
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update` (creates the search index tables, adds 2 indexes to the product table —
+  run it off-peak on very large stores; removes the duplicate "New products" block)
+- Build the search index once in **Configuration → Search** (or `php artisan gp247:shop-search-index`); until then, search works
+  the old way
+- The **Cache** menu item is now **Performance & cache**; the 5 lookup list cache settings are gone — categories, pages and
+  countries use the cache on their own when the driver is Redis or Memcached
+- *(Running a queue worker)* run `php artisan queue:restart` so the worker picks up the new code
+
+<sub>Includes core 3.22.0 · front 3.16.0 · shop 3.17.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.14.0)</sub>
 
 ### S-Cart 3.13.0 — 2026-11-29
 **Easier-to-follow backups; site error reports straight to Slack and Google Chat.**
@@ -175,39 +204,10 @@ redirects also work for addresses that match no page (e.g. taken from the 404 lo
 
 <sub>Includes core 3.16.0 · front 3.12.0 · shop 3.13.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.10.0)</sub>
 
-### S-Cart 3.9.0 — 2026-11-18
-**Full SEO built in: an SEO tab for every product, automatic 301s when an address changes, an SEO check screen.**
-
-**✨ New**
-- **SEO tab for each piece of content** — your own Google title and description, share image, noindex and canonical for
-  products, categories, brands and pages ([docs](../seo/seo-content.md))
-- **Automatic 301 redirect when an address changes** — old links from Google, Facebook and bookmarks still take visitors to
-  the new page
-- **SEO check and 404 log screens** — list what is To fix / To review with a link to fix it, with a reminder in System alerts;
-  AI agents can read them through MCP ([docs](../seo/seo-monitoring.md))
-- **Google/Bing verification, title templates, IndexNow** right on the Meta & JSON-LD screen, with step-by-step help
-  ([docs](../seo/seo-settings.md))
-- **Private and filter pages hidden from Google automatically** — plus automatic hreflang and richer product JSON-LD
-  ([docs](../seo/seo-automatic.md))
-- **One Customize theme entry for every template** — pick a template, then open its settings page
-- **For developers:** plugins/templates plug into the SEO tab, sitemap, JSON-LD and system alerts; `gp247:doctor` also prints
-  package checks ([docs](../seo/seo-for-developers.md))
-
-**🔧 Improvements:** sub-store admins can only save and delete pages, links, layout blocks, brands and categories of their own
-store *(multi-store sites)*; a switched-off promotion no longer sets the selling price; the storefront shows 5 products per
-row on wide screens
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update` (creates the new SEO tables and menu)
-- Grant the two new screens **SEO check** and **404 log** to admins who are not the main administrator
-- *(Your own template, or an overridden `meta-head`)* follow the [template SEO contract](../seo/seo-for-developers.md#the-template-seo-contract) so robots, hreflang and verification tags are printed
-- *(Sites using the News plugin)* update News to 3.1.0 or later to get the SEO tab for news
-
-<sub>Includes core 3.15.0 · front 3.11.0 · shop 3.12.0 · mcp 2.1.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.9.0)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.9.0](https://github.com/gp247-official/s-cart/releases/tag/3.9.0) | 2026-11-18 | SEO built in: an SEO tab for each piece of content, automatic 301s, an SEO check screen |
 | [S-Cart 3.8.0](https://github.com/gp247-official/s-cart/releases/tag/3.8.0) | 2026-11-15 | Customers sort products their way; the extension library shows everything |
 | [S-Cart 3.7.0](https://github.com/gp247-official/s-cart/releases/tag/3.7.0) | 2026-11-13 | Names and content show exactly as you type them — no more `&amp;` |
 | [S-Cart 3.6.1](https://github.com/gp247-official/s-cart/releases/tag/3.6.1) | 2026-11-11 | Sturdier backup and restore for live sites and shared hosting |
@@ -271,4 +271,4 @@ exposed before a fix is released.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-29 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-02 · ✍️ **Author:** GP247</sub>
