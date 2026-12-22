@@ -15,7 +15,7 @@ The plugin exports these documents:
 | Receipt / Payment voucher | PDF | Standard voucher with signature boxes |
 | Cash book | Excel (.xlsx) | Vouchers in the filtered date range |
 | Debt report | Excel (.xlsx) | Customer and supplier debt summary |
-| Debt detail of one party | Excel (.xlsx), PDF | Each order, hand vouchers, opening balance, net debt |
+| Debt detail of one party | Excel (.xlsx), PDF | Each order, goods returned and money refunded (suppliers), hand vouchers, opening balance, net debt |
 
 How: open the document's detail page (or the list / debts page) and click **Export Excel** / **Export PDF**. The file is named after the document code and the export date (e.g. `PO_PO-20261003-0001_20261003.pdf`), so repeated exports do not overwrite each other.
 
@@ -106,4 +106,4 @@ Every business action is recorded: who created an order, who received goods and 
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-23 · ✍️ **Author:** GP247</sub>

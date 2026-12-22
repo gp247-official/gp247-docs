@@ -20,6 +20,8 @@ flowchart TD
     OUT --> DEBT
 ```
 
+Returning goods to a supplier is not in the diagram because **no money moves**: it lowers the debt and leaves the cash book alone. See [section 3](#supplier-debts-you-owe-suppliers).
+
 ## 1. The cash book
 Go to **Orders → [IO] Cash Flow**. Every money movement meets here:
 
@@ -47,7 +49,7 @@ Pick a date range at the top of the Cash Flow screen to see:
 |--------|---------|
 | Sales revenue | Money customers **actually paid** on sales orders, by **payment date** (minus what was refunded) |
 | Hand receipts | Total of hand receipt vouchers (including those written by collect requests) |
-| Supplier refunds | Total refunds recorded on return orders |
+| Supplier refunds | Money suppliers gave back, recorded under Refunds on return orders. Goods taken off the debt are **not** included |
 | Supplier refunds (purchase orders) | Total refunds recorded on purchase orders, without returned goods. This line only shows when there are any in the period. **Available since:** InOut 2.3.0 |
 | **Total income** | Sum of the lines above |
 | Purchase payments | Total payments recorded on purchase orders |
@@ -67,9 +69,33 @@ Click **Debts** from the Cash Flow screen. There is a party search box and a dat
 - **Net debt** = order debts − hand receipts + hand payments (of that customer).
 
 ### Supplier debts (you owe suppliers)
-- Lists suppliers with purchase orders **not fully paid**.
-- **Net debt** = purchase order debts + opening balance − return refunds − hand payments + hand receipts.
-- Money a supplier refunds **on a purchase order** is taken off what was paid on that order, so the order's outstanding amount goes up by the same amount. A **cancelled** order no longer counts towards the debt.
+This list shows the suppliers you still owe, and also suppliers who owe you after a return (marked **The supplier owes you**).
+
+**Net debt** is made up as follows:
+
+| Item | Debt | Note |
+|---|---|---|
+| Purchase orders not fully paid | Up | Order total − paid. **Draft** and **cancelled** orders do not count |
+| Opening balance | Up | Debt from before you used InOut |
+| Value of goods returned | **Down** | Unit cost × quantity returned, with tax, plus the costs of the return |
+| Refunds on return orders | **Up again** | The supplier paid in money, so nothing is taken off the debt |
+| Hand payments to the supplier | Down | Including vouchers created by pay-out requests |
+| Hand receipts from the supplier | Up | |
+
+In short: **goods going back lower the debt, money coming back raises it again.** Money a supplier refunds **on a purchase order** is taken off what was paid on that order, so the debt goes up again by the same amount.
+
+> ℹ️ **Available since:** InOut 2.4.0. In earlier versions the debt went down only when a refund was recorded, so many stores had to record money that did not exist just to lower the debt.
+
+### Check refunds recorded earlier
+Because the calculation changed, debts may differ right after updating to **InOut 2.4.0**. If your store ever recorded refunds on return orders, the Debts screen lists them for you to check. The system deletes none of them by itself, because only you know whether the money really arrived.
+
+![The list of earlier refunds to check on the Debts screen](./images/debt-refund-review_en.png)
+
+1. Go to **[IO] Cash Flow → Debts** and go through the list line by line.
+2. **The money really arrived** → leave it as it is.
+3. **Recorded only to lower the debt, no money** → click the return order code and delete it under **Refunds**. The cash book and the debt go down to the right figures. If it belongs to a closed period, reopen that period first and close it again afterwards.
+4. If you ever added a **negative cost** to a purchase order to take returned goods off the debt → delete that cost too, otherwise the debt goes down twice.
+5. When everything is checked, click **All checked** to hide the list.
 
 ### Opening balance (suppliers only)
 Use it when you **already owed a supplier** before using InOut:
@@ -180,10 +206,17 @@ Money a **payment gateway already collected** through a payment request is never
 
 → No. The history keeps who deleted it, when, and the voucher's contents.
 
+## Change history
+<!-- Only when logic/behavior changed. Newest row on top. One row per day. -->
+
+| Date | Version | Change |
+| --- | --- | --- |
+| 2026-12-23 | InOut 2.4.0 | The supplier debt goes down when goods are returned and up again when a refund is received (before, it went down when a refund was recorded); the Debts screen lists earlier refunds to check and also suppliers who owe you |
+
 ---
 
 ◀ [Part 2 — Return orders](./in-out-return-order.md) · [Index](./in-out.md) · [Part 4 — Sales orders](./in-out-sales-order-integration.md) ▶
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-23 · ✍️ **Author:** GP247</sub>

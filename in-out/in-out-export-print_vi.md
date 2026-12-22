@@ -15,7 +15,7 @@ Plugin xuất được các chứng từ sau:
 | Phiếu thu / Phiếu chi | PDF | Mẫu phiếu chuẩn có ô chữ ký |
 | Sổ thu chi | Excel (.xlsx) | Danh sách phiếu theo khoảng thời gian đang lọc |
 | Báo cáo công nợ | Excel (.xlsx) | Tổng hợp công nợ khách hàng và nhà cung cấp |
-| Chi tiết công nợ một đối tác | Excel (.xlsx), PDF | Từng đơn, phiếu thu/chi, số dư đầu kỳ, công nợ thực |
+| Chi tiết công nợ một đối tác | Excel (.xlsx), PDF | Từng đơn, hàng đã trả và tiền đã hoàn (nhà cung cấp), phiếu thu/chi, số dư đầu kỳ, công nợ thực |
 
 Cách lấy: mở trang chi tiết chứng từ (hoặc trang danh sách / công nợ) và nhấn **Export Excel** / **Export PDF**. File tải về đặt tên theo mã chứng từ và ngày xuất (ví dụ `PO_PO-20261003-0001_20261003.pdf`), nên lưu nhiều lần không ghi đè nhau.
 
@@ -106,4 +106,4 @@ Mọi thao tác nghiệp vụ đều được ghi lại: ai tạo đơn, ai nh�
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-23 · ✍️ **Tác giả (Author):** GP247</sub>

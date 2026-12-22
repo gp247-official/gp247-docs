@@ -15,7 +15,7 @@ Tài liệu này giới thiệu **InOut**, plugin đưa phần "hậu trường"
 | --- | --- | --- |
 | **Trang này** | InOut giải quyết việc gì, bức tranh tiền & tồn kho, yêu cầu hệ thống, cài đặt, phân quyền | Người đang cân nhắc hoặc vừa cài plugin |
 | [Phần 1 — Đơn nhập hàng](./in-out-purchase-order_vi.md) | Tạo → xác nhận → nhận hàng → thanh toán nhà cung cấp; trạng thái, chi phí phụ, giá vốn | Quản lý kho, người đặt hàng |
-| [Phần 2 — Đơn trả hàng](./in-out-return-order_vi.md) | Chọn đơn nhập gốc → trả hàng → nhận hoàn tiền; giới hạn số lượng trả | Quản lý kho, kế toán |
+| [Phần 2 — Đơn trả hàng](./in-out-return-order_vi.md) | Chọn đơn nhập gốc → trả hàng, công nợ giảm → ghi hoàn tiền nếu tiền về; giới hạn số lượng trả | Quản lý kho, kế toán |
 | [Phần 3 — Thu chi, công nợ & khóa sổ](./in-out-cashflow-and-debt_vi.md) | Sổ thu chi, bảng tổng kết, công nợ khách & nhà cung cấp, số dư đầu kỳ, thu/trả nợ qua yêu cầu thanh toán, khóa sổ | Kế toán, chủ doanh nghiệp |
 | [Phần 4 — Đơn hàng bán](./in-out-sales-order-integration_vi.md) | Doanh thu và công nợ khách lấy từ đơn bán của S-Cart như thế nào | Chủ cửa hàng, kế toán |
 | [Phần 5 — Xuất file, in ấn, tồn kho & lịch sử](./in-out-export-print_vi.md) | Export Excel/PDF, mẫu chứng từ có chữ ký, tồn kho tự động, lịch sử thao tác | Kế toán, người in chứng từ |
@@ -26,7 +26,8 @@ S-Cart quản lý tốt **chiều bán ra**: đơn hàng, khách hàng, tiền t
 InOut gom tất cả về **một chỗ, cùng trang quản trị bạn đang dùng**:
 
 - **Nhập hàng có quy trình.** Đơn nhập đi qua Nháp → Xác nhận → Nhận hàng → Thanh toán; nhận một phần, trả nhiều đợt đều được; tồn kho và giá vốn trung bình tự cập nhật lúc nhận hàng.
-- **Trả hàng gắn với đơn nhập gốc.** Không trả vượt số đã nhận; hoàn tiền từ nhà cung cấp tự thành phiếu thu.
+- **Trả hàng gắn với đơn nhập gốc.** Không trả vượt số đã nhận; trả hàng xong công nợ nhà cung cấp giảm ngay; tiền nhà cung cấp trả lại tự thành khoản thu trong sổ.
+- **Biết trước tác động.** Trước khi lưu, màn hình cho xem kho, quỹ và công nợ sẽ đổi từ bao nhiêu thành bao nhiêu.
 - **Một sổ thu chi cho mọi dòng tiền.** Tiền bán hàng, thanh toán nhà cung cấp, hoàn tiền, phiếu thu/chi thủ công — cùng nằm trong một bảng tổng kết theo kỳ.
 - **Công nợ hai chiều rõ ràng.** Khách nào còn nợ bạn, bạn còn nợ nhà cung cấp nào, bao nhiêu — và thu/trả ngay qua **yêu cầu thanh toán** (link thanh toán online hoặc ghi nhận tay).
 - **Khóa sổ theo kỳ.** Chốt số liệu đã báo cáo, không ai sửa được chứng từ của kỳ đã khóa.
@@ -47,18 +48,41 @@ flowchart TD
     CF --> DEBT["CÔNG NỢ"]
     SO -.->|chưa trả đủ| DEBT
     PO -.->|chưa trả đủ| DEBT
+    RO -.->|trừ nợ| DEBT
 ```
 
 Nguyên tắc phân công: **InOut quản lý chiều nhập vào và trả ra** (tồn kho tăng/giảm, tiền trả nhà cung cấp, tiền nhà cung cấp hoàn); **S-Cart quản lý chiều bán ra** (đơn hàng, trừ kho khi bán, tiền khách trả). InOut chỉ **đọc** đơn hàng bán để tính doanh thu và công nợ khách, không sửa đơn bán.
+
+## Biết trước tác động của mỗi thao tác
+
+> ℹ️ **Có từ:** InOut 2.4.0
+
+Trước khi lưu một thao tác làm đổi kho, quỹ hoặc công nợ, InOut mở khung **Kiểm tra trước khi lưu** với số thật của cửa hàng, dạng **trước → sau**. Bấm **Xác nhận** thì mới ghi; bấm **Đóng** thì không có gì thay đổi. Ghi xong, thông báo nhắc lại các con số kèm link tới nơi kiểm tra.
+
+| Thao tác | Kho | Quỹ | Công nợ | Kiểm tra lại ở |
+|---|---|---|---|---|
+| Xác nhận đơn nhập | – | – | Tăng theo tổng đơn | Công Nợ |
+| Nhận hàng | Tăng, tính lại giá vốn | – | – (đơn còn Nháp thì bắt đầu tính nợ) | Sản phẩm |
+| Thanh toán nhà cung cấp | – | Giảm | Giảm | Quản Lý Thu Chi, Công Nợ |
+| Nhà cung cấp hoàn tiền trên đơn nhập | – | Tăng | Tăng | Quản Lý Thu Chi, Công Nợ |
+| Hủy đơn nhập | Trừ lại số đã nhận | – | Bỏ phần còn nợ của đơn | Sản phẩm, Công Nợ |
+| **Trả hàng** | Giảm | **Không đổi** | **Giảm** | Sản phẩm, Công Nợ |
+| **Hoàn tiền ở đơn trả** | – | **Tăng** | **Tăng lại** | Quản Lý Thu Chi, Công Nợ |
+| Phiếu thu/chi cho khách, nhà cung cấp | – | Tăng / giảm | Theo đối tượng của phiếu | Quản Lý Thu Chi, Công Nợ |
+
+Xóa một khoản đã ghi thì tác động ngược lại, và khung cũng hiện trước khi xóa. Khóa và mở sổ kỳ cũng có khung, cho biết chứng từ đến ngày nào bị khóa hoặc sửa lại được.
+
+- Thao tác không được phép (ví dụ trả tiền vượt tổng đơn) thì khung nói rõ lý do và không có nút Xác nhận.
+- Nhân viên không có quyền xem quỹ hoặc công nợ chỉ thấy tăng hay giảm bao nhiêu, không thấy số dư.
 
 ## Plugin làm được gì
 
 | Nhóm | Chức năng |
 |---|---|
 | Đơn nhập hàng | Tạo đơn theo nhà cung cấp; nhiều dòng sản phẩm, số lượng lẻ, thuế suất từng dòng, chi phí phụ (kể cả chiết khấu âm); xác nhận; nhận hàng nhiều đợt; thanh toán nhiều đợt; ghi nhận nhà cung cấp hoàn tiền; hủy đơn có kiểm tra điều kiện; lọc theo mã, nhà cung cấp, trạng thái, khoảng ngày |
-| Đơn trả hàng | Tạo từ đơn nhập đã nhận; chặn trả vượt số nhận; trả nhiều đợt; hoàn tiền nhiều đợt, chặn hoàn vượt; hủy đơn chưa trả, chưa hoàn tiền |
+| Đơn trả hàng | Tạo từ đơn nhập đã nhận; chặn trả vượt số nhận; trả nhiều đợt, công nợ giảm theo hàng đã trả; ghi hoàn tiền nhiều đợt, chặn hoàn vượt; hủy đơn chưa trả, chưa hoàn tiền |
 | Sổ thu chi | Phiếu thu/chi thủ công theo đối tượng (khách / nhà cung cấp / khác); phiếu thu của khách gắn được vào đơn bán để không đếm trùng; bảng tổng kết theo kỳ với phân tích thu/chi từng nguồn; bốn tab: phiếu thủ công, đơn hàng bán, đơn nhập, đơn trả |
-| Công nợ | Danh sách khách còn nợ và nhà cung cấp bạn còn nợ; chi tiết từng đơn; số dư đầu kỳ nhà cung cấp; **tạo yêu cầu thu nợ / trả nợ** thẳng từ màn chi tiết công nợ |
+| Công nợ | Danh sách khách còn nợ, nhà cung cấp bạn còn nợ và nhà cung cấp đang nợ lại bạn; chi tiết từng đơn; số dư đầu kỳ nhà cung cấp; **tạo yêu cầu thu nợ / trả nợ** thẳng từ màn chi tiết công nợ |
 | Khóa sổ | Khóa đến một ngày, mở lại khi cần; mọi chứng từ có ngày trong kỳ đã khóa đều không sửa được — kể cả tiền ghi vào đơn hàng bán |
 | Xuất & in | Excel/PDF cho đơn nhập, đơn trả, phiếu thu/chi, sổ thu chi, báo cáo công nợ; mẫu có logo và ô chữ ký |
 | Lịch sử | Ai tạo, nhận, thanh toán, hủy, sửa, xóa — kèm thời điểm, xem ngay trong chi tiết từng chứng từ |
@@ -141,4 +165,4 @@ Riêng nút **Tạo yêu cầu thu nợ / trả nợ** ở màn công nợ cần
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-23 · ✍️ **Tác giả (Author):** GP247</sub>

@@ -15,7 +15,7 @@ This is the **index page** of the InOut documentation set. The five other parts 
 | --- | --- | --- |
 | **This page** | What InOut solves, the money & stock picture, requirements, installation, permissions | People evaluating or who just installed the plugin |
 | [Part 1 — Purchase orders](./in-out-purchase-order.md) | Create → confirm → receive → pay the supplier; statuses, extra costs, cost price | Warehouse managers, buyers |
-| [Part 2 — Return orders](./in-out-return-order.md) | Pick the original purchase order → return → receive the refund; return quantity limits | Warehouse managers, accountants |
+| [Part 2 — Return orders](./in-out-return-order.md) | Pick the original purchase order → return, debt goes down → record a refund if money comes; return quantity limits | Warehouse managers, accountants |
 | [Part 3 — Cash flow, debts & period closing](./in-out-cashflow-and-debt.md) | Cash book, summary, customer & supplier debts, opening balances, collecting/paying debts through payment requests, period closing | Accountants, business owners |
 | [Part 4 — Sales orders](./in-out-sales-order-integration.md) | How revenue and customer debts are taken from S-Cart sales orders | Store owners, accountants |
 | [Part 5 — Export, printing, stock & history](./in-out-export-print.md) | Excel/PDF export, document templates with signature boxes, automatic stock, operation history | Accountants, whoever prints documents |
@@ -26,7 +26,8 @@ S-Cart handles the **selling side** well: orders, customers, money received on a
 InOut gathers all of it in **one place, the admin you already use**:
 
 - **Purchasing with a process.** A purchase order goes Draft → Confirmed → Received → Paid; partial receipts and several payments are fine; stock and the average cost price update by themselves when goods are received.
-- **Returns tied to the original purchase.** Never return more than was received; a supplier refund becomes a receipt voucher on its own.
+- **Returns tied to the original purchase.** Never return more than was received; the supplier debt goes down as soon as goods are returned; money the supplier gives back enters the cash book by itself.
+- **Know the impact first.** Before saving, the screen shows what stock, cash and debt will change from and to.
 - **One cash book for every money flow.** Sales money, supplier payments, refunds, hand receipts and payments — one summary per period.
 - **Clear two-way debts.** Which customers owe you, which suppliers you owe, how much — and collect or pay straight away through **payment requests** (online pay link or hand entry).
 - **Period closing.** Lock the figures you already reported; nobody can edit a document in a closed period.
@@ -47,18 +48,41 @@ flowchart TD
     CF --> DEBT["DEBTS"]
     SO -.->|not fully paid| DEBT
     PO -.->|not fully paid| DEBT
+    RO -.->|off the debt| DEBT
 ```
 
 Division of work: **InOut manages goods coming in and going back** (stock up/down, money paid to suppliers, money suppliers refund); **S-Cart manages goods going out** (orders, stock deducted on sale, money customers pay). InOut only **reads** sales orders to compute revenue and customer debts; it never edits them.
+
+## Know the impact before you save
+
+> ℹ️ **Available since:** InOut 2.4.0
+
+Before saving an action that changes stock, cash or debt, InOut opens the **Check before saving** box with the real figures of your store, **before → after**. Nothing is recorded until you click **Confirm**; click **Close** and nothing changes. Once saved, the message repeats the figures with links to where you can check them.
+
+| Action | Stock | Cash book | Debt | Check it at |
+|---|---|---|---|---|
+| Confirm a purchase order | – | – | Up by the order total | Debts |
+| Receive goods | Up, average cost recalculated | – | – (a Draft order starts to count as debt) | Product |
+| Pay a supplier | – | Down | Down | Cash Flow, Debts |
+| Supplier refund on a purchase order | – | Up | Up | Cash Flow, Debts |
+| Cancel a purchase order | Received goods taken out | – | What was still owed on the order is dropped | Product, Debts |
+| **Return goods** | Down | **Does not change** | **Down** | Product, Debts |
+| **Refund on a return order** | – | **Up** | **Up again** | Cash Flow, Debts |
+| Receipt / payment for a customer or supplier | – | Up / down | Depends on the party of the voucher | Cash Flow, Debts |
+
+Deleting a recorded item has the opposite effect, and the box appears before deleting too. Closing and reopening a period also shows a box, telling up to which date documents are locked or can be changed again.
+
+- If an action is not allowed (for example paying more than the order total), the box says why and has no Confirm button.
+- Staff without access to the cash book or debts only see how much goes up or down, not the balances.
 
 ## What the plugin does
 
 | Area | Features |
 |---|---|
 | Purchase orders | Order per supplier; many product lines, fractional quantities, tax rate per line, extra costs (negative for discounts); confirm; receive in several deliveries; pay in several instalments; record supplier refunds; cancel with a check of the conditions; filter by code, supplier, status, date range |
-| Return orders | Created from a received purchase order; cannot return more than received; return in several batches; refunds in several instalments, never above the refundable total; cancel while nothing returned or refunded |
+| Return orders | Created from a received purchase order; cannot return more than received; return in several batches, the debt goes down with the goods returned; refunds in several instalments, never above the refundable total; cancel while nothing returned or refunded |
 | Cash book | Hand receipts/payments per party (customer / supplier / other); a customer receipt can be attached to a sales order so money is never counted twice; period summary with an income/expense breakdown per source; four tabs: hand vouchers, sales orders, purchase orders, return orders |
-| Debts | Customers who owe you and suppliers you owe; per-order detail; supplier opening balances; **create a collect / pay-out request** straight from the debt detail screen |
+| Debts | Customers who owe you, suppliers you owe and suppliers who owe you; per-order detail; supplier opening balances; **create a collect / pay-out request** straight from the debt detail screen |
 | Period closing | Close up to a date, reopen when needed; every document dated inside a closed period is frozen — including money posted to sales orders |
 | Export & print | Excel/PDF for purchase orders, return orders, receipt/payment vouchers, the cash book and debt reports; templates with logo and signature boxes |
 | History | Who created, received, paid, cancelled, edited, deleted — with timestamps, visible in each document's detail |
@@ -141,4 +165,4 @@ The **Create collect / pay-out request** button on the debt screens additionally
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-23 · ✍️ **Author:** GP247</sub>

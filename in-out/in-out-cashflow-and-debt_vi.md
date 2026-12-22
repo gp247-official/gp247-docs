@@ -20,6 +20,8 @@ flowchart TD
     OUT --> DEBT
 ```
 
+Trả hàng cho nhà cung cấp không có trong sơ đồ vì **không có tiền di chuyển**: nó làm giảm công nợ, không làm đổi quỹ. Xem [mục 3](#công-nợ-nhà-cung-cấp-bạn-nợ-nhà-cung-cấp).
+
 ## 1. Sổ thu chi
 Vào **Đơn hàng → [IO] Quản Lý Thu Chi**. Đây là nơi tập trung mọi giao dịch tiền:
 
@@ -47,7 +49,7 @@ Chọn khoảng thời gian ở đầu trang Quản Lý Thu Chi để xem:
 |--------|---------|
 | Doanh thu bán hàng | Tiền khách **đã trả** cho đơn hàng bán, tính theo **ngày thu** (trừ phần đã hoàn lại) |
 | Phiếu thu thủ công | Tổng phiếu thu nhập tay (kể cả phiếu do yêu cầu thu nợ tạo) |
-| Hoàn tiền từ NCC | Tổng hoàn tiền ghi ở đơn trả hàng |
+| Hoàn tiền từ NCC | Tổng tiền nhà cung cấp trả lại, ghi ở mục Hoàn Tiền của đơn trả hàng. Giá trị hàng trả được trừ vào nợ **không** nằm ở đây |
 | Nhà cung cấp hoàn (đơn nhập) | Tổng tiền nhà cung cấp hoàn, ghi ngay trên đơn nhập và không kèm trả hàng. Dòng này chỉ hiện khi trong kỳ có phát sinh. **Có từ:** InOut 2.3.0 |
 | **Tổng thu** | Cộng các dòng trên |
 | Chi mua hàng | Tổng thanh toán ghi ở đơn nhập hàng |
@@ -67,9 +69,33 @@ Bấm **Công Nợ** từ màn Quản Lý Thu Chi. Có ô tìm theo tên đối 
 - **Công nợ thực** = công nợ các đơn − phiếu thu thủ công + phiếu chi thủ công (của khách đó).
 
 ### Công nợ nhà cung cấp (bạn nợ nhà cung cấp)
-- Liệt kê nhà cung cấp có đơn nhập **chưa thanh toán đủ**.
-- **Công nợ thực** = công nợ đơn nhập + số dư đầu kỳ − hoàn tiền trả hàng − phiếu chi thủ công + phiếu thu thủ công.
-- Tiền nhà cung cấp hoàn **trên đơn nhập** được trừ khỏi số đã trả của đơn đó, nên phần còn nợ của đơn tăng lại tương ứng. Đơn bị **hủy** không còn tính vào công nợ.
+Màn này liệt kê nhà cung cấp mà bạn còn nợ, và cả nhà cung cấp đang nợ lại bạn sau khi trả hàng (ghi rõ **Nhà cung cấp nợ bạn**).
+
+**Công nợ thực** được cộng trừ như sau:
+
+| Khoản | Công nợ | Ghi chú |
+|---|---|---|
+| Đơn nhập chưa trả hết | Tăng | Tổng đơn − đã thanh toán. Đơn **Nháp** và đơn **đã hủy** không tính |
+| Số dư đầu kỳ | Tăng | Nợ có từ trước khi dùng InOut |
+| Giá trị hàng đã trả | **Giảm** | Đơn giá nhập × số đã trả, kèm thuế, cộng chi phí của đơn trả |
+| Hoàn tiền ở đơn trả hàng | **Tăng lại** | Nhà cung cấp đã trả bằng tiền nên không trừ nợ nữa |
+| Phiếu chi thủ công cho nhà cung cấp | Giảm | Kể cả phiếu do yêu cầu trả nợ tạo |
+| Phiếu thu thủ công từ nhà cung cấp | Tăng | |
+
+Nói ngắn gọn: **hàng trả đi làm nợ giảm, tiền nhận về làm nợ tăng lại.** Tiền nhà cung cấp hoàn **trên đơn nhập** được trừ khỏi số đã thanh toán của đơn đó, nên công nợ cũng tăng lại tương ứng.
+
+> ℹ️ **Có từ:** InOut 2.4.0. Ở các bản trước, công nợ chỉ giảm khi ghi hoàn tiền, nên nhiều cửa hàng phải ghi khoản tiền không có thật để trừ nợ.
+
+### Rà lại các khoản hoàn tiền cũ
+Vì cách tính đổi, công nợ có thể khác trước ngay sau khi cập nhật lên **InOut 2.4.0**. Nếu cửa hàng từng ghi hoàn tiền trên đơn trả, màn Công Nợ hiện danh sách các khoản đó để bạn rà. Hệ thống không tự xóa khoản nào, vì chỉ bạn biết tiền có về thật hay không.
+
+![Danh sách các khoản hoàn tiền cũ cần rà ở màn Công Nợ](./images/debt-refund-review_vi.png)
+
+1. Vào **[IO] Quản Lý Thu Chi → Công Nợ**, xem từng dòng trong danh sách.
+2. **Tiền có về thật** → giữ nguyên.
+3. **Chỉ ghi để trừ nợ, không có tiền** → bấm mã đơn trả, xóa khoản đó ở mục **Hoàn Tiền**. Quỹ và công nợ giảm về đúng. Khoản thuộc kỳ đã khóa sổ thì mở lại kỳ đó trước, xóa xong khóa lại.
+4. Từng thêm **chi phí âm** vào đơn nhập để trừ tiền hàng trả → xóa cả chi phí đó, nếu không công nợ bị trừ hai lần.
+5. Xong hết thì bấm **Đã rà xong** để ẩn danh sách.
 
 ### Số dư đầu kỳ (chỉ cho nhà cung cấp)
 Dùng khi bạn **đã nợ nhà cung cấp từ trước** khi dùng InOut:
@@ -180,10 +206,17 @@ Riêng tiền **cổng thanh toán đã thực thu** qua yêu cầu thanh toán 
 
 → Không. Lịch sử lưu ai xóa, khi nào, nội dung phiếu.
 
+## Lịch sử thay đổi
+<!-- Chỉ ghi khi có thay đổi về logic/hành vi. Dòng mới nhất ở trên cùng. Mỗi ngày một dòng. -->
+
+| Ngày | Phiên bản | Thay đổi |
+| --- | --- | --- |
+| 2026-12-23 | InOut 2.4.0 | Công nợ nhà cung cấp giảm khi trả hàng, tăng lại khi nhận hoàn tiền (trước đây giảm khi ghi hoàn tiền); màn Công Nợ có danh sách khoản hoàn tiền cũ cần rà và cả nhà cung cấp đang nợ lại bạn |
+
 ---
 
 ◀ [Phần 2 — Đơn trả hàng](./in-out-return-order_vi.md) · [Mục lục](./in-out_vi.md) · [Phần 4 — Đơn hàng bán](./in-out-sales-order-integration_vi.md) ▶
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-23 · ✍️ **Tác giả (Author):** GP247</sub>

@@ -33,7 +33,12 @@ If it worked, you land on the order detail page in **Draft** status. Every amoun
 
 ### Step 2 — Confirm the order
 1. Open a **Draft** order and click **Confirm**.
-2. The order becomes **Confirmed**, ready to receive. The product list is now locked.
+2. The **Check before saving** box shows how much the debt to the supplier will go up. If it is right, click **Confirm**.
+3. The order becomes **Confirmed**, ready to receive, and **starts to count as debt**. The product list is now locked.
+
+![The Check before saving box when confirming a purchase order: cash does not change, the supplier debt goes up](./images/purchase-confirm_en.png)
+
+> ℹ️ **Available since:** InOut 2.4.0 — this box appears before every action that changes stock, cash or debt, see [Know the impact before you save](./in-out.md#know-the-impact-before-you-save).
 
 ### Step 3 — Receive goods (into stock)
 1. On the order detail, enter **Qty received** on each line and click **Update qty**.
@@ -59,7 +64,7 @@ Use this when the supplier gives back money on a purchase order and **no goods a
 2. The amount is prefilled with everything paid; lower it if the supplier refunds only part. Pick the **refund date**, and add a method and a note if needed.
 3. Click **+ Record**. Several instalments are fine.
 
-*Paid* then goes down, *Remaining* goes up by the same amount, and a **receipt voucher** appears in the cash book by itself. The original payment is kept, so you can still see both the money going out and the money coming back.
+*Paid* then goes down, *Remaining* and the debt go up by the same amount, and a **receipt voucher** appears in the cash book by itself. The original payment is kept, so you can still see both the money going out and the money coming back.
 
 ![Supplier Refunds section on the purchase order detail, with one refund recorded](./images/purchase-supplier-refund_en.png)
 
@@ -72,7 +77,7 @@ Entered by mistake? Click **Delete** on that line. A refund cannot be more than 
 Cancelling is for orders **entered by mistake or no longer going ahead**. If you are really sending goods back to the supplier, do not cancel; create a [return order](./in-out-return-order.md).
 
 1. On the order detail, click **Cancel Order**. A box opens on the page and the system checks the order.
-2. The order **can be cancelled**: the box shows which products leave the stock and which empty returns are cancelled along. Enter the **reason for cancelling** (required) and click **Confirm cancellation**.
+2. The order **can be cancelled**: the box shows which products leave the stock, how the debt changes and which empty returns are cancelled along. Enter the **reason for cancelling** (required) and click **Confirm cancellation**.
 3. The order **cannot be cancelled yet**: the box lists everything to settle, with the real figures and a button straight to the right place. When done, come back to the order and click **Cancel Order** again.
 
 ![Cancellation box listing what must be settled before the purchase order can be cancelled](./images/purchase-cancel-blocked_en.png)
@@ -153,7 +158,7 @@ Each rule has a business reason:
 ## Q&A
 **Q1: Must I "Confirm" before I can receive?**
 
-→ Follow Draft → Confirm → Receive to keep data clean. Product lines can only be added/removed in **Draft**, so check the list carefully before confirming.
+→ No: you can receive goods on a Draft order, and the order counts as debt from then on. Still, follow Draft → Confirm → Receive to keep data clean. Product lines can only be added/removed in **Draft**, so check the list carefully before confirming.
 
 **Q2: I entered the wrong received quantity — how do I fix it?**
 
@@ -161,7 +166,7 @@ Each rule has a business reason:
 
 **Q3: What is a negative extra cost for?**
 
-→ To record a **discount** the supplier gives you. A cost of `-200,000` lowers the order's grand total.
+→ To record a **discount** the supplier gives you. A cost of `-200,000` lowers the order's grand total. Do not use it to take returned goods off the debt: a return order already does that, so the debt would go down twice.
 
 **Q4: Why can't I add a product to the order?**
 
@@ -192,6 +197,7 @@ Each rule has a business reason:
 
 | Date | Version | Change |
 | --- | --- | --- |
+| 2026-12-23 | InOut 2.4.0 | A check box shows the figures before → after saving; the order detail screen has a Confirm button and accepts negative costs |
 | 2026-12-22 | InOut 2.3.0 | Orders with goods received can be cancelled when four conditions are met, with a required reason (before, only orders with nothing received); new Supplier refunds section |
 
 ---
@@ -201,4 +207,4 @@ Each rule has a business reason:
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-23 · ✍️ **Author:** GP247</sub>

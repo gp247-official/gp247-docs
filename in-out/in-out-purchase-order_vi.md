@@ -33,7 +33,12 @@ Nếu thành công, bạn được đưa tới trang chi tiết đơn, trạng t
 
 ### Bước 2 — Xác nhận đơn hàng
 1. Mở chi tiết đơn đang **Nháp**, nhấn **Xác nhận**.
-2. Đơn chuyển sang **Đã xác nhận**, sẵn sàng để nhận hàng. Danh sách sản phẩm từ đây bị khóa.
+2. Khung **Kiểm tra trước khi lưu** cho biết công nợ với nhà cung cấp sẽ tăng bao nhiêu. Đúng thì bấm **Xác nhận**.
+3. Đơn chuyển sang **Đã xác nhận**, sẵn sàng để nhận hàng, và **bắt đầu tính vào công nợ**. Danh sách sản phẩm từ đây bị khóa.
+
+![Khung Kiểm tra trước khi lưu khi xác nhận đơn nhập: quỹ không đổi, công nợ nhà cung cấp tăng](./images/purchase-confirm_vi.png)
+
+> ℹ️ **Có từ:** InOut 2.4.0 — khung kiểm tra này hiện trước mọi thao tác làm đổi kho, quỹ hoặc công nợ, xem [Biết trước tác động của mỗi thao tác](./in-out_vi.md#biết-trước-tác-động-của-mỗi-thao-tác).
 
 ### Bước 3 — Nhận hàng (nhập kho)
 1. Trong chi tiết đơn, tại mỗi dòng sản phẩm nhập **SL thực nhận** rồi bấm **Cập nhật SL**.
@@ -59,7 +64,7 @@ Dùng khi nhà cung cấp trả lại tiền của đơn nhập mà **không có
 2. Ô số tiền điền sẵn toàn bộ số đã trả; sửa lại nếu nhà cung cấp chỉ hoàn một phần. Chọn **ngày hoàn**, nhập phương thức và ghi chú nếu cần.
 3. Bấm **+ Ghi nhận**. Có thể ghi nhiều đợt.
 
-Sau khi ghi, *Đã thanh toán* giảm, *Còn lại* tăng tương ứng, và một **phiếu thu** tự xuất hiện trong sổ thu chi. Khoản thanh toán cũ vẫn được giữ, nên bạn xem lại được cả lúc tiền đi lẫn lúc tiền về.
+Sau khi ghi, *Đã thanh toán* giảm, *Còn lại* và công nợ tăng tương ứng, và một **phiếu thu** tự xuất hiện trong sổ thu chi. Khoản thanh toán cũ vẫn được giữ, nên bạn xem lại được cả lúc tiền đi lẫn lúc tiền về.
 
 ![Mục Nhà Cung Cấp Hoàn Tiền trong chi tiết đơn nhập, đã ghi nhận một khoản hoàn](./images/purchase-supplier-refund_vi.png)
 
@@ -72,7 +77,7 @@ Ghi nhầm thì bấm **Xóa** ở dòng đó. Số tiền hoàn không được
 Hủy dành cho đơn **ghi nhầm hoặc không thực hiện nữa**. Đang trả hàng thật cho nhà cung cấp thì đừng hủy đơn, hãy tạo [đơn trả hàng](./in-out-return-order_vi.md).
 
 1. Trong chi tiết đơn, bấm **Hủy đơn**. Hệ thống mở một khung ngay trên trang và kiểm tra đơn.
-2. Đơn **đủ điều kiện**: khung cho biết những sản phẩm nào sẽ bị trừ khỏi kho và đơn trả còn trống nào được hủy theo. Nhập **lý do hủy** (bắt buộc) rồi bấm **Xác nhận hủy đơn**.
+2. Đơn **đủ điều kiện**: khung cho biết những sản phẩm nào sẽ bị trừ khỏi kho, công nợ sẽ đổi thế nào và đơn trả còn trống nào được hủy theo. Nhập **lý do hủy** (bắt buộc) rồi bấm **Xác nhận hủy đơn**.
 3. Đơn **chưa đủ điều kiện**: khung liệt kê từng việc còn vướng, kèm số liệu thật và nút đi tới đúng chỗ xử lý. Làm xong, quay lại đơn và bấm **Hủy đơn** lần nữa.
 
 ![Khung hủy đơn liệt kê các việc cần xử lý trước khi hủy được đơn nhập](./images/purchase-cancel-blocked_vi.png)
@@ -153,7 +158,7 @@ Mỗi ràng buộc đều có lý do nghiệp vụ:
 ## Hỏi & Đáp (Q&A)
 **Câu 1: Tôi có bắt buộc phải "Xác nhận" rồi mới nhận hàng được không?**
 
-→ Nên theo trình tự Nháp → Xác nhận → Nhận hàng để dữ liệu rõ ràng. Việc thêm/xóa dòng sản phẩm chỉ làm được khi đơn còn **Nháp**, nên hãy rà kỹ danh sách trước khi xác nhận.
+→ Không bắt buộc: nhận hàng ngay trên đơn Nháp vẫn được, và đơn tính vào công nợ từ lúc đó. Nhưng nên theo trình tự Nháp → Xác nhận → Nhận hàng để dữ liệu rõ ràng. Việc thêm/xóa dòng sản phẩm chỉ làm được khi đơn còn **Nháp**, nên hãy rà kỹ danh sách trước khi xác nhận.
 
 **Câu 2: Nhập nhầm số lượng thực nhận thì sửa thế nào?**
 
@@ -161,7 +166,7 @@ Mỗi ràng buộc đều có lý do nghiệp vụ:
 
 **Câu 3: Chi phí phụ nhập số âm để làm gì?**
 
-→ Để ghi **chiết khấu/giảm giá** nhà cung cấp cho bạn. Ví dụ chi phí `-200.000` làm giảm tổng cộng của đơn.
+→ Để ghi **chiết khấu/giảm giá** nhà cung cấp cho bạn. Ví dụ chi phí `-200.000` làm giảm tổng cộng của đơn. Đừng dùng cách này để trừ tiền hàng trả: đơn trả hàng đã tự giảm công nợ, làm thêm sẽ trừ hai lần.
 
 **Câu 4: Tại sao tôi không thêm được sản phẩm vào đơn?**
 
@@ -192,6 +197,7 @@ Mỗi ràng buộc đều có lý do nghiệp vụ:
 
 | Ngày | Phiên bản | Thay đổi |
 | --- | --- | --- |
+| 2026-12-23 | InOut 2.4.0 | Có khung kiểm tra số liệu trước → sau trước khi lưu; màn chi tiết đơn có nút Xác nhận và nhận chi phí âm |
 | 2026-12-22 | InOut 2.3.0 | Hủy được cả đơn đã nhận hàng khi đủ bốn điều kiện, bắt buộc lý do (trước đây chỉ hủy được đơn chưa nhận hàng); thêm mục Nhà cung cấp hoàn tiền |
 
 ---
@@ -201,4 +207,4 @@ Mỗi ràng buộc đều có lý do nghiệp vụ:
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-23 · ✍️ **Tác giả (Author):** GP247</sub>
