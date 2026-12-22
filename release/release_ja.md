@@ -4,15 +4,15 @@
 
 ## はじめに
 このページは S-Cart（3.x 系）の**サイト運営者・管理者**向けです。各リリースの新機能、推奨バージョン、更新方法がわかります。
-最新リリース: **S-Cart 3.15.0**（2026-12-22）。
+最新リリース: **S-Cart 3.15.1**（2026-12-23）。
 
 ## 推奨バージョン
 `php artisan gp247:info`（または `composer show "gp247/*"`）を実行し、各行を **推奨最低バージョン** の列と比べます。
 
 | パッケージ | 推奨最低バージョン | 最新 |
 | --- | --- | --- |
-| gp247/core | **3.23.0** | 3.23.0 |
-| gp247/front | **3.16.1** | 3.16.1 |
+| gp247/core | **3.23.0** | 3.23.1 |
+| gp247/front | **3.16.1** | 3.16.2 |
 | gp247/shop | **3.12.0** | 3.17.3 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
@@ -64,6 +64,20 @@ php artisan gp247:update
 
 ## リリース一覧
 新しい順です。*x.**Y*** リリースは新機能を含み、*x.y.**Z*** リリースは不具合の修正のみです。
+
+### S-Cart 3.15.1 — 2026-12-23
+robots.txt、メンテナンスモード、管理画面の検索付き選択欄を改善したリリースです。
+
+**🔧 改善:** 管理画面で編集した robots.txt が Google や Bing に届くようになりました。メンテナンス中のストアは 503（後で再訪問）を返すため、
+検索エンジンにメンテナンスページが登録されません。検索付きの選択欄は保存済みの値を常に表示し、項目を追加しても既存の項目が残ります
+
+**📋 更新時の対応**
+- `composer update` の後に `php artisan gp247:update` を実行（初期の `public/robots.txt` を削除します。ご自身で作成したファイルは残ります）
+- サイトの `/robots.txt` を開き、**Meta & JSON-LD** 画面の内容が表示されることを確認してください。以前その画面で書いたルールは、今回から有効になります
+- *（nginx のサイト。このリリースより前にインストールした Docker 環境を含む）* `/robots.txt` が 404 になる場合は、nginx の設定を 1 行変更してください
+  （[ドキュメント](../seo/seo-settings_ja.md)）
+
+<sub>含まれるパッケージ: core 3.23.1 · front 3.16.2 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.1)</sub>
 
 ### S-Cart 3.15.0 — 2026-12-22
 **パスワードをなくしてもバックアップキーをリセット可能に。管理者権限もより厳格になりました。**
@@ -174,31 +188,10 @@ php artisan gp247:update
 
 <sub>含まれるもの: core 3.19.0 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.12.0)</sub>
 
-### S-Cart 3.11.0 — 2026-11-23
-**複製は元の SEO を引き継がず、新規インストールは S-Cart の名前とロゴ入り。**
-
-**✨ 新機能**
-- **複製で SEO をコピーしない** — 商品・ページの複製は SEO タブが空から始まり、元と同じタイトルで Google に出ません
-  （[ドキュメント](../s-cart/product/product-duplicate_ja.md)）
-- **新規インストールに S-Cart の名前とロゴ** — ストア名、管理画面、あいさつ文、メニューを S-Cart 向けに設定。稼働中のサイトは変わりません
-- **カスタム設定に保存ボタン** — 複数行を編集してから 1 回で保存。ほかの設定タブと同じ操作
-- **フッターに Facebook グループ** — 標準テーマで Facebook の隣に Facebook グループのアイコン
-- **開発者向け:** SEO プラグイン用の接続点（SEO チェックのコンテンツ取得元、追加 JSON-LD、プラグインの 301）。core・front・shop・mcp の
-  公開テストスイートと CI、共通のテストヘルパー。GP247 上の製品はインストール時に名前とロゴを指定可能
-
-**🔧 改善:** 独自の説明がないページにストアの説明を繰り返さなくなりました。SEO チェックが MariaDB で動作するようになりました。
-エラーページへのリダイレクト項目は、直近 7 日間に 404 を返した転送先だけを表示するようになりました
-
-**📋 更新時の対応**
-- `composer update` のあと `php artisan gp247:update` を実行（Facebook のリンクのキーを `group_url` に変更。設定済みのリンクは保持）
-- *（独自テンプレート）* Facebook のリンクが `fanpage_url` を読んでいる場合は `group_url` を読み、`fanpage_url` を予備として残してください
-- *（ニュースプラグインを使うサイト）* 記事を複製するには News を 3.2.0 以上に更新してください
-
-<sub>含まれるパッケージ: core 3.18.0 · front 3.14.2 · shop 3.14.1 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.11.0)</sub>
-
 ### 以前のリリース
 | リリース | 日付 | 概要 |
 | --- | --- | --- |
+| [S-Cart 3.11.0](https://github.com/gp247-official/s-cart/releases/tag/3.11.0) | 2026-11-23 | 商品・ページの複製に元の SEO を引き継がない。新規インストールに S-Cart の名前とロゴ |
 | [S-Cart 3.10.0](https://github.com/gp247-official/s-cart/releases/tag/3.10.0) | 2026-11-20 | GA4・Meta ピクセルは ID を貼るだけ、Cookie バナー付き。商品はボタン 1 つで複製 |
 | [S-Cart 3.9.0](https://github.com/gp247-official/s-cart/releases/tag/3.9.0) | 2026-11-18 | SEO を標準装備：コンテンツごとの SEO タブ、自動 301、SEO チェック画面 |
 | [S-Cart 3.8.0](https://github.com/gp247-official/s-cart/releases/tag/3.8.0) | 2026-11-15 | 顧客が商品を好きな順に並べ替え。拡張機能ライブラリをすべて表示 |
@@ -264,4 +257,4 @@ Livewire と symfony/mime の件で影響を受ける機能は GP247 のコー�
 
 ---
 
-<sub>📅 **最終更新:** 2026-12-22 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2026-12-23 · ✍️ **作成者 (Author):** GP247</sub>

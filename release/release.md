@@ -4,15 +4,15 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.15.0** (2026-12-22).
+and how to update. Latest release: **S-Cart 3.15.1** (2026-12-23).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.23.0** | 3.23.0 |
-| gp247/front | **3.16.1** | 3.16.1 |
+| gp247/core | **3.23.0** | 3.23.1 |
+| gp247/front | **3.16.1** | 3.16.2 |
 | gp247/shop | **3.12.0** | 3.17.3 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
@@ -64,6 +64,22 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.15.1 — 2026-12-23
+Improvements for robots.txt, maintenance mode and the searchable select boxes in the admin.
+
+**🔧 Improvements:** the robots.txt you write in the admin now reaches Google and Bing; a store in maintenance answers "503, come back
+later", so search engines do not index the maintenance page; searchable select boxes always show the saved choice, and adding an item
+keeps the ones already there
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update` (removes the default `public/robots.txt`; a file you wrote yourself is kept)
+- Open `/robots.txt` on your site and check that it shows the content from **Meta & JSON-LD**; if you had written rules there before,
+  they now take effect
+- *(nginx, including Docker setups installed before this release)* if `/robots.txt` answers 404, change one line of the nginx
+  configuration ([docs](../seo/seo-settings.md))
+
+<sub>Includes core 3.23.1 · front 3.16.2 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.1)</sub>
 
 ### S-Cart 3.15.0 — 2026-12-22
 **Reset the backup keys when the password is lost; tighter admin permissions.**
@@ -177,31 +193,10 @@ gone can be removed with the **Forget** button and installed again as new; Compo
 
 <sub>Includes core 3.19.0 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.12.0)</sub>
 
-### S-Cart 3.11.0 — 2026-11-23
-**Copies no longer carry the original's SEO; new installs come named and branded S-Cart.**
-
-**✨ New**
-- **Duplicates leave SEO behind** — a copied product or page starts with an empty SEO tab, so it never reaches Google with the
-  original's title ([docs](../s-cart/product/product-duplicate.md))
-- **New installs named and branded S-Cart** — store name, admin, welcome text and menu set up for S-Cart; running sites unchanged
-- **Save button for Custom config** — edit several rows, then save once, like the other configuration tabs
-- **Facebook group in the footer** — a Facebook group icon next to Facebook in the default theme
-- **For developers:** hooks for SEO plugins (content sources for the SEO check, extra JSON-LD, plugin 301s); public test suites and
-  CI for core, front, shop and mcp with shared test helpers; a product built on GP247 declares its name and logo at install
-
-**🔧 Improvements:** pages without their own description no longer repeat the store's; the SEO check runs on MariaDB; the
-redirect-to-error item reports only targets still returning 404 in the last 7 days
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update` (renames the Facebook link key to `group_url` and keeps the link you set)
-- *(Custom templates)* if the Facebook link reads `fanpage_url`, read `group_url` and keep `fanpage_url` as a fallback
-- *(Sites using the News plugin)* update News to 3.2.0 or later to duplicate articles
-
-<sub>Includes core 3.18.0 · front 3.14.2 · shop 3.14.1 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.11.0)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.11.0](https://github.com/gp247-official/s-cart/releases/tag/3.11.0) | 2026-11-23 | Copies of products and pages do not carry the original's SEO; new installs come with the S-Cart name and logo |
 | [S-Cart 3.10.0](https://github.com/gp247-official/s-cart/releases/tag/3.10.0) | 2026-11-20 | Add GA4 and Meta Pixel by pasting an ID, with a cookie banner; duplicate a product in one click |
 | [S-Cart 3.9.0](https://github.com/gp247-official/s-cart/releases/tag/3.9.0) | 2026-11-18 | SEO built in: an SEO tab for each piece of content, automatic 301s, an SEO check screen |
 | [S-Cart 3.8.0](https://github.com/gp247-official/s-cart/releases/tag/3.8.0) | 2026-11-15 | Customers sort products their way; the extension library shows everything |
@@ -267,4 +262,4 @@ exposed before a fix is released.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-23 · ✍️ **Author:** GP247</sub>

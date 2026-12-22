@@ -4,15 +4,15 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.15.0** (2026-12-22).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.15.1** (2026-12-23).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
 
 | Package | Tối thiểu khuyến nghị | Mới nhất |
 | --- | --- | --- |
-| gp247/core | **3.23.0** | 3.23.0 |
-| gp247/front | **3.16.1** | 3.16.1 |
+| gp247/core | **3.23.0** | 3.23.1 |
+| gp247/front | **3.16.1** | 3.16.2 |
 | gp247/shop | **3.12.0** | 3.17.3 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
@@ -63,6 +63,20 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.15.1 — 2026-12-23
+Bản sửa lỗi cho robots.txt, chế độ bảo trì và ô chọn có tìm kiếm trong trang quản trị.
+
+**🔧 Cải thiện:** nội dung robots.txt soạn trong trang quản trị nay tới được Google, Bing; cửa hàng đang bảo trì trả mã 503 "quay lại sau"
+nên công cụ tìm kiếm không lưu trang bảo trì; ô chọn có tìm kiếm luôn hiện giá trị đã lưu, thêm mục mới vẫn giữ các mục cũ
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update` rồi `php artisan gp247:update` (gỡ tệp `public/robots.txt` mặc định; tệp bạn tự viết được giữ)
+- Mở `/robots.txt` kiểm tra đúng nội dung ở màn **Meta & JSON-LD**; quy tắc bạn từng soạn ở đó nay mới có hiệu lực
+- *(Site chạy nginx, gồm Docker cài trước bản này)* nếu `/robots.txt` báo 404 thì sửa một dòng cấu hình nginx
+  ([tài liệu](../seo/seo-settings_vi.md))
+
+<sub>Gồm core 3.23.1 · front 3.16.2 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.1)</sub>
 
 ### S-Cart 3.15.0 — 2026-12-22
 **Đặt lại được khoá sao lưu khi mất mật khẩu; phân quyền quản trị chặt hơn.**
@@ -171,31 +185,10 @@ xoá, kiểm lại bản sao lưu mở hộp thoại ghi rõ bản nào
 
 <sub>Gồm core 3.19.0 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.12.0)</sub>
 
-### S-Cart 3.11.0 — 2026-11-23
-**Bản sao không mang SEO của bản gốc; cài mới có sẵn tên và logo S-Cart.**
-
-**✨ Mới**
-- **Nhân bản không chép SEO** — bản sao sản phẩm, trang bắt đầu với tab SEO trống, không lên Google với tiêu đề trùng bản gốc
-  ([tài liệu](../s-cart/product/product-duplicate_vi.md))
-- **Cài mới mang tên và logo S-Cart** — tên cửa hàng, trang quản trị, lời chào, menu đặt sẵn; site đang chạy không đổi
-- **Nút Lưu cho Cấu hình tuỳ chỉnh** — sửa nhiều dòng rồi lưu một lần, như các tab cấu hình khác
-- **Nhóm Facebook ở chân trang** — biểu tượng nhóm Facebook cạnh Facebook trên giao diện mặc định
-- **Cho lập trình viên:** điểm cắm cho plugin SEO (nguồn nội dung cho màn Kiểm tra SEO, JSON-LD bổ sung, 301 của plugin); bộ
-  test và CI công khai cho core, front, shop, mcp kèm helper test dùng chung; sản phẩm dựng trên GP247 tự khai tên, logo khi cài
-
-**🔧 Cải thiện:** trang không có mô tả riêng thôi lặp mô tả cửa hàng; màn Kiểm tra SEO chạy được trên MariaDB; mục chuyển
-hướng tới trang lỗi chỉ báo khi đích còn 404 trong 7 ngày qua
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update` (đổi khoá link Facebook sang `group_url`, giữ link bạn đã nhập)
-- *(Template tự viết)* link Facebook đang đọc `fanpage_url` thì đọc `group_url`, giữ `fanpage_url` làm dự phòng
-- *(Site dùng plugin Tin tức)* cập nhật News ≥ 3.2.0 để nhân bản bài viết
-
-<sub>Gồm core 3.18.0 · front 3.14.2 · shop 3.14.1 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.11.0)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.11.0](https://github.com/gp247-official/s-cart/releases/tag/3.11.0) | 2026-11-23 | Bản sao sản phẩm, trang không mang SEO của bản gốc; cài mới có tên, logo S-Cart |
 | [S-Cart 3.10.0](https://github.com/gp247-official/s-cart/releases/tag/3.10.0) | 2026-11-20 | Gắn GA4, Meta Pixel chỉ bằng dán ID, có banner cookie; nhân bản sản phẩm một nút |
 | [S-Cart 3.9.0](https://github.com/gp247-official/s-cart/releases/tag/3.9.0) | 2026-11-18 | SEO có sẵn: tab SEO từng nội dung, tự 301, màn Kiểm tra SEO |
 | [S-Cart 3.8.0](https://github.com/gp247-official/s-cart/releases/tag/3.8.0) | 2026-11-15 | Khách sắp xếp sản phẩm theo ý mình; thư viện extension hiện đủ |
@@ -261,4 +254,4 @@ trước khi có bản vá.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-23 · ✍️ **Tác giả (Author):** GP247</sub>
