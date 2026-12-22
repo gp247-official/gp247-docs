@@ -4,16 +4,16 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.14.0** (2026-12-02).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.15.0** (2026-12-22).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
 
 | Package | Tối thiểu khuyến nghị | Mới nhất |
 | --- | --- | --- |
-| gp247/core | **3.20.5** | 3.22.0 |
-| gp247/front | **3.11.0** | 3.16.0 |
-| gp247/shop | **3.12.0** | 3.17.0 |
+| gp247/core | **3.23.0** | 3.23.0 |
+| gp247/front | **3.16.1** | 3.16.1 |
+| gp247/shop | **3.12.0** | 3.17.3 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Thấp hơn** cột "Tối thiểu khuyến nghị" → nên [cập nhật](#cập-nhật-thế-nào).
@@ -21,7 +21,7 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
 - **Thư viện bên thứ ba** → chạy thêm `composer audit` để kiểm, xem [Thư viện bên thứ ba](#thư-viện-bên-thứ-ba).
 
 > ⚠️ **Lưu ý:** luôn cập nhật **cả bộ package cùng lúc** bằng lệnh ở [Cập nhật thế nào](#cập-nhật-thế-nào) — Composer tự chọn
-> các bản khớp nhau (vd `gp247/shop` 3.17.0 cần `gp247/core` ≥ 3.22). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
+> các bản khớp nhau (vd `gp247/shop` 3.17.3 cần `gp247/core` ≥ 3.22). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
 
 ## Vòng đời hỗ trợ
 | Dòng | Nền tảng | Trạng thái | Vá bảo mật đến |
@@ -36,6 +36,8 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
   `composer require … -W` và `php artisan gp247:update` — xem [Nâng cấp lên dòng 3.x](../install-upgrade/upgrade_vi.md).
 
 ## Điểm mới nổi bật
+- **Đặt lại khoá sao lưu** — mất cả mật khẩu lẫn recovery key vẫn sao lưu tiếp được *(S-Cart 3.15)*
+- **Phân quyền chặt hơn** — chỉ Administrator đổi vai trò, quyền và tài khoản quản trị *(S-Cart 3.15)*
 - **Tìm kiếm sản phẩm qua chỉ mục** — gõ không dấu vẫn ra, sản phẩm khớp tên đứng trước *(S-Cart 3.14)*
 - **Trang danh sách nhanh hơn trên cửa hàng lớn** — không còn chậm dần theo số sản phẩm *(S-Cart 3.14)*
 - **Màn Hiệu năng & Cache** — xoá, dựng lại cache ngay trong trang quản trị *(S-Cart 3.14)*
@@ -61,6 +63,30 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.15.0 — 2026-12-22
+**Đặt lại được khoá sao lưu khi mất mật khẩu; phân quyền quản trị chặt hơn.**
+
+**✨ Mới**
+- **Đặt lại khoá sao lưu** — mất cả mật khẩu lẫn recovery key vẫn thiết lập lại để site sao lưu tiếp; không xoá bản cũ, bản cũ mang nhãn
+  "Khoá cũ" ([tài liệu](../backup/backup-and-restore_vi.md))
+- **Phân quyền chặt hơn** — chỉ Administrator thêm, sửa, xoá vai trò, quyền và tài khoản quản trị; nhân viên được cấp các màn này chỉ xem
+  ([tài liệu](../system/permission-and-role_vi.md))
+- **Khoá tài khoản có hiệu lực ngay** — tài khoản quản trị bị khoá được đăng xuất ở thao tác kế tiếp, màn đăng nhập báo rõ lý do
+- **Màn bố cục dễ rà hơn** — danh sách khối ghi rõ template, đánh dấu khối không còn hiển thị
+- **Mã loại banner, nhóm link theo từng cửa hàng** *(site đa cửa hàng)* — mỗi cửa hàng dùng được mã chuẩn `menu`, `banner`
+- **Cho lập trình viên:** lệnh `gp247:backup-key-reset`; `gp247:backup-list` cho biết bản nào dùng khoá hiện tại
+
+**🔧 Cải thiện:** giảm giá và tổng đơn không bao giờ âm; bấm hai lần khi đổi tiền cơ sở không còn nhân giá hai lần; khi cơ sở dữ liệu
+gặp sự cố, khách thấy trang báo gián đoạn gọn gàng
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update` rồi `php artisan gp247:update`
+- Nhân viên không phải Administrator nay chỉ xem được màn Vai trò, Quyền, Người dùng; ai cần quản lý tài khoản thì gán Administrator
+- Tên đăng nhập quản trị không đổi được sau khi tạo tài khoản
+- Ảnh banner, ảnh trang nhập mới phải nằm trong thư mục tải lên của cửa hàng
+
+<sub>Gồm core 3.23.0 · front 3.16.1 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.0)</sub>
 
 ### S-Cart 3.14.0 — 2026-12-02
 **Tìm sản phẩm qua chỉ mục; cửa hàng lớn mở trang danh sách nhanh hơn hẳn.**
@@ -167,40 +193,10 @@ hướng tới trang lỗi chỉ báo khi đích còn 404 trong 7 ngày qua
 
 <sub>Gồm core 3.18.0 · front 3.14.2 · shop 3.14.1 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.11.0)</sub>
 
-### S-Cart 3.10.0 — 2026-11-20
-**Gắn GA4, Meta Pixel chỉ bằng dán ID, có banner cookie; nhân bản sản phẩm một nút.**
-
-**✨ Mới**
-- **Mã đo lường GA4, GTM, Meta Pixel** — chỉ dán ID, mã chạy theo nhóm cookie khách cho phép
-  ([tài liệu](../seo/tracking-and-cookies_vi.md))
-- **Banner cookie** — hỏi đồng ý trước, chỉ thông báo hoặc tắt; khách đổi ý bất cứ lúc nào qua "Cài đặt cookie"
-- **Doanh thu quảng cáo trong GA4 và Meta** — tự gửi sự kiện xem sản phẩm, thêm giỏ, thanh toán, mua hàng
-- **Header bảo mật** — bật/tắt từng header, bật HSTS an toàn từng bước ngay trong trang quản trị
-  ([tài liệu](../security/security-production-config_vi.md#header-bảo-mật))
-- **Nhân bản sản phẩm và trang** — một nút có bản sao đang tắt, chỉ sửa chỗ khác
-  ([tài liệu](../s-cart/product/product-duplicate_vi.md))
-- **Tìm sản phẩm theo tên** trong danh sách quản trị; bộ lọc danh mục có ô tìm
-- **Cho lập trình viên:** template đổi màu banner bằng biến CSS; plugin nhập dữ liệu ghi 301 từ địa chỉ cũ của nền tảng khác;
-  plugin tự chép dữ liệu riêng khi nhân bản sản phẩm ([tài liệu](../seo/seo-for-developers_vi.md))
-
-**🔧 Cải thiện:** lưu sản phẩm, khách hàng, đơn hàng không còn báo trùng khoá trên site nhiều dữ liệu; chuyển hướng 301 chạy cả
-với đường dẫn không còn trang nào (vd lấy từ Nhật ký 404); trang danh mục mở nhanh hơn trên cửa hàng lớn
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update` (thêm chỉ mục cho bảng sản phẩm–danh mục; cửa hàng rất lớn nên chạy
-  bằng dòng lệnh ngoài giờ cao điểm)
-- Site gửi sẵn 4 header bảo mật sau khi cập nhật; site cần được nhúng (iframe) ở tên miền khác thì tắt X-Frame-Options trên
-  màn **Header bảo mật**
-- Mã đo lường và banner cookie **tắt sẵn** — muốn dùng, vào **SEO › Mã đo lường & cookie** (chỉ Administrator)
-- *(Chạy bằng Docker)* lấy `docker/nginx/default.conf` mới của S-Cart để header không bị gửi hai lần; đã tự sửa file này thì
-  gộp thay đổi
-- *(Template tự viết)* giữ `<x-gp247-front::meta-head>` trong `<head>` để có mã đo lường và banner cookie
-
-<sub>Gồm core 3.16.0 · front 3.12.0 · shop 3.13.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.10.0)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.10.0](https://github.com/gp247-official/s-cart/releases/tag/3.10.0) | 2026-11-20 | Gắn GA4, Meta Pixel chỉ bằng dán ID, có banner cookie; nhân bản sản phẩm một nút |
 | [S-Cart 3.9.0](https://github.com/gp247-official/s-cart/releases/tag/3.9.0) | 2026-11-18 | SEO có sẵn: tab SEO từng nội dung, tự 301, màn Kiểm tra SEO |
 | [S-Cart 3.8.0](https://github.com/gp247-official/s-cart/releases/tag/3.8.0) | 2026-11-15 | Khách sắp xếp sản phẩm theo ý mình; thư viện extension hiện đủ |
 | [S-Cart 3.7.0](https://github.com/gp247-official/s-cart/releases/tag/3.7.0) | 2026-11-13 | Tên và nội dung hiển thị đúng như bạn gõ — hết `&amp;` |
@@ -265,4 +261,4 @@ trước khi có bản vá.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-02 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

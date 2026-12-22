@@ -69,6 +69,15 @@ GP247 có sẵn 2 vai trò "quyền lực" khác thường:
 
 ---
 
+### Ai được thay đổi phân quyền
+Từ gp247/core 3.23, **chỉ Administrator** thêm, sửa, xoá được ở ba màn **Quyền hạn**, **Vai trò** và **Người dùng**. Nhân viên
+được cấp các màn này vẫn mở ra xem được, nhưng không lưu hay xoá được gì.
+
+- **Vai trò dựng sẵn** (Administrator, View.all): đổi được tên, quyền và thành viên; không đổi slug, không xoá.
+- **Không ai tự gỡ mình** khỏi vai trò Administrator, và không gỡ được tài khoản quản trị gốc khỏi vai trò này.
+
+---
+
 ## 4. Hệ thống quyết định cho vào ở đâu như thế nào?
 
 Chỉ cần nhớ **một nguyên tắc thống nhất**:
@@ -172,18 +181,19 @@ Dưới đây là vài "công thức" thường dùng — bạn ghép lại theo
 
 **Khi tạo/sửa Người dùng**
 - **Tên đăng nhập:** bắt buộc, dài 3–100 ký tự, **chỉ gồm** chữ, số, `@`, dấu chấm,
-  gạch dưới; và **không được trùng** người khác.
-- **Email:** bắt buộc, đúng định dạng email, **không được trùng**.
+  gạch dưới; và **không được trùng** người khác (không phân biệt chữ hoa, chữ thường). **Không đổi được** sau khi đã tạo tài khoản.
+- **Email:** bắt buộc, đúng định dạng email, **không được trùng** (không phân biệt chữ hoa, chữ thường).
 - **Mật khẩu:** bắt buộc khi tạo mới; khi sửa, để trống nghĩa là **giữ mật khẩu cũ**.
   Độ mạnh mật khẩu theo **Chính sách mật khẩu** của shop (độ dài tối thiểu/tối đa, có
   thể yêu cầu chữ hoa–thường/số/ký tự đặc biệt).
 - **Không sửa/xoá được tài khoản quản trị được bảo vệ, và không tự xoá chính mình** ở
   màn Người dùng — để tránh tự khoá mình ra ngoài. Muốn đổi thông tin của chính bạn,
   dùng trang **Cấu hình cá nhân**.
+- **Khoá tài khoản** (bỏ tích **Kích hoạt**): người đó bị đăng xuất ở thao tác kế tiếp, màn đăng nhập báo tài khoản đã bị khoá.
 
-**Khi tạo Quyền**
-- **Slug:** bắt buộc, dài 3–50 ký tự, **chỉ gồm** chữ, số, dấu chấm, gạch ngang, gạch
-  dưới; và **không được trùng** quyền khác.
+**Khi tạo Quyền, Vai trò**
+- **Slug:** bắt buộc, dài 1–50 ký tự, **chỉ gồm** chữ thường, số, dấu chấm, gạch ngang, gạch
+  dưới; và **không được trùng** quyền / vai trò khác. Slug cũ có chữ hoa vẫn giữ được nếu bạn không sửa nó.
 - **Địa chỉ (http_uri):** nên chọn từ danh sách gợi ý (đã gom nhóm). Dòng `ANY::…/*`
   = trọn quyền một nhóm; dòng `GET::…` = chỉ xem.
 
@@ -251,4 +261,4 @@ Nếu menu chưa cập nhật, bảo họ tải lại trang (hoặc đăng nhậ
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

@@ -93,6 +93,7 @@ Thay `<mã>` bằng mã bản sao lưu (xem bằng `gp247:backup-list`).
 | `gp247:backup-offsite test\|list\|push\|fetch` | Đích ngoài: kiểm kết nối, liệt kê, chép bản ra, kéo bản về | ✅ |
 | `gp247:backup-export-sql <mã>` | Xuất dữ liệu thành file `.sql` **không mã hoá** (`--output=`) | ⚠️ |
 | `gp247:backup-restore <mã>` | Phục hồi dữ liệu và / hoặc file: `--level=`, `--files=`, `--preview`, `--undo`, `--post-incident` | 🛑 |
+| `gp247:backup-key-reset` | Đặt lại khoá sao lưu khi mất cả mật khẩu lẫn recovery key; script cần `--confirm=<mã>` | ⚠️ |
 | `gp247:backup-delete <mã>` | Xoá một bản | 🛑 |
 
 Ví dụ: tạo bản toàn bộ rồi xem danh sách:
@@ -193,4 +194,4 @@ trong trang quản trị.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-08 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

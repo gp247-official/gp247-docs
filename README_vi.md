@@ -24,7 +24,7 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 ### Dòng lệnh (CLI)
 | Tài liệu | Mô tả ngắn | Cập nhật lần cuối |
 | --- | --- | --- |
-| [Dòng lệnh GP247 (CLI)](./cli/cli-introduction_vi.md) | Bộ 7 trang về lệnh `php artisan gp247:*`: tra theo việc cần làm, mức an toàn từng lệnh; cài đặt & cập nhật, extension, template, `gp247:doctor`, bảo trì (mật khẩu quản trị, khoá mã hoá, sao lưu), dùng trong script/CI/Docker (`--json`, mã lỗi) | 2026-11-22 |
+| [Dòng lệnh GP247 (CLI)](./cli/cli-introduction_vi.md) | Bộ 7 trang về lệnh `php artisan gp247:*`: tra theo việc cần làm, mức an toàn từng lệnh; cài đặt & cập nhật, extension, template, `gp247:doctor`, bảo trì (mật khẩu quản trị, khoá mã hoá, sao lưu), dùng trong script/CI/Docker (`--json`, mã lỗi) | 2026-12-22 |
 
 ### API
 | Tài liệu | Mô tả ngắn | Cập nhật lần cuối |
@@ -53,7 +53,7 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 ### Sao lưu & phục hồi
 | Tài liệu | Mô tả ngắn | Cập nhật lần cuối |
 | --- | --- | --- |
-| [Sao lưu & phục hồi](./backup/backup-and-restore_vi.md) | Thiết lập mật khẩu sao lưu và recovery key, ba cách tạo bản, lịch tự động theo hosting (không cần cron), bản chụp trước thay đổi, quyền và dòng lệnh | 2026-11-27 |
+| [Sao lưu & phục hồi](./backup/backup-and-restore_vi.md) | Thiết lập mật khẩu sao lưu và recovery key, ba cách tạo bản, lịch tự động theo hosting (không cần cron), bản chụp trước thay đổi, quyền và dòng lệnh | 2026-12-22 |
 | [Đích ngoài](./backup/backup-offsite_vi.md) | Chép bản sao lưu ra S3-compatible hoặc SFTP / NAS, credential chỉ-ghi + Object Lock, kéo bản về | 2026-11-27 |
 | [Phục hồi theo tình huống](./backup/restore-guide_vi.md) | Chọn mức phục hồi, các bước trên màn, hoàn tác 24 giờ, phục hồi file, sau sự cố bảo mật, dùng bản từ site khác | 2026-11-27 |
 
@@ -76,7 +76,7 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 ### Phát hành
 | Tài liệu | Mô tả ngắn | Cập nhật lần cuối |
 | --- | --- | --- |
-| [Phát hành và bảo mật S-Cart](./release/release_vi.md) | Phiên bản nên dùng (tối thiểu từng package); điểm mới nổi bật; cách cập nhật; các bản S-Cart (mỗi bản gom core/front/shop/mcp): có gì mới, sửa lỗi, cần làm khi cập nhật; bảo mật và báo lỗ hổng | 2026-12-02 |
+| [Phát hành và bảo mật S-Cart](./release/release_vi.md) | Phiên bản nên dùng (tối thiểu từng package); điểm mới nổi bật; cách cập nhật; các bản S-Cart (mỗi bản gom core/front/shop/mcp): có gì mới, sửa lỗi, cần làm khi cập nhật; bảo mật và báo lỗ hổng | 2026-12-22 |
 
 ### Hệ thống
 | Tài liệu | Mô tả ngắn | Cập nhật lần cuối |
@@ -90,7 +90,7 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 | [Xử lý Cache](./system/cache-system_vi.md) | Màn Hiệu năng & Cache (trạng thái, nút xoá / dựng lại cache, cache danh sách tra cứu); cache gì/không cache gì; version-bump; hàm helper | 2026-12-02 |
 | [Trường tùy chỉnh (Custom Field)](./system/custom-fields_vi.md) | Cơ chế 4 hook; độ phủ chỉ customer/product; hướng dẫn dev bật cho bảng khác | 2026-10-22 |
 | [Khối bố cục (Layout Block)](./system/layout-block-system_vi.md) | Cơ chế hiển thị khối: thứ tự ưu tiên giao diện → plugin, 3 cách tùy chỉnh không mất khi cập nhật, cách plugin đăng ký khối | 2026-10-22 |
-| [Phân quyền (Quyền · Vai trò · Người dùng)](./system/permission-and-role_vi.md) | RBAC admin: 3 khối, 2 vai trò đặc biệt, cách gác theo địa chỉ+phương thức, công thức chiến lược | 2026-11-22 |
+| [Phân quyền (Quyền · Vai trò · Người dùng)](./system/permission-and-role_vi.md) | RBAC admin: 3 khối, 2 vai trò đặc biệt, cách gác theo địa chỉ+phương thức, công thức chiến lược | 2026-12-22 |
 
 ### S-Cart (bán hàng)
 | Tài liệu | Mô tả ngắn | Cập nhật lần cuối |
@@ -126,4 +126,4 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-02 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

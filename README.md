@@ -24,7 +24,7 @@ New to GP247? Read [About GP247](./about/gp247.md).
 ### Command line (CLI)
 | Document | Summary | Last updated |
 | --- | --- | --- |
-| [GP247 command line (CLI)](./cli/cli-introduction.md) | A 7-page set on the `php artisan gp247:*` commands: look up by job, safety level of each command; install & update, extensions, templates, `gp247:doctor`, maintenance (admin password, encryption key, backups), use in scripts/CI/Docker (`--json`, error codes) | 2026-11-22 |
+| [GP247 command line (CLI)](./cli/cli-introduction.md) | A 7-page set on the `php artisan gp247:*` commands: look up by job, safety level of each command; install & update, extensions, templates, `gp247:doctor`, maintenance (admin password, encryption key, backups), use in scripts/CI/Docker (`--json`, error codes) | 2026-12-22 |
 
 ### API
 | Document | Summary | Last updated |
@@ -53,7 +53,7 @@ New to GP247? Read [About GP247](./about/gp247.md).
 ### Backup & restore
 | Document | Summary | Last updated |
 | --- | --- | --- |
-| [Backup & restore](./backup/backup-and-restore.md) | Backup password and recovery key, three ways to make a backup, automatic schedule for any hosting (no cron needed), snapshot before a change, rights and command line | 2026-11-27 |
+| [Backup & restore](./backup/backup-and-restore.md) | Backup password and recovery key, three ways to make a backup, automatic schedule for any hosting (no cron needed), snapshot before a change, rights and command line | 2026-12-22 |
 | [External destination](./backup/backup-offsite.md) | Copy backups to S3-compatible storage or SFTP / NAS, write-only credentials + Object Lock, bring a backup back | 2026-11-27 |
 | [Restore by situation](./backup/restore-guide.md) | Choose the restore level, steps on the screen, 24-hour undo, file restore, after a security incident, backups from another site | 2026-11-27 |
 
@@ -76,7 +76,7 @@ New to GP247? Read [About GP247](./about/gp247.md).
 ### Releases
 | Document | Summary | Last updated |
 | --- | --- | --- |
-| [S-Cart releases and security](./release/release.md) | Recommended versions (minimum per package); highlights; how to update; S-Cart releases (each bundling core/front/shop/mcp): what is new, bug fixes, what to do when updating; security and reporting a vulnerability | 2026-12-02 |
+| [S-Cart releases and security](./release/release.md) | Recommended versions (minimum per package); highlights; how to update; S-Cart releases (each bundling core/front/shop/mcp): what is new, bug fixes, what to do when updating; security and reporting a vulnerability | 2026-12-22 |
 
 ### System
 | Document | Summary | Last updated |
@@ -90,7 +90,7 @@ New to GP247? Read [About GP247](./about/gp247.md).
 | [Cache Handling](./system/cache-system.md) | Performance & cache screen (status, clear / rebuild buttons, lookup list cache); what is/isn't cached; version-bump; helper functions | 2026-12-02 |
 | [Custom Fields](./system/custom-fields.md) | The 4 hook links; coverage limited to customer/product; dev guide to wire other tables | 2026-10-22 |
 | [Layout Blocks](./system/layout-block-system.md) | How a block renders: template-first then plugin fallback, three update-safe ways to customise, how a plugin registers a block | 2026-10-22 |
-| [Permissions (Permission · Role · User)](./system/permission-and-role.md) | Admin RBAC: 3 building blocks, 2 special roles, address+method gating, strategy formula | 2026-11-22 |
+| [Permissions (Permission · Role · User)](./system/permission-and-role.md) | Admin RBAC: 3 building blocks, 2 special roles, address+method gating, strategy formula | 2026-12-22 |
 
 ### S-Cart (store)
 | Document | Summary | Last updated |
@@ -126,4 +126,4 @@ New to GP247? Read [About GP247](./about/gp247.md).
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-02 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

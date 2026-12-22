@@ -94,6 +94,7 @@ reached. Replace `<id>` with the backup ID (see `gp247:backup-list`).
 | `gp247:backup-offsite test\|list\|push\|fetch` | External destination: test the connection, list, copy a backup out, fetch one back | ✅ |
 | `gp247:backup-export-sql <id>` | Export the data as an **unencrypted** `.sql` file (`--output=`) | ⚠️ |
 | `gp247:backup-restore <id>` | Restore data and / or files: `--level=`, `--files=`, `--preview`, `--undo`, `--post-incident` | 🛑 |
+| `gp247:backup-key-reset` | Reset the backup keys when both the password and the recovery key are lost; a script needs `--confirm=<code>` | ⚠️ |
 | `gp247:backup-delete <id>` | Delete a backup | 🛑 |
 
 Example: create a full backup and list backups:
@@ -194,4 +195,4 @@ The `secret_decryptable` check of `gp247:doctor` tells you whether it is fixed.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-08 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

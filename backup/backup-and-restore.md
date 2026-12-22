@@ -27,7 +27,7 @@ flowchart LR
 
 ## On this page
 - [What is backed up](#what-is-backed-up) — data and files inside one backup
-- [First-time setup](#first-time-setup-password-and-recovery-key) — backup password and recovery key
+- [First-time setup](#first-time-setup-password-and-recovery-key) — backup password and recovery key, [resetting the keys when both are lost](#lost-both-the-password-and-the-recovery-key-reset-the-backup-keys)
 - [Make a backup](#make-a-backup) — three ways and when to use each
 - [The backup list](#the-backup-list-check-pin-download-delete) — check, pin, download, delete, how many are kept
 - [Scheduled backups](#scheduled-backups) — choose how it runs for your hosting
@@ -108,6 +108,25 @@ recovery key. Backups that already exist open as follows:
 > - You keep old files to bring into another site → store the old password, next to the old recovery key.
 > - You change it because the password may have leaked → make a new **Full** backup at once, then delete the old backups everywhere they
 >   are stored: the server, the [external destination](./backup-offsite.md), computers they were downloaded to.
+
+### Lost both the password and the recovery key: reset the backup keys
+If you still have **one** of the two, do not reset: open **Backup settings → Backup password & recovery key** and change the password (tick
+**Use the recovery key instead** if you only have the key) — every backup on the site keeps opening.
+
+If both are lost, an Administrator resets the keys so the site can go on backing up:
+
+1. Open **Backup settings → Backup password & recovery key** and click **Lost both the backup password and the recovery key?**
+2. Type the 8-character code shown there, click **Reset the backup keys**, then confirm it is you.
+3. On the **Set up backups** screen that opens next, set a new password and put the new recovery key away.
+4. Make a new **Full** backup at once.
+
+![Backup settings, section Backup password & recovery key: the block Lost both the backup password and the recovery key is open, with what happens, the field for the confirmation code and the Reset the backup keys button](./images/backup-key-reset_en.png)
+
+When it worked, the site owner gets an e-mail saying the backup keys were reset, and the list labels the earlier backups **Old key**.
+
+> ⚠️ **Note:** a reset does **not open** old backups and does **not delete** any. A backup labelled **Old key** opens only with the password /
+> recovery key it was made under — keep it if you may still find them, otherwise delete it yourself. Between the reset and the new password
+> the site makes **no** backup.
 
 ## Make a backup
 The **Backup & restore** screen offers three ways to make a backup, differing in scope and run time:
@@ -242,7 +261,7 @@ project folder instead of `public/` only; fix it now following [Production confi
 This failure also shows in the **System alerts** block of the dashboard.
 
 The row `backup_key_ring` **fails** when the backup signing key is stored **unencrypted** in the database — a sign that someone with
-access to the database replaced the backup keys. **No backup is made** until your developer resets the backup keys; older backups can
+access to the database replaced the backup keys. **No backup is made** until an Administrator resets the backup keys (**Backup settings**, or `php artisan gp247:backup-key-reset`); older backups can
 still be restored with the backup password (labelled as unverified origin). The backup screen shows this warning too.
 
 ## Command line (for people with CLI access)
@@ -259,6 +278,7 @@ Everything on the screen can be done with a command; add `--json` for machine-re
 | `php artisan gp247:backup-restore <id>` | Restore — see [Restore by situation](./restore-guide.md) |
 | `php artisan gp247:backup-import <file>` | Bring a `.gp247bak` file into the list |
 | `php artisan gp247:backup-export-sql <id>` | Export the data as an **unencrypted** `.sql` file |
+| `php artisan gp247:backup-key-reset` | Reset the backup keys when both the password and the recovery key are lost (script: `--confirm=<code>`); set the new password on the backup screen |
 | `php artisan gp247:backup-offsite test\|list\|push\|fetch` | External destination — see [External destination](./backup-offsite.md) |
 
 Commands that need the backup password **ask for it while running** (never as an argument, so it does not stay in the shell history).
@@ -285,7 +305,8 @@ In a script, pass it on one line of standard input with `--secret-stdin`.
 **Q1: I forgot the backup password — what now?**
 
 → Use the recovery key wherever the password is asked, then set a new password in **Backup settings**. Lose both the password and the
-recovery key and no backup can be opened — nobody, GP247 included, can decrypt it.
+recovery key and no existing backup can be opened — nobody, GP247 included, can decrypt it — but you can
+[reset the backup keys](#lost-both-the-password-and-the-recovery-key-reset-the-backup-keys) so the site goes on backing up.
 
 **Q2: My hosting has no cron — does the site still back itself up?**
 
@@ -331,9 +352,10 @@ including the restore itself.
 
 | Date | GP247 version | Change |
 | --- | --- | --- |
+| 2026-12-22 | gp247/core 3.23 | Reset the backup keys when both the password and the recovery key are lost (Backup settings or `gp247:backup-key-reset`); backups made before are labelled **Old key** and no longer count as the newest backup |
 | 2026-11-22 | gp247/core 3.11.3 | A fourth operation gets a snapshot before the change: a data import by a plugin (e.g. DataImport); backups and restores never run at the same time as a bulk import |
 | 2026-11-11 | | The newest verified full backup is always kept, with a warning when no full backup is available; confirming it is you to check again, unpin, delete a backup and save the general settings; wrong backup passwords limited; a backup of unverified origin restored on the screen only by an Administrator; the activity log is not replaced by a restore; `gp247:doctor` row `backup_key_ring` |
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-28 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

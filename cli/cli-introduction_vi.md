@@ -176,6 +176,7 @@ Chi tiết: [Kiểm tra & chẩn đoán](./cli-diagnostics_vi.md).
 | `gp247:backup-offsite` | Đích ngoài: kiểm kết nối, liệt kê, chép ra, kéo về | ✅ |
 | `gp247:backup-export-sql` | Xuất dữ liệu một bản thành file `.sql` **không mã hoá** | ⚠️ |
 | `gp247:backup-restore` | Phục hồi dữ liệu / file từ một bản | 🛑 |
+| `gp247:backup-key-reset` | Đặt lại khoá sao lưu khi mất cả mật khẩu lẫn recovery key | ⚠️ |
 | `gp247:backup-delete` | Xoá một bản sao lưu | 🛑 |
 | `gp247:shop-clear-cart` | Dọn giỏ hàng, yêu thích, so sánh đã hết hạn | ✅ |
 
@@ -222,4 +223,4 @@ dòng cron chạy `schedule:run` — xem [Lịch chạy và hàng đợi](../sys
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-08 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

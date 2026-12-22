@@ -176,6 +176,7 @@ Details: [Checks & diagnostics](./cli-diagnostics.md).
 | `gp247:backup-offsite` | External destination: test, list, copy out, fetch back | ✅ |
 | `gp247:backup-export-sql` | Export the data of a backup as an **unencrypted** `.sql` file | ⚠️ |
 | `gp247:backup-restore` | Restore data / files from a backup | 🛑 |
+| `gp247:backup-key-reset` | Reset the backup keys when both the password and the recovery key are lost | ⚠️ |
 | `gp247:backup-delete` | Delete a backup | 🛑 |
 | `gp247:shop-clear-cart` | Clear expired carts, wishlists and comparisons | ✅ |
 
@@ -224,4 +225,4 @@ confirmation when run by hand; when in doubt, back up first with `gp247:backup-r
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-08 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

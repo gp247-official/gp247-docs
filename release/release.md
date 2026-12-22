@@ -4,16 +4,16 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.14.0** (2026-12-02).
+and how to update. Latest release: **S-Cart 3.15.0** (2026-12-22).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.20.5** | 3.22.0 |
-| gp247/front | **3.11.0** | 3.16.0 |
-| gp247/shop | **3.12.0** | 3.17.0 |
+| gp247/core | **3.23.0** | 3.23.0 |
+| gp247/front | **3.16.1** | 3.16.1 |
+| gp247/shop | **3.12.0** | 3.17.3 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Below** the "Recommended minimum" column → [update](#how-to-update) when you can.
@@ -21,7 +21,7 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
 - **Third-party libraries** → also run `composer audit`; see [Third-party libraries](#third-party-libraries).
 
 > ⚠️ **Note:** always update **all the packages together** with the command in [How to update](#how-to-update) — Composer picks
-> versions that fit each other (e.g. `gp247/shop` 3.17.0 needs `gp247/core` ≥ 3.22). Which lines are still supported: see
+> versions that fit each other (e.g. `gp247/shop` 3.17.3 needs `gp247/core` ≥ 3.22). Which lines are still supported: see
 > [Support lifecycle](#support-lifecycle).
 
 ## Support lifecycle
@@ -37,6 +37,8 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
   `composer require … -W` and `php artisan gp247:update` — see [Upgrading to the 3.x line](../install-upgrade/upgrade.md).
 
 ## Highlights
+- **Reset the backup keys** — keep backing up after losing both the password and the recovery key *(S-Cart 3.15)*
+- **Tighter permissions** — only an Administrator changes roles, permissions and admin accounts *(S-Cart 3.15)*
 - **Product search through an index** — typing without accents still finds products, name matches come first *(S-Cart 3.14)*
 - **Faster product lists on large stores** — no longer slow down as the catalog grows *(S-Cart 3.14)*
 - **Performance & cache screen** — clear and rebuild caches right in the admin *(S-Cart 3.14)*
@@ -62,6 +64,31 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.15.0 — 2026-12-22
+**Reset the backup keys when the password is lost; tighter admin permissions.**
+
+**✨ New**
+- **Reset the backup keys** — with both the password and the recovery key lost, set backups up again and carry on; no backup is
+  deleted, earlier ones are labelled "Old key" ([docs](../backup/backup-and-restore.md))
+- **Tighter permissions** — only an Administrator adds, edits or deletes roles, permissions and admin accounts; staff given these
+  screens can view them ([docs](../system/permission-and-role.md))
+- **Locking an account works at once** — a locked admin account is signed out on its next action, and the login page says why
+- **Layout screen easier to review** — the block list shows each block's template and flags blocks that no longer appear
+- **Banner type and link group codes per store** *(multi-store sites)* — every store can use the standard codes `menu` and `banner`
+- **For developers:** `gp247:backup-key-reset` command; `gp247:backup-list` shows which backups use the current keys
+
+**🔧 Improvements:** discounts and order totals are never negative; a double click when changing the base currency no longer
+multiplies prices twice; when the database is down, visitors see a clean "temporarily unavailable" page
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update`
+- Staff who are not Administrators can now only view the Roles, Permissions and Users screens; give the Administrator role to anyone
+  who manages accounts
+- An admin username cannot change after the account is created
+- Newly entered banner and page images must be inside the store's upload folder
+
+<sub>Includes core 3.23.0 · front 3.16.1 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.0)</sub>
 
 ### S-Cart 3.14.0 — 2026-12-02
 **Product search through an index; large stores open product lists much faster.**
@@ -172,41 +199,10 @@ redirect-to-error item reports only targets still returning 404 in the last 7 da
 
 <sub>Includes core 3.18.0 · front 3.14.2 · shop 3.14.1 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.11.0)</sub>
 
-### S-Cart 3.10.0 — 2026-11-20
-**Add GA4 and Meta Pixel by pasting an ID, with a cookie banner; duplicate a product in one click.**
-
-**✨ New**
-- **GA4, GTM and Meta Pixel tracking** — paste the ID; the code runs only for the cookie groups the visitor allows
-  ([docs](../seo/tracking-and-cookies.md))
-- **Cookie banner** — ask first, notice only, or off; visitors change their mind any time through "Cookie settings"
-- **Ad revenue in GA4 and Meta** — product view, add to cart, checkout and purchase events are sent automatically
-- **Security headers** — switch each header on or off and turn HSTS on step by step from the admin
-  ([docs](../security/security-production-config.md#security-headers))
-- **Duplicate products and pages** — one button makes a switched-off copy; change only what differs
-  ([docs](../s-cart/product/product-duplicate.md))
-- **Find products by name** in the admin product list; the category filter has a search box
-- **For developers:** templates change the banner colours with CSS variables; import plugins write 301s from another platform's
-  old addresses; plugins copy their own data when a product is duplicated ([docs](../seo/seo-for-developers.md))
-
-**🔧 Improvements:** saving products, customers and orders no longer reports duplicate keys on sites with a lot of data; 301
-redirects also work for addresses that match no page (e.g. taken from the 404 log); category pages open faster on large stores
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update` (adds an index to the product–category table; on very large stores run
-  it from the command line outside peak hours)
-- After the update the site sends four security headers; if the site must be embedded (iframe) on another domain, switch
-  X-Frame-Options off on the **Security headers** screen
-- Tracking code and the cookie banner are **off** by default — to use them, go to **SEO › Tracking code & cookies**
-  (Administrators only)
-- *(Running with Docker)* take the new `docker/nginx/default.conf` from S-Cart so headers are not sent twice; if you edited that
-  file, merge the change
-- *(Custom templates)* keep `<x-gp247-front::meta-head>` in `<head>` to get the tracking code and the cookie banner
-
-<sub>Includes core 3.16.0 · front 3.12.0 · shop 3.13.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.10.0)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.10.0](https://github.com/gp247-official/s-cart/releases/tag/3.10.0) | 2026-11-20 | Add GA4 and Meta Pixel by pasting an ID, with a cookie banner; duplicate a product in one click |
 | [S-Cart 3.9.0](https://github.com/gp247-official/s-cart/releases/tag/3.9.0) | 2026-11-18 | SEO built in: an SEO tab for each piece of content, automatic 301s, an SEO check screen |
 | [S-Cart 3.8.0](https://github.com/gp247-official/s-cart/releases/tag/3.8.0) | 2026-11-15 | Customers sort products their way; the extension library shows everything |
 | [S-Cart 3.7.0](https://github.com/gp247-official/s-cart/releases/tag/3.7.0) | 2026-11-13 | Names and content show exactly as you type them — no more `&amp;` |
@@ -271,4 +267,4 @@ exposed before a fix is released.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-02 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

@@ -27,7 +27,7 @@ flowchart LR
 
 ## Trong trang này
 - [Sao lưu những gì](#sao-lưu-những-gì) — dữ liệu và file nằm trong một bản sao lưu
-- [Thiết lập lần đầu](#thiết-lập-lần-đầu-mật-khẩu-và-recovery-key) — mật khẩu sao lưu và recovery key
+- [Thiết lập lần đầu](#thiết-lập-lần-đầu-mật-khẩu-và-recovery-key) — mật khẩu sao lưu và recovery key, [đặt lại khoá khi mất cả hai](#mất-cả-mật-khẩu-lẫn-recovery-key-đặt-lại-khoá-sao-lưu)
 - [Tạo một bản sao lưu](#tạo-một-bản-sao-lưu) — ba cách tạo và khi nào dùng cách nào
 - [Danh sách bản sao lưu](#danh-sách-bản-sao-lưu-kiểm-ghim-tải-về-xoá) — kiểm, ghim, tải về, xoá, giữ bao nhiêu bản
 - [Sao lưu tự động theo lịch](#sao-lưu-tự-động-theo-lịch) — chọn cách chạy hợp với hosting của bạn
@@ -107,6 +107,24 @@ trước thì mở như sau:
 > - Còn giữ file cũ để đưa sang site khác → cất lại mật khẩu cũ, cùng nơi với recovery key cũ.
 > - Đổi vì nghi lộ mật khẩu → tạo ngay một bản **Toàn bộ** mới, rồi xoá các bản cũ ở mọi nơi đang lưu: máy chủ,
 >   [đích ngoài](./backup-offsite_vi.md), máy đã tải về.
+
+### Mất cả mật khẩu lẫn recovery key: đặt lại khoá sao lưu
+Còn **một** trong hai thì đừng đặt lại: vào **Cài đặt sao lưu → Mật khẩu sao lưu & recovery key** và đổi mật khẩu (chỉ còn recovery key
+thì tick **Dùng recovery key thay mật khẩu**) — mọi bản trên site vẫn mở được.
+
+Mất cả hai thì Administrator đặt lại khoá để site sao lưu tiếp:
+
+1. Mở **Cài đặt sao lưu → Mật khẩu sao lưu & recovery key**, bấm **Mất cả mật khẩu sao lưu lẫn recovery key?**
+2. Gõ mã 8 ký tự hiện trên màn, bấm **Đặt lại khoá sao lưu**, rồi xác nhận lại danh tính.
+3. Ở màn **Thiết lập sao lưu** hiện ra ngay sau đó, đặt mật khẩu mới và cất recovery key mới.
+4. Tạo ngay một bản **Toàn bộ** mới.
+
+![Cài đặt sao lưu, mục Mật khẩu sao lưu & recovery key: khối Mất cả mật khẩu sao lưu lẫn recovery key đang mở, giải thích hậu quả, ô gõ mã xác nhận và nút Đặt lại khoá sao lưu](./images/backup-key-reset_vi.png)
+
+Nếu thành công, chủ site nhận email báo khoá sao lưu đã được đặt lại, và danh sách ghi nhãn **Khoá cũ** ở các bản tạo trước đó.
+
+> ⚠️ **Lưu ý:** đặt lại **không mở được** bản cũ và cũng **không xoá** bản nào. Bản có nhãn **Khoá cũ** chỉ mở được bằng mật khẩu / recovery
+> key lúc tạo bản — hãy giữ lại nếu còn hy vọng tìm ra, không thì tự xoá. Từ lúc đặt lại tới khi đặt mật khẩu mới, site **không** tạo bản nào.
 
 ## Tạo một bản sao lưu
 Màn **Sao lưu & phục hồi** có ba cách tạo bản, khác nhau ở phạm vi và thời gian chạy:
@@ -239,7 +257,7 @@ qua địa chỉ web của site — nghĩa là web server đang phục vụ cả
 [Cấu hình production](../security/security-production-config_vi.md). Lỗi này cũng hiện ở khối **System alerts** trên dashboard.
 
 Dòng `backup_key_ring` báo **lỗi** khi khoá ký sao lưu đang lưu **không mã hoá** trong cơ sở dữ liệu — dấu hiệu có người vào được cơ sở
-dữ liệu đã thay khoá sao lưu. Khi đó **không bản nào được tạo** cho tới khi lập trình viên đặt lại khoá sao lưu; các bản cũ vẫn phục hồi được
+dữ liệu đã thay khoá sao lưu. Khi đó **không bản nào được tạo** cho tới khi Administrator đặt lại khoá sao lưu (**Cài đặt sao lưu**, hoặc `php artisan gp247:backup-key-reset`); các bản cũ vẫn phục hồi được
 bằng mật khẩu sao lưu (với nhãn chưa xác minh nguồn gốc). Màn sao lưu cũng hiện cảnh báo này.
 
 ## Dòng lệnh (cho người có quyền CLI)
@@ -256,6 +274,7 @@ Mọi việc trên màn đều làm được bằng lệnh; thêm `--json` để
 | `php artisan gp247:backup-restore <mã>` | Phục hồi — xem [Phục hồi theo tình huống](./restore-guide_vi.md) |
 | `php artisan gp247:backup-import <file>` | Đưa file `.gp247bak` vào danh sách |
 | `php artisan gp247:backup-export-sql <mã>` | Xuất dữ liệu thành file `.sql` **không mã hoá** |
+| `php artisan gp247:backup-key-reset` | Đặt lại khoá sao lưu khi mất cả mật khẩu lẫn recovery key (script: `--confirm=<mã>`); đặt mật khẩu mới ở màn sao lưu |
 | `php artisan gp247:backup-offsite test\|list\|push\|fetch` | Đích ngoài — xem [Đích ngoài](./backup-offsite_vi.md) |
 
 Lệnh cần mật khẩu sao lưu thì **hỏi khi chạy** (không nhận qua tham số, để mật khẩu không nằm trong lịch sử lệnh). Chạy tự động
@@ -282,7 +301,8 @@ trong script thì truyền qua một dòng của đầu vào chuẩn với `--se
 **Câu 1: Tôi quên mật khẩu sao lưu thì sao?**
 
 → Dùng recovery key ở mọi chỗ hỏi mật khẩu, rồi vào **Cài đặt sao lưu** đặt mật khẩu mới. Mất cả mật khẩu lẫn recovery key thì
-không mở được bản nào — không ai, kể cả GP247, giải mã được.
+không mở được bản đã có — không ai, kể cả GP247, giải mã được — nhưng bạn
+[đặt lại khoá sao lưu](#mất-cả-mật-khẩu-lẫn-recovery-key-đặt-lại-khoá-sao-lưu) để site sao lưu tiếp.
 
 **Câu 2: Hosting của tôi không có cron, site có tự sao lưu không?**
 
@@ -327,9 +347,10 @@ ngay sau khi xử lý nguyên nhân (thường là đĩa đầy).
 
 | Ngày | Phiên bản GP247 | Thay đổi |
 | --- | --- | --- |
+| 2026-12-22 | gp247/core 3.23 | Đặt lại khoá sao lưu khi mất cả mật khẩu lẫn recovery key (Cài đặt sao lưu hoặc `gp247:backup-key-reset`); bản tạo trước đó mang nhãn **Khoá cũ** và không còn được tính là bản gần nhất |
 | 2026-11-22 | gp247/core 3.11.3 | Thêm thao tác thứ tư có bản chụp trước thay đổi: nhập dữ liệu bằng plugin (vd DataImport); sao lưu, phục hồi không chạy chồng với một lần nhập hàng loạt |
 | 2026-11-11 | | Luôn giữ bản toàn bộ đã kiểm mới nhất, cảnh báo khi thiếu bản toàn bộ; xác nhận lại danh tính khi kiểm lại, bỏ ghim, xoá bản, lưu cài đặt chung; giới hạn nhập sai mật khẩu sao lưu; bản chưa xác minh nguồn gốc chỉ Administrator phục hồi trên màn; nhật ký thao tác không bị thay khi phục hồi; dòng `backup_key_ring` của `gp247:doctor` |
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-28 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

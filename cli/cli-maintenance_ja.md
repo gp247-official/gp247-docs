@@ -93,6 +93,7 @@ GP247 は、設定に保存した機密情報（SMTP のパスワード、決済
 | `gp247:backup-offsite test\|list\|push\|fetch` | 外部の保存先：接続確認、一覧、バックアップのコピー、取り戻し | ✅ |
 | `gp247:backup-export-sql <id>` | データを**暗号化されていない** `.sql` ファイルに書き出す（`--output=`） | ⚠️ |
 | `gp247:backup-restore <id>` | データ・ファイルを復元：`--level=`、`--files=`、`--preview`、`--undo`、`--post-incident` | 🛑 |
+| `gp247:backup-key-reset` | パスワードとリカバリーキーの両方を失ったときにバックアップキーをリセット。スクリプトでは `--confirm=<コード>` が必要 | ⚠️ |
 | `gp247:backup-delete <id>` | バックアップを削除 | 🛑 |
 
 例：全体バックアップを作成し、一覧を表示する：
@@ -193,4 +194,4 @@ cron のないホスティング、VPS、Docker の場合は [スケジュール
 
 ---
 
-<sub>📅 **最終更新:** 2026-11-08 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2026-12-22 · ✍️ **作成者 (Author):** GP247</sub>

@@ -69,6 +69,16 @@ GP247 ships two unusually "powerful" roles:
 
 ---
 
+### Who can change permissions
+From gp247/core 3.23, **only an Administrator** can add, edit or delete on the **Permissions**, **Roles** and **Users** screens.
+Staff given these screens can still open and view them, but cannot save or delete anything.
+
+- **Built-in roles** (Administrator, View.all): their name, permissions and members can change; the slug cannot, and they cannot be
+  deleted.
+- **Nobody can remove themselves** from the Administrator role, and the root admin account cannot be removed from it either.
+
+---
+
 ## 4. How does the system decide where you can go?
 
 Just remember **one unified rule**:
@@ -172,18 +182,20 @@ Here are common "recipes" — mix them to fit your needs:
 
 **When creating/editing a User**
 - **Username:** required, 3–100 characters, **only** letters, numbers, `@`, dot, underscore;
-  and **must be unique**.
-- **Email:** required, valid email format, **must be unique**.
+  and **must be unique** (upper and lower case count as the same). It **cannot change** once the account exists.
+- **Email:** required, valid email format, **must be unique** (upper and lower case count as the same).
 - **Password:** required when creating; when editing, leaving it blank means **keep the old
   password**. Strength follows the shop's **Password policy** (min/max length, and it may
   require upper/lower case, numbers, special characters).
 - **Protected admin accounts cannot be edited/deleted, and you cannot delete yourself** on
   the User screen — to avoid locking yourself out. To change your own info, use the
   **Personal settings** page.
+- **Locking an account** (untick **Active**): that person is signed out on their next action, and the login page says the account is
+  locked.
 
-**When creating a Permission**
-- **Slug:** required, 3–50 characters, **only** letters, numbers, dot, dash, underscore; and
-  **must be unique**.
+**When creating a Permission or a Role**
+- **Slug:** required, 1–50 characters, **only** lowercase letters, numbers, dot, dash, underscore; and
+  **must be unique**. An older slug with capitals is kept as long as you do not edit it.
 - **Addresses (http_uri):** prefer picking from the grouped suggestions. An `ANY::…/*` line =
   full access to a group; a `GET::…` line = view only.
 
@@ -250,4 +262,4 @@ hasn't updated, ask them to reload the page (or log in again) to be sure.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>
