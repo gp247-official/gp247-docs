@@ -40,6 +40,8 @@ robots.txt cho công cụ tìm kiếm biết phần nào của website được 
 
 > ⚠️ **Lưu ý:** dòng `Disallow: /` chặn **toàn bộ** website khỏi Google. Màn Kiểm tra SEO báo lỗi "Cần sửa" nếu gặp dòng này.
 
+**Khi website có tệp robots.txt riêng:** nếu trong thư mục `public` trên máy chủ có tệp `robots.txt` do bạn tự tạo, Google nhận **tệp đó**, không nhận nội dung ở ô này. Màn hình sẽ báo cho bạn biết. S-Cart không xoá hay ghi đè tệp của bạn; muốn dùng nội dung soạn ở đây thì xoá tệp đó.
+
 ### Dữ liệu có cấu trúc (JSON-LD)
 Công tắc **Bật JSON-LD** điều khiển toàn bộ JSON-LD của website (Organization, Product, Breadcrumb, Article — xem [Những gì GP247 tự làm](./seo-automatic_vi.md#dữ-liệu-có-cấu-trúc-json-ld)). **Nên luôn bật**; chỉ tắt tạm khi kỹ thuật viên cần dò lỗi Rich Results.
 
@@ -129,8 +131,20 @@ Nếu thành công, trang `/sitemap.xml` hiện danh sách đánh số các URL;
 
 **Câu 7: Tôi có nhiều cửa hàng, cài đặt ở đây áp cho cửa hàng nào?**
 
-→ Cửa hàng đang chọn trong trang quản trị. Mỗi cửa hàng có robots.txt, mã xác minh, mẫu tiêu đề, IndexNow và sitemap riêng.
+→ Cửa hàng đang chọn trong trang quản trị. Mỗi cửa hàng có robots.txt, mã xác minh, mẫu tiêu đề, IndexNow và sitemap riêng. Riêng tệp `robots.txt` tự tạo trên máy chủ thì áp cho **mọi** cửa hàng; muốn mỗi cửa hàng một nội dung, hãy xoá tệp và soạn ở màn này.
+
+**Câu 8: Bật chế độ bảo trì có ảnh hưởng SEO không?**
+
+→ Bảo trì ngắn thì không. Khách vẫn thấy trang bảo trì, còn công cụ tìm kiếm nhận mã 503 nghĩa là "tạm ngừng, quay lại sau". Đừng bảo trì nhiều ngày liền: trang có thể rơi khỏi kết quả tìm kiếm.
+
+**Câu 9: Website chạy nginx, mở `/robots.txt` bị lỗi 404?**
+
+→ Nhờ kỹ thuật viên sửa dòng `location = /robots.txt` trong cấu hình nginx thành:
+
+```nginx
+location = /robots.txt { try_files $uri /index.php?$query_string; }
+```
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-17 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

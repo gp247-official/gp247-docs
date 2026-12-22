@@ -40,6 +40,8 @@ robots.txt tells search engines which parts of the website they may read. Most s
 
 > ⚠️ **Note:** the line `Disallow: /` blocks the **entire** website from Google. The SEO check screen reports a "To fix" problem if it finds this line.
 
+**When the website has its own robots.txt file:** if the `public` folder on the server contains a `robots.txt` file you created, Google receives **that file**, not the content of this box. The screen tells you so. S-Cart never deletes or overwrites your file; to use the content written here, delete that file.
+
 ### Structured data (JSON-LD)
 The **Enable JSON-LD** switch controls all JSON-LD on the website (Organization, Product, Breadcrumb, Article — see [What GP247 does automatically](./seo-automatic.md#structured-data-json-ld)). **Keep it on**; turn it off only temporarily when a technician needs to debug Rich Results.
 
@@ -129,8 +131,20 @@ If it worked, the `/sitemap.xml` page shows a numbered list of URLs; the content
 
 **Q7: I have several stores. Which store do the settings here apply to?**
 
-→ The store currently selected in the admin. Each store has its own robots.txt, verification codes, title templates, IndexNow and sitemap.
+→ The store currently selected in the admin. Each store has its own robots.txt, verification codes, title templates, IndexNow and sitemap. A `robots.txt` file you created on the server, however, applies to **every** store; for different content per store, delete the file and write it on this screen.
+
+**Q8: Does maintenance mode affect SEO?**
+
+→ Not when it is short. Visitors still see the maintenance page, and search engines receive status 503, meaning "temporarily unavailable, come back later". Avoid several days in a row: pages may drop out of the search results.
+
+**Q9: The website runs on nginx and `/robots.txt` returns 404?**
+
+→ Ask your technician to change the `location = /robots.txt` line in the nginx configuration to:
+
+```nginx
+location = /robots.txt { try_files $uri /index.php?$query_string; }
+```
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-17 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

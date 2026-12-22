@@ -38,7 +38,7 @@ The table below lists every item and how to fix it.
 
 | Level | Item | Where to fix |
 | --- | --- | --- |
-| To fix | robots.txt blocks the whole website | Meta & JSON-LD › robots.txt: delete the `Disallow: /` line |
+| To fix | robots.txt blocks the whole website | Meta & JSON-LD › robots.txt: delete the `Disallow: /` line (if the website uses its own robots.txt file, edit that file) |
 | To fix | Content set to "noindex" (check it is intended) | The content's SEO tab: untick it if it was not intended |
 | To fix | Redirect loops | Redirect 301: edit or delete one redirect in the loop |
 | To fix | Redirects to pages that returned 404 in the last 7 days | Redirect 301: change "To" to a page that exists; each row shows the last 404. Once the target page works, the item clears within 7 days (only checked when the 404 log is on) |
@@ -50,6 +50,7 @@ The table below lists every item and how to fix it.
 | To review | The store has no description / no social share image | Website information |
 | To review | No Google Search Console verification code | Meta & JSON-LD › Site ownership verification |
 | To review | SEO data of deleted content | Click **Clean up** right on the screen |
+| To review | The website uses its own robots.txt file, the content written in the admin has no effect | Ignore it if intended; otherwise delete `public/robots.txt` on the server |
 
 - **Content checked**: active pages, products, categories and brands.
 - **The check stops after 20 seconds** if the store is too large and is marked "incomplete" — click **Check** again.
@@ -131,4 +132,4 @@ How to connect and set permissions for the agent: see [MCP tool catalogue](../mc
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

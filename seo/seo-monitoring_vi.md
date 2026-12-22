@@ -38,7 +38,7 @@ Bảng dưới liệt kê mọi mục và cách sửa.
 
 | Mức | Mục | Sửa ở đâu |
 | --- | --- | --- |
-| Cần sửa | robots.txt đang chặn toàn bộ website | Meta & JSON-LD › robots.txt: xoá dòng `Disallow: /` |
+| Cần sửa | robots.txt đang chặn toàn bộ website | Meta & JSON-LD › robots.txt: xoá dòng `Disallow: /` (website dùng tệp robots.txt riêng thì sửa trong tệp đó) |
 | Cần sửa | Nội dung đang bị đặt "không index" | Tab SEO của nội dung: bỏ tick nếu không chủ ý |
 | Cần sửa | Chuyển hướng vòng lặp | Redirect 301: sửa hoặc xoá một redirect trong vòng |
 | Cần sửa | Chuyển hướng tới trang còn lỗi 404 trong 7 ngày qua | Redirect 301: đổi "Đến" sang trang còn tồn tại; mỗi dòng ghi lần 404 cuối. Trang đích đã sửa thì tự hết sau tối đa 7 ngày (chỉ kiểm khi Nhật ký 404 bật) |
@@ -50,6 +50,7 @@ Bảng dưới liệt kê mọi mục và cách sửa.
 | Nên xem | Cửa hàng chưa có mô tả / ảnh chia sẻ | Thông tin website |
 | Nên xem | Chưa có mã xác minh Google Search Console | Meta & JSON-LD › Xác minh |
 | Nên xem | Dữ liệu SEO của nội dung đã xoá | Bấm **Dọn** ngay trên màn |
+| Nên xem | Website dùng tệp robots.txt riêng, nội dung soạn trong trang quản trị không có tác dụng | Nếu là chủ ý thì bỏ qua; không thì xoá tệp `public/robots.txt` trên máy chủ |
 
 - **Nội dung được xét**: trang, sản phẩm, danh mục, thương hiệu đang bật.
 - **Kiểm tra dừng sau 20 giây** nếu cửa hàng quá lớn và ghi "chưa đầy đủ" — bấm **Kiểm tra** lại.
@@ -131,4 +132,4 @@ Cách kết nối và phân quyền agent: xem [Danh mục công cụ MCP](../mc
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>
