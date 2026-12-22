@@ -75,6 +75,7 @@ nên công cụ tìm kiếm không lưu trang bảo trì; ô chọn có tìm ki�
 - Mở `/robots.txt` kiểm tra đúng nội dung ở màn **Meta & JSON-LD**; quy tắc bạn từng soạn ở đó nay mới có hiệu lực
 - *(Site chạy nginx, gồm Docker cài trước bản này)* nếu `/robots.txt` báo 404 thì sửa một dòng cấu hình nginx
   ([tài liệu](../seo/seo-settings_vi.md))
+- *(Dùng công cụ theo dõi uptime)* cửa hàng đang bảo trì nay trả mã 503 nên công cụ sẽ báo site ngừng; tạm dừng theo dõi trong lúc bảo trì
 
 <sub>Gồm core 3.23.1 · front 3.16.2 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.1)</sub>
 

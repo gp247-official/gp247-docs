@@ -78,6 +78,7 @@ keeps the ones already there
   they now take effect
 - *(nginx, including Docker setups installed before this release)* if `/robots.txt` answers 404, change one line of the nginx
   configuration ([docs](../seo/seo-settings.md))
+- *(Uptime monitoring)* a store in maintenance now answers 503, so your monitor reports it as down; pause the monitor during maintenance
 
 <sub>Includes core 3.23.1 · front 3.16.2 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.1)</sub>
 

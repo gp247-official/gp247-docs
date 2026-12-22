@@ -76,6 +76,7 @@ robots.txt、メンテナンスモード、管理画面の検索付き選択欄�
 - サイトの `/robots.txt` を開き、**Meta & JSON-LD** 画面の内容が表示されることを確認してください。以前その画面で書いたルールは、今回から有効になります
 - *（nginx のサイト。このリリースより前にインストールした Docker 環境を含む）* `/robots.txt` が 404 になる場合は、nginx の設定を 1 行変更してください
   （[ドキュメント](../seo/seo-settings_ja.md)）
+- *（死活監視を利用しているサイト）* メンテナンス中のストアは 503 を返すため、監視ツールは停止中と判定します。メンテナンスの間は監視を一時停止してください
 
 <sub>含まれるパッケージ: core 3.23.1 · front 3.16.2 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.1)</sub>
 
