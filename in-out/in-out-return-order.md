@@ -21,8 +21,8 @@ flowchart LR
 
 ### Step 1 — Create the return order
 1. Go to **Orders → [IO] Return Orders** and click **Create Return Order**.
-2. **Pick the original purchase order** (one with goods actually received). The system loads the received products with their **qty received**.
-3. Enter the **qty to return** per product (fractional allowed, up to 2 decimals).
+2. **Pick the original purchase order** (one with goods actually received): type its code or the supplier name to find it. The system loads the received products with their **qty received**.
+3. Enter the **qty to return** for the products you send back (fractional allowed, up to 2 decimals). **Leave 0** for a product you keep; that line is not put on the return.
 4. (Optional) Add **costs** incurred by the return (e.g. return shipping), with a category; costs may be negative.
 5. Click **Save return order**. The code is generated (`RO-YYYYMMDD-XXXX`).
 
@@ -50,7 +50,7 @@ If it worked, you see the return order detail in **Draft** status with its **ref
 | Confirmed | Approved, ready to return |
 | Partially returned | Some products returned, not all |
 | Returned | Every product returned |
-| Cancelled | Return cancelled (only possible while **nothing** was returned) |
+| Cancelled | Return cancelled (only possible while **nothing** was returned and no refund is recorded) |
 
 ## Search & filters
 The return order list filters by **return code**, **status**, **reference purchase order** and **creation date range**.
@@ -60,8 +60,8 @@ Every rule below keeps stock and debts accurate:
 
 **Creating a return:**
 - **Pick an original purchase order** with goods actually received — Draft/cancelled orders are not listed.
-- **At least 1 product**; each line comes from the received products of the original order.
-- **Qty to return > 0**, at most 2 decimals.
+- **At least 1 product** with a qty to return above 0; lines left at 0 or empty are skipped.
+- Qty to return cannot be negative, at most 2 decimals.
 - **Qty to return (summed over every non-cancelled return of the same product) ≤ qty received** — you cannot return more than you physically have.
 - Costs may be negative; same length limits as purchase orders (name ≤ 255, order note ≤ 2000).
 
@@ -75,7 +75,8 @@ Every rule below keeps stock and debts accurate:
 
 **Confirm / cancel:**
 - Only a **Draft** return can be **confirmed**.
-- A return can be **cancelled** only while **nothing** was returned.
+- A return can be **cancelled** only while **nothing** was returned and **no refund** is recorded. If there are refunds, delete them under **Refunds** first; the message names each one.
+- **Cancelling the original purchase order** also cancels its returns that have no goods sent back and no refund.
 
 **Period closing:** actions on a return inside a closed period (by the **order date**, or the **refund date** when recording/deleting refunds) are blocked.
 
@@ -98,16 +99,28 @@ Every rule below keeps stock and debts accurate:
 
 **Q5: Can I cancel a return that was already carried out?**
 
-→ No. Only returns with **nothing returned** can be cancelled. Otherwise adjust the returned quantity to match reality.
+→ Not if the goods were really sent back. If the return was **entered by mistake**: delete everything under **Refunds**, set **Qty Returned** to 0 on every line (the stock is added back), then cancel.
 
 **Q6: Does a refund affect the supplier debt?**
 
 → Yes. A refund **lowers the debt** you owe that supplier. The formula is in [Part 3](./in-out-cashflow-and-debt.md).
 
+**Q7: The supplier refunded me but I returned no goods — where do I record that?**
+
+→ On the purchase order itself, under **Supplier Refunds**. See [Part 1](./in-out-purchase-order.md#supplier-refunds).
+
+## Change history
+<!-- Only when logic/behavior changed. Newest row on top. One row per day. -->
+
+| Date | Version | Change |
+| --- | --- | --- |
+| 2026-12-22 | InOut 2.2.3 – 2.3.0 | A return with refunds recorded cannot be cancelled; empty returns are cancelled along with their purchase order; type to find the purchase order; lines left at 0 are skipped |
+
 ---
+
 
 ◀ [Part 1 — Purchase orders](./in-out-purchase-order.md) · [Index](./in-out.md) · [Part 3 — Cash flow, debts & period closing](./in-out-cashflow-and-debt.md) ▶
 
 ---
 
-<sub>📅 **Last updated:** 2026-10-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

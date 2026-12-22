@@ -55,8 +55,8 @@ Nguyên tắc phân công: **InOut quản lý chiều nhập vào và trả ra**
 
 | Nhóm | Chức năng |
 |---|---|
-| Đơn nhập hàng | Tạo đơn theo nhà cung cấp; nhiều dòng sản phẩm, số lượng lẻ, thuế suất từng dòng, chi phí phụ (kể cả chiết khấu âm); xác nhận; nhận hàng nhiều đợt; thanh toán nhiều đợt; hủy đơn chưa nhận; lọc theo mã, nhà cung cấp, trạng thái, khoảng ngày |
-| Đơn trả hàng | Tạo từ đơn nhập đã nhận; chặn trả vượt số nhận; trả nhiều đợt; hoàn tiền nhiều đợt, chặn hoàn vượt; hủy đơn chưa trả |
+| Đơn nhập hàng | Tạo đơn theo nhà cung cấp; nhiều dòng sản phẩm, số lượng lẻ, thuế suất từng dòng, chi phí phụ (kể cả chiết khấu âm); xác nhận; nhận hàng nhiều đợt; thanh toán nhiều đợt; ghi nhận nhà cung cấp hoàn tiền; hủy đơn có kiểm tra điều kiện; lọc theo mã, nhà cung cấp, trạng thái, khoảng ngày |
+| Đơn trả hàng | Tạo từ đơn nhập đã nhận; chặn trả vượt số nhận; trả nhiều đợt; hoàn tiền nhiều đợt, chặn hoàn vượt; hủy đơn chưa trả, chưa hoàn tiền |
 | Sổ thu chi | Phiếu thu/chi thủ công theo đối tượng (khách / nhà cung cấp / khác); phiếu thu của khách gắn được vào đơn bán để không đếm trùng; bảng tổng kết theo kỳ với phân tích thu/chi từng nguồn; bốn tab: phiếu thủ công, đơn hàng bán, đơn nhập, đơn trả |
 | Công nợ | Danh sách khách còn nợ và nhà cung cấp bạn còn nợ; chi tiết từng đơn; số dư đầu kỳ nhà cung cấp; **tạo yêu cầu thu nợ / trả nợ** thẳng từ màn chi tiết công nợ |
 | Khóa sổ | Khóa đến một ngày, mở lại khi cần; mọi chứng từ có ngày trong kỳ đã khóa đều không sửa được — kể cả tiền ghi vào đơn hàng bán |
@@ -141,4 +141,4 @@ Riêng nút **Tạo yêu cầu thu nợ / trả nợ** ở màn công nợ cần
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

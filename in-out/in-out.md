@@ -55,8 +55,8 @@ Division of work: **InOut manages goods coming in and going back** (stock up/dow
 
 | Area | Features |
 |---|---|
-| Purchase orders | Order per supplier; many product lines, fractional quantities, tax rate per line, extra costs (negative for discounts); confirm; receive in several deliveries; pay in several instalments; cancel while nothing received; filter by code, supplier, status, date range |
-| Return orders | Created from a received purchase order; cannot return more than received; return in several batches; refunds in several instalments, never above the refundable total; cancel while nothing returned |
+| Purchase orders | Order per supplier; many product lines, fractional quantities, tax rate per line, extra costs (negative for discounts); confirm; receive in several deliveries; pay in several instalments; record supplier refunds; cancel with a check of the conditions; filter by code, supplier, status, date range |
+| Return orders | Created from a received purchase order; cannot return more than received; return in several batches; refunds in several instalments, never above the refundable total; cancel while nothing returned or refunded |
 | Cash book | Hand receipts/payments per party (customer / supplier / other); a customer receipt can be attached to a sales order so money is never counted twice; period summary with an income/expense breakdown per source; four tabs: hand vouchers, sales orders, purchase orders, return orders |
 | Debts | Customers who owe you and suppliers you owe; per-order detail; supplier opening balances; **create a collect / pay-out request** straight from the debt detail screen |
 | Period closing | Close up to a date, reopen when needed; every document dated inside a closed period is frozen — including money posted to sales orders |
@@ -141,4 +141,4 @@ The **Create collect / pay-out request** button on the debt screens additionally
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

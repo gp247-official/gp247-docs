@@ -47,9 +47,10 @@ flowchart LR
 | Lower a recorded received qty | Stock **down** by the difference | InOut |
 | Return goods to a supplier | Stock **down** by qty returned | InOut |
 | Sell to a customer | Stock **down** per the sales order | S-Cart |
-| Cancel a purchase order (nothing received) | No effect | — |
+| Cancel a purchase order with goods received | Stock **down** by everything received | InOut |
+| Cancel a purchase order with nothing received | No effect | — |
 
-When goods are received with a unit cost, the product's **average cost price** is recalculated as a weighted average — only at receipt time, never retroactively for earlier receipts.
+When goods are received with a unit cost, the product's **average cost price** is recalculated as a weighted average — only at receipt time, never retroactively for earlier receipts, and not when an order is cancelled.
 
 > **In short:** InOut manages stock **coming in** and **going back**; **sales** are handled by S-Cart ([Product stock management](../s-cart/product/product-stock-management.md)).
 
@@ -105,4 +106,4 @@ Every business action is recorded: who created an order, who received goods and 
 
 ---
 
-<sub>📅 **Last updated:** 2026-10-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

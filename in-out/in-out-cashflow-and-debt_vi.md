@@ -10,7 +10,7 @@ Tài liệu này hướng dẫn phần tài chính của InOut: **sổ thu chi**
 ```mermaid
 flowchart TD
     S["Đơn hàng bán<br/>(tiền đã thu, theo ngày thu)"] --> IN["THU"]
-    R["Hoàn tiền từ NCC<br/>(đơn trả)"] -->|tự động| IN
+    R["Hoàn tiền từ NCC<br/>(đơn trả, đơn nhập)"] -->|tự động| IN
     MR["Phiếu thu thủ công<br/>+ yêu cầu thu nợ"] --> IN
     P["Thanh toán NCC<br/>(đơn nhập)"] -->|tự động| OUT["CHI"]
     MP["Phiếu chi thủ công<br/>+ yêu cầu trả nợ"] --> OUT
@@ -23,12 +23,12 @@ flowchart TD
 ## 1. Sổ thu chi
 Vào **Đơn hàng → [IO] Quản Lý Thu Chi**. Đây là nơi tập trung mọi giao dịch tiền:
 
-- **Thu tự động:** tiền khách đã trả cho đơn hàng bán; hoàn tiền từ nhà cung cấp (đơn trả hàng).
+- **Thu tự động:** tiền khách đã trả cho đơn hàng bán; hoàn tiền từ nhà cung cấp, ghi ở đơn trả hàng hoặc ngay trên đơn nhập khi không có hàng trả.
 - **Chi tự động:** thanh toán cho nhà cung cấp (đơn nhập hàng).
 - **Thu/chi thủ công:** phiếu thu/chi cho các khoản khác (tiền điện, lương, đặt cọc, thu nợ cũ…).
 - **Phiếu do yêu cầu thanh toán tạo:** khi thu nợ khách hoặc trả nợ nhà cung cấp qua yêu cầu thanh toán (mục 4), mỗi lần tiền thực di chuyển sinh một phiếu thu/chi đúng đối tác.
 
-Màn này có bốn tab: **Phiếu thu/chi** (thủ công), **Đơn hàng bán**, **Đơn nhập hàng**, **Đơn trả hàng** — cùng lọc theo **khoảng thời gian** ở đầu trang.
+Màn này có bốn tab: **Phiếu thu/chi** (thủ công), **Đơn hàng bán**, **Đơn nhập hàng**, **Đơn trả hàng** — cùng lọc theo **khoảng thời gian** ở đầu trang. Tab **Đơn nhập hàng** có thêm danh sách các khoản nhà cung cấp đã hoàn trên đơn nhập, nếu trong kỳ có phát sinh.
 
 ### Tạo phiếu thu/chi thủ công
 1. Ở tab **Phiếu thu/chi**, bấm **Tạo phiếu thu/chi**.
@@ -48,7 +48,8 @@ Chọn khoảng thời gian ở đầu trang Quản Lý Thu Chi để xem:
 | Doanh thu bán hàng | Tiền khách **đã trả** cho đơn hàng bán, tính theo **ngày thu** (trừ phần đã hoàn lại) |
 | Phiếu thu thủ công | Tổng phiếu thu nhập tay (kể cả phiếu do yêu cầu thu nợ tạo) |
 | Hoàn tiền từ NCC | Tổng hoàn tiền ghi ở đơn trả hàng |
-| **Tổng thu** | Cộng ba dòng trên |
+| Nhà cung cấp hoàn (đơn nhập) | Tổng tiền nhà cung cấp hoàn, ghi ngay trên đơn nhập và không kèm trả hàng. Dòng này chỉ hiện khi trong kỳ có phát sinh. **Có từ:** InOut 2.3.0 |
+| **Tổng thu** | Cộng các dòng trên |
 | Chi mua hàng | Tổng thanh toán ghi ở đơn nhập hàng |
 | Phiếu chi thủ công | Tổng phiếu chi nhập tay (kể cả phiếu do yêu cầu trả nợ tạo) |
 | **Tổng chi** | Cộng hai dòng trên |
@@ -68,6 +69,7 @@ Bấm **Công Nợ** từ màn Quản Lý Thu Chi. Có ô tìm theo tên đối 
 ### Công nợ nhà cung cấp (bạn nợ nhà cung cấp)
 - Liệt kê nhà cung cấp có đơn nhập **chưa thanh toán đủ**.
 - **Công nợ thực** = công nợ đơn nhập + số dư đầu kỳ − hoàn tiền trả hàng − phiếu chi thủ công + phiếu thu thủ công.
+- Tiền nhà cung cấp hoàn **trên đơn nhập** được trừ khỏi số đã trả của đơn đó, nên phần còn nợ của đơn tăng lại tương ứng. Đơn bị **hủy** không còn tính vào công nợ.
 
 ### Số dư đầu kỳ (chỉ cho nhà cung cấp)
 Dùng khi bạn **đã nợ nhà cung cấp từ trước** khi dùng InOut:
@@ -112,7 +114,7 @@ Khóa sổ **chốt số liệu** một kỳ đã qua: không ai sửa được 
 ### Nguyên tắc: cut-off theo ngày chứng từ
 Khóa được xét theo **ngày của chứng từ**, không phải ngày bạn thao tác. Đã khóa đến 31/05 thì hôm nay bạn vẫn **không** sửa được phiếu chi đề ngày 20/05, nhưng thao tác bình thường với chứng từ đề ngày 01/06.
 
-Bị chặn khi thuộc kỳ đã khóa: thêm/xóa chi phí, thêm/xóa sản phẩm đơn nhập, hủy đơn, thêm/xóa thanh toán (theo ngày thanh toán), thêm/xóa hoàn tiền (theo ngày hoàn), tạo/sửa/xóa phiếu thu chi, nhập/xóa số dư đầu kỳ, và **ghi nhận / hoàn tiền cho đơn hàng bán** với ngày thuộc kỳ đó.
+Bị chặn khi thuộc kỳ đã khóa: thêm/xóa chi phí, thêm/xóa sản phẩm đơn nhập, hủy đơn, thêm/xóa thanh toán (theo ngày thanh toán), thêm/xóa hoàn tiền ở đơn trả và đơn nhập (theo ngày hoàn), tạo/sửa/xóa phiếu thu chi, nhập/xóa số dư đầu kỳ, và **ghi nhận / hoàn tiền cho đơn hàng bán** với ngày thuộc kỳ đó.
 
 Riêng tiền **cổng thanh toán đã thực thu** qua yêu cầu thanh toán thì không bị từ chối (tiền đã về thật): phiếu được ghi vào **hôm nay** kèm ghi chú ngày gốc để bạn đối soát.
 
@@ -184,4 +186,4 @@ Riêng tiền **cổng thanh toán đã thực thu** qua yêu cầu thanh toán 
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-10-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

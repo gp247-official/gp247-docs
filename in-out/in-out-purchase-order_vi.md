@@ -44,10 +44,66 @@ Nếu thành công, bạn được đưa tới trang chi tiết đơn, trạng t
 
 ### Bước 4 — Thanh toán cho nhà cung cấp
 1. Trong chi tiết đơn, mục **Lịch Sử Thanh Toán**, bấm **+ Ghi nhận**: nhập **số tiền**, **ngày thanh toán**, phương thức, ghi chú → lưu.
-2. Theo dõi ba con số: **Tổng tiền / Đã thanh toán / Còn lại**. Có thể ghi nhận **nhiều đợt**; xóa được một khoản đã ghi nếu kỳ chưa khóa sổ.
+2. Theo dõi ba con số: **Tổng tiền / Đã thanh toán / Còn lại**. *Đã thanh toán* là số đã trả trừ số nhà cung cấp đã hoàn. Có thể ghi nhận **nhiều đợt**; xóa được một khoản đã ghi nếu kỳ chưa khóa sổ.
 3. Mỗi khoản thanh toán **tự thành một phiếu chi** trong sổ thu chi — không phải nhập tay lại.
 
 > Muốn trả nợ nhà cung cấp theo cách có người duyệt chi hoặc gộp nhiều đơn: dùng **yêu cầu trả nợ** từ màn công nợ, xem [Phần 3](./in-out-cashflow-and-debt_vi.md).
+
+## Nhà cung cấp hoàn tiền
+
+> ℹ️ **Có từ:** InOut 2.3.0
+
+Dùng khi nhà cung cấp trả lại tiền của đơn nhập mà **không có hàng trả**: hai bên thôi không mua nữa, hoặc bạn đã trả dư. Nếu có trả hàng, hãy ghi khoản hoàn trên [đơn trả hàng](./in-out-return-order_vi.md).
+
+1. Trong chi tiết đơn nhập, tìm mục **Nhà Cung Cấp Hoàn Tiền**, ngay dưới *Lịch Sử Thanh Toán*. Mục này chỉ hiện khi đơn đang có tiền đã trả.
+2. Ô số tiền điền sẵn toàn bộ số đã trả; sửa lại nếu nhà cung cấp chỉ hoàn một phần. Chọn **ngày hoàn**, nhập phương thức và ghi chú nếu cần.
+3. Bấm **+ Ghi nhận**. Có thể ghi nhiều đợt.
+
+Sau khi ghi, *Đã thanh toán* giảm, *Còn lại* tăng tương ứng, và một **phiếu thu** tự xuất hiện trong sổ thu chi. Khoản thanh toán cũ vẫn được giữ, nên bạn xem lại được cả lúc tiền đi lẫn lúc tiền về.
+
+![Mục Nhà Cung Cấp Hoàn Tiền trong chi tiết đơn nhập, đã ghi nhận một khoản hoàn](./images/purchase-supplier-refund_vi.png)
+
+Ghi nhầm thì bấm **Xóa** ở dòng đó. Số tiền hoàn không được lớn hơn số đang ghi là đã thanh toán.
+
+## Hủy đơn nhập hàng
+
+> ℹ️ **Có từ:** InOut 2.3.0 — hủy được cả đơn đã nhận hàng, khi mọi việc đơn đã làm còn hoàn lại được.
+
+Hủy dành cho đơn **ghi nhầm hoặc không thực hiện nữa**. Đang trả hàng thật cho nhà cung cấp thì đừng hủy đơn, hãy tạo [đơn trả hàng](./in-out-return-order_vi.md).
+
+1. Trong chi tiết đơn, bấm **Hủy đơn**. Hệ thống mở một khung ngay trên trang và kiểm tra đơn.
+2. Đơn **đủ điều kiện**: khung cho biết những sản phẩm nào sẽ bị trừ khỏi kho và đơn trả còn trống nào được hủy theo. Nhập **lý do hủy** (bắt buộc) rồi bấm **Xác nhận hủy đơn**.
+3. Đơn **chưa đủ điều kiện**: khung liệt kê từng việc còn vướng, kèm số liệu thật và nút đi tới đúng chỗ xử lý. Làm xong, quay lại đơn và bấm **Hủy đơn** lần nữa.
+
+![Khung hủy đơn liệt kê các việc cần xử lý trước khi hủy được đơn nhập](./images/purchase-cancel-blocked_vi.png)
+
+> **Đơn đã hủy không mở lại được.** Giá vốn cũng không tự tính lại: hủy xong, hãy kiểm tra giá vốn của các sản phẩm vừa bị trừ kho.
+
+### Bốn điều kiện để hủy được đơn
+
+| Điều kiện | Vì sao |
+|-----------|--------|
+| Kho còn đủ hàng để trừ lại số đã nhận | Tồn kho không được âm |
+| Không còn tiền đã trả nhà cung cấp mà chưa thu về | Tiền không bị treo trên một đơn đã hủy |
+| Không có đơn trả nào đã trả hàng hoặc đã nhận hoàn tiền | Đơn trả đã phát sinh cần đơn nhập gốc |
+| Ngày tạo đơn không thuộc kỳ đã khóa sổ | Số liệu đã chốt không bị thay đổi |
+
+### Chưa hủy được thì làm gì
+Với mỗi việc còn vướng, chọn dòng đúng với tình huống của bạn:
+
+| Khung báo | Tình huống | Cách xử lý |
+|-----------|------------|------------|
+| **Kho thiếu hàng để trừ lại** | Hàng đã bán | Đơn không hủy được. Còn hàng trong kho thì tạo đơn trả cho phần đó; đơn nhập giữ nguyên |
+| | Hàng vẫn còn, số tồn ghi sai | Mở sản phẩm, sửa tồn kho lên ít nhất bằng số khung yêu cầu, lưu |
+| **Còn tiền đã trả nhà cung cấp chưa thu về** | Tiền đã chuyển thật | Khi nhà cung cấp trả lại tiền, ghi nhận ở mục [Nhà cung cấp hoàn tiền](#nhà-cung-cấp-hoàn-tiền) |
+| | Ghi nhầm, tiền chưa chuyển | Xóa khoản thanh toán ghi nhầm, bằng nút ngay trong khung |
+| | Nhà cung cấp giữ luôn tiền cọc | Xóa khoản thanh toán, rồi vào **Quản Lý Thu Chi** tạo **Phiếu chi** cùng số tiền, cùng ngày, loại đối tượng **Khác** |
+| | Chuyển tiền sang đơn nhập khác | Xóa khoản thanh toán, rồi ghi lại đúng số tiền, đúng ngày ở đơn kia |
+| **Đơn trả đã phát sinh** | Đã trả hàng thật | Đơn không hủy được. Còn hàng chưa trả thì tạo đơn trả mới cho phần còn lại |
+| | Đơn trả ghi nhầm | Mở đơn trả, xóa mọi khoản ở mục **Hoàn Tiền**, rồi đưa **SL thực đã trả** của mọi dòng về 0 |
+| **Đơn thuộc kỳ đã khóa sổ** | | Ở mục **Khoá Sổ Kỳ** của màn Quản Lý Thu Chi, bấm **Mở lại** tại các ngày khung nêu. Hủy đơn xong thì khóa lại các ngày đó |
+
+Khoản thanh toán cần xóa cũng có thể bị chặn: đơn đã ghi nhận nhà cung cấp hoàn tiền thì xóa khoản hoàn trước; ngày thanh toán thuộc kỳ đã khóa thì mở lại kỳ đó trước. Khung nêu rõ từng trường hợp. Nếu bạn không có quyền mở màn cần dùng, khung sẽ nhắc bạn nhờ quản trị viên.
 
 ## Trạng thái đơn nhập hàng
 
@@ -57,7 +113,7 @@ Nếu thành công, bạn được đưa tới trang chi tiết đơn, trạng t
 | Đã xác nhận | Đã duyệt, sẵn sàng nhận hàng |
 | Nhận một phần | Đã nhận một số sản phẩm, chưa nhận hết |
 | Đã nhận đủ | Tất cả sản phẩm đã nhận đầy đủ |
-| Đã hủy | Đơn bị hủy (chỉ hủy được khi **chưa nhận** sản phẩm nào) |
+| Đã hủy | Đơn không còn hiệu lực, hàng đã nhận được trừ lại khỏi kho. Không mở lại được ([điều kiện hủy](#hủy-đơn-nhập-hàng)) |
 
 ## Tìm kiếm & lọc danh sách
 Trang danh sách đơn nhập lọc được theo **mã đơn**, **nhà cung cấp**, **trạng thái**, và **khoảng ngày tạo**. Trong chi tiết một đơn còn thấy mục **Đơn Trả Hàng Liên Quan** nếu đã từng trả hàng từ đơn đó.
@@ -82,14 +138,17 @@ Mỗi ràng buộc đều có lý do nghiệp vụ:
 **Khi thanh toán:**
 - Số tiền **> 0**.
 - **Tổng đã trả + khoản mới ≤ tổng đơn** — không cho trả vượt giá trị đơn. Khoản trả thêm ngoài đơn (ứng trước, trả nợ cũ) ghi bằng **phiếu chi thủ công** ở sổ thu chi.
+- **Nhà cung cấp hoàn tiền** không vượt số đang ghi là đã thanh toán — không thể nhận lại nhiều hơn số đã trả.
+- Đơn đã ghi nhận hoàn tiền: **không xóa được khoản thanh toán** nếu việc đó làm số hoàn lớn hơn số đã trả. Xóa khoản hoàn trước.
 
 **Thêm/xóa sản phẩm, xác nhận, hủy:**
 - Chỉ **thêm/xóa sản phẩm** khi đơn còn **Nháp** — đơn đã xác nhận/đã nhận thì danh sách khóa để bảo toàn số liệu.
 - **Không xóa** dòng đã nhận hàng (số thực nhận > 0) hoặc đã có đơn trả liên quan.
-- Chỉ **hủy** được đơn khi **chưa nhận** sản phẩm nào. Đã nhận rồi thì đi đường [trả hàng](./in-out-return-order_vi.md).
+- **Hủy** được đơn ở mọi trạng thái khi đủ [bốn điều kiện](#bốn-điều-kiện-để-hủy-được-đơn); bắt buộc nhập **lý do**, tối đa 500 ký tự, lưu trong lịch sử đơn.
+- Đơn **đã hủy** không mở lại được, và không ghi thêm thanh toán, hoàn tiền hay đơn trả.
 - Chỉ **xác nhận** được đơn đang **Nháp**.
 
-**Khóa sổ:** mọi thao tác sửa đổi trên đơn thuộc **kỳ đã khóa** (xét theo **ngày của đơn**; riêng thanh toán xét theo **ngày thanh toán**) đều bị chặn. Xem [Phần 3](./in-out-cashflow-and-debt_vi.md).
+**Khóa sổ:** mọi thao tác sửa đổi trên đơn thuộc **kỳ đã khóa** (xét theo **ngày của đơn**; riêng thanh toán xét theo **ngày thanh toán**, hoàn tiền xét theo **ngày hoàn**) đều bị chặn. Xem [Phần 3](./in-out-cashflow-and-debt_vi.md).
 
 ## Hỏi & Đáp (Q&A)
 **Câu 1: Tôi có bắt buộc phải "Xác nhận" rồi mới nhận hàng được không?**
@@ -118,16 +177,28 @@ Mỗi ràng buộc đều có lý do nghiệp vụ:
 
 **Câu 7: Tôi hủy đơn đã nhận hàng được không?**
 
-→ Không. Chỉ hủy được đơn **chưa nhận** sản phẩm nào. Đã lỡ nhận, hãy dùng [Phần 2 — Đơn trả hàng](./in-out-return-order_vi.md).
+→ Được, nếu kho còn đủ hàng để trừ lại, tiền đã trả đã thu về hết, không có đơn trả đã phát sinh và ngày đơn không thuộc kỳ đã khóa sổ. Bấm **Hủy đơn** để xem còn vướng gì, xem [Hủy đơn nhập hàng](#hủy-đơn-nhập-hàng). Đang trả hàng thật thì dùng [Phần 2 — Đơn trả hàng](./in-out-return-order_vi.md).
 
 **Câu 8: Xuất đơn nhập ra Excel/PDF ở đâu?**
 
 → Trong trang chi tiết đơn, dùng nút **Export Excel** hoặc **Export PDF**. Xem [Phần 5](./in-out-export-print_vi.md).
 
+**Câu 9: Nhà cung cấp trả lại tiền, tôi xóa khoản thanh toán hay ghi hoàn tiền?**
+
+→ Tiền đã chuyển thật rồi về lại thì ghi ở mục **Nhà Cung Cấp Hoàn Tiền**, để sổ thu chi có đủ cả hai chiều. Chỉ xóa khoản thanh toán khi nó được **ghi nhầm** và tiền chưa hề chuyển.
+
+## Lịch sử thay đổi
+<!-- Chỉ ghi khi có thay đổi về logic/hành vi. Dòng mới nhất ở trên cùng. Mỗi ngày một dòng. -->
+
+| Ngày | Phiên bản | Thay đổi |
+| --- | --- | --- |
+| 2026-12-22 | InOut 2.3.0 | Hủy được cả đơn đã nhận hàng khi đủ bốn điều kiện, bắt buộc lý do (trước đây chỉ hủy được đơn chưa nhận hàng); thêm mục Nhà cung cấp hoàn tiền |
+
 ---
+
 
 ◀ [Mục lục](./in-out_vi.md) · [Phần 2 — Đơn trả hàng](./in-out-return-order_vi.md) ▶
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-10-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

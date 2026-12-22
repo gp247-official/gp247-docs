@@ -44,10 +44,66 @@ If it worked, you land on the order detail page in **Draft** status. Every amoun
 
 ### Step 4 — Pay the supplier
 1. On the order detail, under **Payment History**, click **+ Record**: enter the **amount**, **payment date**, method and note → save.
-2. Watch three figures: **Total / Paid / Remaining**. You may record **several instalments**; a recorded payment can be deleted while its period is not closed.
+2. Watch three figures: **Total / Paid / Remaining**. *Paid* is what you paid minus what the supplier refunded. You may record **several instalments**; a recorded payment can be deleted while its period is not closed.
 3. Each payment **becomes a payment voucher** in the cash book by itself — no re-typing.
 
 > To pay a supplier with an approval step or across several orders, use a **pay-out request** from the debt screen, see [Part 3](./in-out-cashflow-and-debt.md).
+
+## Supplier refunds
+
+> ℹ️ **Available since:** InOut 2.3.0
+
+Use this when the supplier gives back money on a purchase order and **no goods are returned**: the deal is called off, or you paid too much. If goods are returned, record the refund on the [return order](./in-out-return-order.md) instead.
+
+1. On the order detail, find **Supplier Refunds**, right below *Payment History*. It only shows while the order has money paid.
+2. The amount is prefilled with everything paid; lower it if the supplier refunds only part. Pick the **refund date**, and add a method and a note if needed.
+3. Click **+ Record**. Several instalments are fine.
+
+*Paid* then goes down, *Remaining* goes up by the same amount, and a **receipt voucher** appears in the cash book by itself. The original payment is kept, so you can still see both the money going out and the money coming back.
+
+![Supplier Refunds section on the purchase order detail, with one refund recorded](./images/purchase-supplier-refund_en.png)
+
+Entered by mistake? Click **Delete** on that line. A refund cannot be more than the amount currently shown as paid.
+
+## Cancelling a purchase order
+
+> ℹ️ **Available since:** InOut 2.3.0 — an order with goods already received can be cancelled too, as long as everything it did can still be undone.
+
+Cancelling is for orders **entered by mistake or no longer going ahead**. If you are really sending goods back to the supplier, do not cancel; create a [return order](./in-out-return-order.md).
+
+1. On the order detail, click **Cancel Order**. A box opens on the page and the system checks the order.
+2. The order **can be cancelled**: the box shows which products leave the stock and which empty returns are cancelled along. Enter the **reason for cancelling** (required) and click **Confirm cancellation**.
+3. The order **cannot be cancelled yet**: the box lists everything to settle, with the real figures and a button straight to the right place. When done, come back to the order and click **Cancel Order** again.
+
+![Cancellation box listing what must be settled before the purchase order can be cancelled](./images/purchase-cancel-blocked_en.png)
+
+> **A cancelled order cannot be reopened.** The average cost is not recalculated either: after cancelling, check the cost of the products taken out of stock.
+
+### Four conditions for cancelling
+
+| Condition | Why |
+|-----------|-----|
+| Enough stock to take the received goods back out | Stock must not go negative |
+| No money paid to the supplier that has not come back | No money is left hanging on a cancelled order |
+| No return order that already moved goods or was refunded | Such a return needs its purchase order |
+| The order's creation date is not in a closed period | Closed figures must not change |
+
+### What to do when it cannot be cancelled yet
+For each point listed, pick the row that matches your situation:
+
+| The box says | Situation | What to do |
+|--------------|-----------|------------|
+| **Not enough stock to take the goods back out** | The goods were sold | The order cannot be cancelled. If some are left in stock, create a return for those; keep the purchase order |
+| | The goods are there, the stock figure is wrong | Open the product, set its stock to at least the number the box asks for, save |
+| **Money paid to the supplier has not come back** | The money really left | When the supplier gives it back, record it under [Supplier refunds](#supplier-refunds) |
+| | Entered by mistake, no money left | Delete that payment with the button in the box |
+| | The supplier keeps the deposit | Delete the payment, then in **Cash Flow** create a **Payment** of the same amount and date, party type **Other** |
+| | The money goes to another purchase order | Delete the payment, then record the same amount and date on the other order |
+| **A return has already moved goods or money** | The goods were really sent back | The order cannot be cancelled. If some goods are not returned yet, create a new return for the rest |
+| | The return was entered by mistake | Open the return, delete everything under **Refunds**, then set **Qty Returned** to 0 on every line |
+| **The order is in a closed period** | | Under **Period Closing** on the Cash Flow screen, click **Reopen** on the dates the box names. After cancelling, close those dates again |
+
+Deleting a payment can be blocked as well: if a supplier refund is recorded, delete that refund first; if the payment date is in a closed period, reopen that period first. The box spells out each case. If you do not have access to a screen you need, the box tells you to ask an administrator.
 
 ## Purchase order statuses
 
@@ -57,7 +113,7 @@ If it worked, you land on the order detail page in **Draft** status. Every amoun
 | Confirmed | Approved, ready to receive |
 | Partially received | Some products received, not all |
 | Received | Every product fully received |
-| Cancelled | Order cancelled (only possible while **nothing** was received) |
+| Cancelled | The order no longer counts, and received goods were taken back out of stock. It cannot be reopened ([conditions](#cancelling-a-purchase-order)) |
 
 ## Search & filters
 The purchase order list filters by **code**, **supplier**, **status** and **creation date range**. An order's detail also shows **Related Return Orders** once goods from it were returned.
@@ -82,14 +138,17 @@ Each rule has a business reason:
 **Paying:**
 - Amount **> 0**.
 - **Paid so far + new amount ≤ order total** — no overpayment on an order. Money beyond the order (an advance, an old debt) goes through a **hand payment voucher** in the cash book.
+- A **supplier refund** cannot exceed the amount currently shown as paid — you cannot get back more than you paid.
+- Once a refund is recorded, a payment **cannot be deleted** if that would leave more refunded than paid. Delete the refund first.
 
 **Adding/removing products, confirming, cancelling:**
 - Products can be **added/removed** only in **Draft** — once confirmed/received the list is frozen to protect the figures.
 - A line already received (qty received > 0) or with a related return order **cannot be deleted**.
-- An order can be **cancelled** only while **nothing** was received. After that, go through [returns](./in-out-return-order.md).
+- An order can be **cancelled** in any status once the [four conditions](#four-conditions-for-cancelling) are met; a **reason** is required, up to 500 characters, and is kept in the order's history.
+- A **cancelled** order cannot be reopened, and takes no more payments, refunds or returns.
 - Only a **Draft** order can be **confirmed**.
 
-**Period closing:** every change to an order dated inside a **closed period** (by the **order date**; payments by the **payment date**) is blocked. See [Part 3](./in-out-cashflow-and-debt.md).
+**Period closing:** every change to an order dated inside a **closed period** (by the **order date**; payments by the **payment date**, refunds by the **refund date**) is blocked. See [Part 3](./in-out-cashflow-and-debt.md).
 
 ## Q&A
 **Q1: Must I "Confirm" before I can receive?**
@@ -118,16 +177,28 @@ Each rule has a business reason:
 
 **Q7: Can I cancel an order that was already received?**
 
-→ No. Only orders with **nothing received** can be cancelled. Already received? Use [Part 2 — Return orders](./in-out-return-order.md).
+→ Yes, if there is enough stock to take the goods back out, all money paid has come back, no return has moved goods or money, and the order date is not in a closed period. Click **Cancel Order** to see what is still in the way; see [Cancelling a purchase order](#cancelling-a-purchase-order). If you are really sending goods back, use [Part 2 — Return orders](./in-out-return-order.md).
 
 **Q8: Where do I export a purchase order to Excel/PDF?**
 
 → On the order detail page, click **Export Excel** or **Export PDF**. See [Part 5](./in-out-export-print.md).
 
+**Q9: The supplier gave the money back — do I delete the payment or record a refund?**
+
+→ If the money really left and came back, record it under **Supplier Refunds**, so the cash book shows both movements. Only delete a payment that was **entered by mistake** and never actually left.
+
+## Change history
+<!-- Only when logic/behavior changed. Newest row on top. One row per day. -->
+
+| Date | Version | Change |
+| --- | --- | --- |
+| 2026-12-22 | InOut 2.3.0 | Orders with goods received can be cancelled when four conditions are met, with a required reason (before, only orders with nothing received); new Supplier refunds section |
+
 ---
+
 
 ◀ [Index](./in-out.md) · [Part 2 — Return orders](./in-out-return-order.md) ▶
 
 ---
 
-<sub>📅 **Last updated:** 2026-10-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>

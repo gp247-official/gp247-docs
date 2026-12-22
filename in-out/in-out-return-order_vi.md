@@ -21,8 +21,8 @@ flowchart LR
 
 ### Bước 1 — Tạo đơn trả hàng
 1. Vào menu **Đơn hàng → [IO] Đơn Trả Hàng**, nhấn **Tạo Đơn Trả Hàng**.
-2. **Chọn đơn nhập hàng gốc** (đơn đã nhận hàng thực tế). Hệ thống nạp danh sách sản phẩm đã nhận kèm **SL đã nhập**.
-3. Nhập **SL cần trả** cho từng sản phẩm (hỗ trợ số lẻ, tối đa 2 chữ số thập phân).
+2. **Chọn đơn nhập hàng gốc** (đơn đã nhận hàng thực tế): gõ mã đơn hoặc tên nhà cung cấp để tìm. Hệ thống nạp danh sách sản phẩm đã nhận kèm **SL đã nhập**.
+3. Nhập **SL cần trả** cho sản phẩm muốn trả (hỗ trợ số lẻ, tối đa 2 chữ số thập phân). Sản phẩm không trả thì **để 0**, dòng đó sẽ không vào đơn trả.
 4. (Tùy chọn) Thêm **chi phí** phát sinh khi trả hàng (ví dụ phí vận chuyển trả), có phân loại; chi phí chấp nhận số âm.
 5. Nhấn **Lưu đơn trả hàng**. Mã đơn trả tự sinh (dạng `RO-YYYYMMDD-XXXX`).
 
@@ -50,7 +50,7 @@ Nếu thành công, bạn thấy trang chi tiết đơn trả ở trạng thái 
 | Đã xác nhận | Đã duyệt, sẵn sàng thực hiện trả |
 | Trả một phần | Đã trả một số sản phẩm, chưa trả hết |
 | Đã trả đủ | Tất cả sản phẩm đã được trả |
-| Đã hủy | Đơn trả bị hủy (chỉ hủy được khi **chưa trả** sản phẩm nào) |
+| Đã hủy | Đơn trả bị hủy (chỉ hủy được khi **chưa trả** sản phẩm nào và không còn khoản hoàn tiền) |
 
 ## Tìm kiếm & lọc danh sách
 Trang danh sách đơn trả lọc được theo **mã đơn trả**, **trạng thái**, **đơn nhập tham chiếu**, và **khoảng ngày tạo**.
@@ -60,8 +60,8 @@ Mỗi ràng buộc dưới đây đều nhằm giữ tồn kho và công nợ ch
 
 **Khi tạo đơn trả:**
 - **Phải chọn đơn nhập gốc** đã nhận hàng thực tế — đơn còn Nháp/đã hủy không hiện ra.
-- **Ít nhất 1 sản phẩm**; mỗi dòng chọn từ sản phẩm đã nhận của đơn gốc.
-- **Số cần trả > 0**, tối đa 2 chữ số thập phân.
+- **Ít nhất 1 sản phẩm** có số cần trả lớn hơn 0; dòng để 0 hoặc để trống được bỏ qua.
+- Số cần trả không âm, tối đa 2 chữ số thập phân.
 - **Số cần trả (cộng dồn mọi đơn trả chưa hủy của cùng sản phẩm) ≤ số đã thực nhận** — không trả nhiều hơn số hàng thực có.
 - Chi phí có thể là số âm; giới hạn ký tự như đơn nhập (tên ≤ 255, ghi chú đơn ≤ 2000).
 
@@ -75,7 +75,8 @@ Mỗi ràng buộc dưới đây đều nhằm giữ tồn kho và công nợ ch
 
 **Xác nhận / hủy:**
 - Chỉ **xác nhận** đơn đang **Nháp**.
-- Chỉ **hủy** khi **chưa trả** sản phẩm nào.
+- Chỉ **hủy** khi **chưa trả** sản phẩm nào và **không còn khoản hoàn tiền** nào. Còn tiền hoàn thì xóa các khoản đó ở mục **Hoàn Tiền** trước; thông báo nêu rõ từng khoản.
+- Khi **hủy đơn nhập gốc**, các đơn trả chưa trả hàng và chưa nhận hoàn tiền được hủy theo.
 
 **Khóa sổ:** thao tác trên đơn thuộc kỳ đã khóa (xét theo **ngày đơn**, hoặc **ngày hoàn tiền** khi ghi/xóa hoàn tiền) đều bị chặn.
 
@@ -98,16 +99,28 @@ Mỗi ràng buộc dưới đây đều nhằm giữ tồn kho và công nợ ch
 
 **Câu 5: Tôi hủy đơn trả đã thực hiện được không?**
 
-→ Không. Chỉ hủy được khi **chưa trả** sản phẩm nào. Đã trả rồi thì điều chỉnh số thực trả về đúng thực tế.
+→ Đơn đã trả hàng thật thì không hủy. Nếu đơn trả **ghi nhầm**: xóa mọi khoản ở mục **Hoàn Tiền**, đưa **SL thực đã trả** của mọi dòng về 0 (tồn kho được cộng lại), rồi hủy.
 
 **Câu 6: Khoản hoàn tiền có ảnh hưởng công nợ nhà cung cấp không?**
 
 → Có. Hoàn tiền làm **giảm công nợ** bạn nợ nhà cung cấp. Cách tính ở [Phần 3](./in-out-cashflow-and-debt_vi.md).
 
+**Câu 7: Nhà cung cấp hoàn tiền nhưng tôi không trả hàng thì ghi ở đâu?**
+
+→ Ghi trên chính đơn nhập, ở mục **Nhà Cung Cấp Hoàn Tiền**. Xem [Phần 1](./in-out-purchase-order_vi.md#nhà-cung-cấp-hoàn-tiền).
+
+## Lịch sử thay đổi
+<!-- Chỉ ghi khi có thay đổi về logic/hành vi. Dòng mới nhất ở trên cùng. Mỗi ngày một dòng. -->
+
+| Ngày | Phiên bản | Thay đổi |
+| --- | --- | --- |
+| 2026-12-22 | InOut 2.2.3 – 2.3.0 | Không hủy được đơn trả còn khoản hoàn tiền; đơn trả trống được hủy theo đơn nhập gốc; tìm đơn nhập bằng cách gõ; dòng để 0 được bỏ qua |
+
 ---
+
 
 ◀ [Phần 1 — Đơn nhập hàng](./in-out-purchase-order_vi.md) · [Mục lục](./in-out_vi.md) · [Phần 3 — Thu chi, công nợ & khóa sổ](./in-out-cashflow-and-debt_vi.md) ▶
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-10-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

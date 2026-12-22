@@ -47,9 +47,10 @@ flowchart LR
 | Giảm số thực nhận đã ghi | Tồn kho **trừ lại** phần chênh | InOut |
 | Trả hàng cho nhà cung cấp | Tồn kho **giảm** theo số thực trả | InOut |
 | Bán hàng cho khách | Tồn kho **giảm** theo đơn bán | S-Cart |
-| Hủy đơn nhập (chưa nhận) | Không ảnh hưởng | — |
+| Hủy đơn nhập đã nhận hàng | Tồn kho **trừ lại** toàn bộ số đã nhận | InOut |
+| Hủy đơn nhập chưa nhận hàng | Không ảnh hưởng | — |
 
-Khi nhận hàng có đơn giá, hệ thống tính lại **giá vốn trung bình** của sản phẩm theo bình quân gia quyền — chỉ tính lúc nhận, không tính lại cho các lần nhận trước.
+Khi nhận hàng có đơn giá, hệ thống tính lại **giá vốn trung bình** của sản phẩm theo bình quân gia quyền — chỉ tính lúc nhận, không tính lại cho các lần nhận trước, cũng không tính lại khi hủy đơn.
 
 > **Tóm lại:** InOut quản lý kho chiều **nhập vào** và **trả ra**; chiều **bán ra** do S-Cart xử lý ([Quản lý tồn kho sản phẩm](../s-cart/product/product-stock-management_vi.md)).
 
@@ -105,4 +106,4 @@ Mọi thao tác nghiệp vụ đều được ghi lại: ai tạo đơn, ai nh�
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-10-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-22 · ✍️ **Tác giả (Author):** GP247</sub>

@@ -10,7 +10,7 @@ This document covers the financial side of InOut: the **cash book** (automatic a
 ```mermaid
 flowchart TD
     S["Sales orders<br/>(money collected, by payment date)"] --> IN["INCOME"]
-    R["Supplier refunds<br/>(return orders)"] -->|automatic| IN
+    R["Supplier refunds<br/>(returns, purchase orders)"] -->|automatic| IN
     MR["Hand receipts<br/>+ collect requests"] --> IN
     P["Supplier payments<br/>(purchase orders)"] -->|automatic| OUT["EXPENSE"]
     MP["Hand payments<br/>+ pay-out requests"] --> OUT
@@ -23,12 +23,12 @@ flowchart TD
 ## 1. The cash book
 Go to **Orders → [IO] Cash Flow**. Every money movement meets here:
 
-- **Automatic income:** money customers paid on sales orders; supplier refunds (return orders).
+- **Automatic income:** money customers paid on sales orders; supplier refunds, recorded on a return order, or on the purchase order itself when no goods are returned.
 - **Automatic expense:** payments to suppliers (purchase orders).
 - **Hand receipts/payments:** vouchers for everything else (electricity, wages, deposits, old debts collected…).
 - **Vouchers written by payment requests:** when you collect a customer debt or pay a supplier through a payment request (section 4), each real money movement writes one receipt/payment voucher on that party.
 
-The screen has four tabs — **Receipts/Payments** (hand vouchers), **Sales orders**, **Purchase orders**, **Return orders** — all filtered by the **date range** at the top.
+The screen has four tabs — **Receipts/Payments** (hand vouchers), **Sales orders**, **Purchase orders**, **Return orders** — all filtered by the **date range** at the top. The **Purchase orders** tab also lists the refunds suppliers gave on purchase orders, if there are any in the period.
 
 ### Record a hand receipt or payment
 1. On the **Receipts/Payments** tab, click **Create receipt/payment**.
@@ -48,7 +48,8 @@ Pick a date range at the top of the Cash Flow screen to see:
 | Sales revenue | Money customers **actually paid** on sales orders, by **payment date** (minus what was refunded) |
 | Hand receipts | Total of hand receipt vouchers (including those written by collect requests) |
 | Supplier refunds | Total refunds recorded on return orders |
-| **Total income** | Sum of the three lines above |
+| Supplier refunds (purchase orders) | Total refunds recorded on purchase orders, without returned goods. This line only shows when there are any in the period. **Available since:** InOut 2.3.0 |
+| **Total income** | Sum of the lines above |
 | Purchase payments | Total payments recorded on purchase orders |
 | Hand payments | Total of hand payment vouchers (including those written by pay-out requests) |
 | **Total expense** | Sum of the two lines above |
@@ -68,6 +69,7 @@ Click **Debts** from the Cash Flow screen. There is a party search box and a dat
 ### Supplier debts (you owe suppliers)
 - Lists suppliers with purchase orders **not fully paid**.
 - **Net debt** = purchase order debts + opening balance − return refunds − hand payments + hand receipts.
+- Money a supplier refunds **on a purchase order** is taken off what was paid on that order, so the order's outstanding amount goes up by the same amount. A **cancelled** order no longer counts towards the debt.
 
 ### Opening balance (suppliers only)
 Use it when you **already owed a supplier** before using InOut:
@@ -112,7 +114,7 @@ Closing **locks the figures** of a past period: nobody can change a document in 
 ### Rule: cut-off by document date
 Closing is checked against the **document's date**, not the day you act. Closed up to 31 May? Today you still **cannot** edit a payment voucher dated 20 May, but you work normally with documents dated 1 June.
 
-Blocked inside a closed period: adding/removing costs, adding/removing purchase order products, cancelling orders, adding/removing payments (by payment date), adding/removing refunds (by refund date), creating/editing/deleting hand vouchers, adding/deleting opening balances, and **recording / refunding money on sales orders** dated in that period.
+Blocked inside a closed period: adding/removing costs, adding/removing purchase order products, cancelling orders, adding/removing payments (by payment date), adding/removing refunds on return and purchase orders (by refund date), creating/editing/deleting hand vouchers, adding/deleting opening balances, and **recording / refunding money on sales orders** dated in that period.
 
 Money a **payment gateway already collected** through a payment request is never refused (it really arrived): the voucher is dated **today** with a note of the original date so you can reconcile.
 
@@ -184,4 +186,4 @@ Money a **payment gateway already collected** through a payment request is never
 
 ---
 
-<sub>📅 **Last updated:** 2026-10-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-22 · ✍️ **Author:** GP247</sub>
