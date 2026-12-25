@@ -29,8 +29,8 @@ Có 6 điều quan trọng cần nắm:
    gốc** (base currency — S-Cart gọi vui là đơn vị "gốc"/"bit" của cửa hàng). Khi hiển thị sang đồng tiền
    khác, hệ thống **tự quy đổi** bằng **tỉ giá (exchange rate)** của đồng tiền đó.
 3. **Đồng tiền gốc là tường minh (v2.1).** Có đúng **một** đồng tiền được đánh dấu là **Gốc** (huy hiệu
-   "Gốc" màu xanh trong danh sách). Đồng tiền gốc **luôn có tỉ giá `1`**, **luôn bật**, và **bị khóa
-   sửa/xóa** — bạn chỉ đổi nó qua chức năng **Đổi đồng tiền gốc** (xem mục 4). Trước 2.1, đồng gốc chỉ được
+   "Gốc" màu xanh trong danh sách). Đồng tiền gốc **luôn có tỉ giá `1`**, **luôn bật**, và **không xóa
+   được**. Muốn dùng đồng khác làm gốc, dùng chức năng **Đổi đồng tiền gốc** (xem mục 4). Trước 2.1, đồng gốc chỉ được
    "ngầm hiểu" là đồng có tỉ giá `1`, dễ nhầm khi shop có 0 hoặc nhiều đồng cùng tỉ giá `1`.
 4. **Mỗi đồng tiền có cách hiển thị riêng.** Gồm: **ký hiệu** (ví dụ `$`, `₫`), **vị trí ký hiệu** (đứng
    trước hay sau số tiền), **số chữ số thập phân** (precision — ví dụ USD 2 chữ số `10.00`, VND 0 chữ số
@@ -109,11 +109,18 @@ Có 6 điều quan trọng cần nắm:
 - **Luôn có đúng một đồng gốc**, đánh dấu bằng huy hiệu **"Gốc"** trong danh sách.
 - **Tỉ giá của đồng gốc luôn = `1`** (không sửa được) — vì mọi tỉ giá khác đo *so với* nó.
 - **Đồng gốc luôn ở trạng thái bật.**
-- **Không sửa, không xóa đồng gốc trực tiếp.** Nút **Sửa** và **Xóa** của dòng đồng gốc bị ẩn/khóa. Muốn
-  chuyển "chuẩn đo" sang đồng khác, dùng chức năng **Đổi đồng tiền gốc** ở mục 4 — không tự tay sửa cờ gốc
-  hay tỉ giá.
+- **Không xóa được đồng gốc**, và **không sửa được mã, tỉ giá, trạng thái** của nó. Muốn chuyển "chuẩn đo" sang
+  đồng khác, dùng chức năng **Đổi đồng tiền gốc** ở mục 4.
+- **Vẫn sửa được cách hiển thị** *(từ gp247/shop 3.17.4)*: tên, ký hiệu, vị trí ký hiệu, dấu ngăn cách phần nghìn,
+  số chữ số thập phân, thứ tự. Ví dụ đổi `100,000 ₫` thành `100.000 ₫`: bấm **Sửa** ở dòng đồng gốc, nhập `.` vào ô
+  **Ngăn cách phần nghìn** rồi bấm **Cập nhật**. Giá sản phẩm và tỉ giá đã lưu không đổi. Bản cũ hơn khóa cả dòng.
 
-> **Vì sao không cho sửa tay?** Nếu ai đó đổi đồng gốc mà không đụng tới các con số giá đã lưu, cả kho hàng
+![Form sửa đồng tiền cơ sở: ô mã, tỉ giá và trạng thái bị khóa, các ô còn lại sửa được](./images/base-currency-form_vi.png)
+
+> **Số chữ số thập phân** còn dùng để làm tròn tiền khi thanh toán và tính phí vận chuyển. Chỉ đổi khi số hiện tại
+> sai với đồng tiền của bạn (VND `0`, JPY `0`, USD `2`).
+
+> **Vì sao không cho sửa mã, tỉ giá, trạng thái?** Nếu ai đó đổi đồng gốc mà không đụng tới các con số giá đã lưu, cả kho hàng
 > sẽ bị "đọc nhầm đơn vị" (một sản phẩm lưu `100` hiểu là "100 USD" bỗng bị đọc thành "100 VND"). Chức năng
 > **Đổi đồng tiền gốc** làm việc này an toàn — xem ngay dưới.
 
@@ -211,9 +218,9 @@ báo lỗi.
 - **Thứ tự là số, không âm.**
 
 ### Với đồng tiền gốc (v2.1)
-- **Không sửa, không xóa đồng gốc** — nút Sửa/Xóa bị khóa; hệ thống chặn cả khi cố truy cập thẳng bằng URL.
-  *Lý do:* đồng gốc là chuẩn đo giá của cả kho, sửa tay sẽ làm sai toàn bộ giá.
-- **Tỉ giá đồng gốc luôn `1` và luôn bật** — không thể đổi.
+- **Không xóa được đồng gốc** — *lý do:* đồng gốc là chuẩn đo giá của cả kho.
+- **Không sửa được mã, tỉ giá, trạng thái** — tỉ giá luôn `1` và luôn bật; đơn hàng và cửa hàng nhận diện đồng tiền
+  theo mã. Các ô còn lại sửa được (mục 3).
 - Muốn đổi đồng gốc: **dùng chức năng Đổi đồng tiền gốc** (mục 4).
 
 ### Khi đổi đồng tiền gốc (rebase) (v2.1)
@@ -284,7 +291,7 @@ tránh làm hỏng cửa hàng hoặc mất dữ liệu đơn cũ:
   (không `getCode()` vì admin không nạp middleware); đếm trực tiếp `where('status',1)->count()`.
 
 ### Livewire admin — `Admin/Livewire/CurrencyManager.php`
-- Ẩn/khóa Sửa & Xóa cho dòng gốc; `edit()`/`save()` từ chối nếu `is_base=1` (chống truy cập thẳng bằng URL).
+- Dòng gốc: khóa Xóa; form sửa vô hiệu mã, tỉ giá, trạng thái và `persist()` không ghi ba cột này (từ 3.17.4; bản cũ khóa cả dòng).
 - Modal **Đổi đồng tiền gốc**: `rebaseTarget`, `rebaseOldRate`, `rebaseConfirmed`. `updatedRebaseTarget()`
   tự gợi ý `rebaseOldRate = 1 / rate(target)` (`sprintf('%.6F')` rồi trim). `rebase()` validate
   (`rebaseTarget` phải tồn tại, `status=1`, `is_base=0`; `rebaseOldRate` `numeric|gt:0|not_in:1`;
@@ -329,10 +336,10 @@ bấm đổi. Hệ thống tự tính lại số để **giá khách thấy khô
 → Không. Chức năng đổi gốc **bảo toàn giá trị**: nó nhân/chia lại các con số một cách khớp nhau nên giá hiển
 thị ở mọi đồng tiền giữ nguyên. Đơn hàng cũ cũng không bị đụng tới.
 
-**Câu 5: Vì sao tôi không sửa/không xóa được đồng tiền gốc?**
+**Câu 5: Vì sao tôi không xóa được, không sửa được tỉ giá của đồng tiền gốc?**
 
-→ Vì đồng gốc là chuẩn đo giá của cả kho; sửa tay sẽ làm sai toàn bộ giá. Muốn thay, hãy dùng **Đổi đồng
-tiền gốc** thay vì sửa trực tiếp.
+→ Vì đồng gốc là chuẩn đo giá của cả kho; đổi mã, tỉ giá hay tắt nó sẽ làm sai toàn bộ giá. Muốn thay, hãy dùng **Đổi
+đồng tiền gốc**. Tên, ký hiệu, dấu phần nghìn và các phần hiển thị khác thì sửa được (từ gp247/shop 3.17.4).
 
 **Câu 6: Ghi chú `(VND)` cạnh ô nhập tiền có ý nghĩa gì?**
 
@@ -360,4 +367,4 @@ storefront.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-25 · ✍️ **Tác giả (Author):** GP247</sub>

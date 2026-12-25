@@ -31,7 +31,7 @@ Six important things to grasp:
    the system **converts automatically** using that currency's **exchange rate**.
 3. **The base currency is explicit (v2.1).** Exactly **one** currency is flagged as the **Base** (a blue
    "Base" badge in the list). The base currency **always has exchange rate `1`**, is **always enabled**, and
-   is **locked against edit/delete** — you only change it through the **Change base currency** feature (see
+   **cannot be deleted**. To use another currency as the base, use the **Change base currency** feature (see
    section 4). Before 2.1 the base was merely "implied" as the currency with rate `1`, which was error-prone
    when a shop had zero or several rate-`1` currencies.
 4. **Each currency has its own display format.** Comprising: the **symbol** (e.g. `$`, `₫`), the **symbol
@@ -116,11 +116,19 @@ tightly:
 - **The base currency's rate is always `1`** (not editable) — because every other rate is measured *against*
   it.
 - **The base currency is always enabled.**
-- **You cannot edit or delete the base directly.** The **Edit** and **Delete** controls on the base row are
-  hidden/locked. To move the "measuring stick" to another currency, use the **Change base currency** feature
-  in section 4 — do not hand-edit the base flag or its rate.
+- **You cannot delete the base**, nor edit its **code, exchange rate or status**. To move the "measuring stick" to
+  another currency, use the **Change base currency** feature in section 4.
+- **You can still edit how it is displayed** *(since gp247/shop 3.17.4)*: name, symbol, symbol position, thousands
+  separator, precision and sort order. For example, to show `100.000 ₫` instead of `100,000 ₫`, click **Edit** on the
+  base row, enter `.` in **Thousands separator** and save. Stored product prices and rates do not change. Older versions
+  lock the whole row.
 
-> **Why disallow hand-editing?** If someone changed the base without touching the stored price figures, the
+![Edit form of the base currency: code, exchange rate and status are locked, the other fields are editable](./images/base-currency-form_en.png)
+
+> **Precision** is also used to round amounts at payment and in shipping fees. Change it only when the current number is
+> wrong for your currency (VND `0`, JPY `0`, USD `2`).
+
+> **Why lock the code, rate and status?** If someone changed the base without touching the stored price figures, the
 > whole catalog would be "read in the wrong unit" (a product stored as `100`, meaning "100 USD", would
 > suddenly be read as "100 VND"). The **Change base currency** feature does this safely — see below.
 
@@ -223,10 +231,9 @@ surprised by an error.
 - **Sort is numeric and non-negative.**
 
 ### For the base currency (v2.1)
-- **You cannot edit or delete the base** — Edit/Delete are locked; the system blocks it even if you try to
-  reach it directly by URL. *Why:* the base is the catalog's price measuring stick; hand edits would misprice
-  everything.
-- **The base rate is always `1` and it is always enabled** — this cannot be changed.
+- **You cannot delete the base** — *why:* it is the catalog's price measuring stick.
+- **You cannot edit its code, rate or status** — the rate is always `1` and it is always enabled; orders and stores
+  identify a currency by its code. The other fields are editable (section 3).
 - To change the base: **use the Change base currency feature** (section 4).
 
 ### When changing the base currency (rebase) (v2.1)
@@ -303,8 +310,8 @@ to avoid breaking the shop or losing old-order data:
   (not `getCode()`, since admin does not load the middleware); counts `where('status',1)->count()` directly.
 
 ### Livewire admin — `Admin/Livewire/CurrencyManager.php`
-- Hides/locks Edit & Delete for the base row; `edit()`/`save()` refuse when `is_base=1` (guards direct URL
-  access).
+- Base row: Delete is locked; the edit form disables code, rate and status, and `persist()` never writes these three
+  columns (since 3.17.4; older versions lock the whole row).
 - **Change base** modal: `rebaseTarget`, `rebaseOldRate`, `rebaseConfirmed`. `updatedRebaseTarget()`
   auto-suggests `rebaseOldRate = 1 / rate(target)` (`sprintf('%.6F')` then trim). `rebase()` validates
   (`rebaseTarget` must exist, `status=1`, `is_base=0`; `rebaseOldRate` `numeric|gt:0|not_in:1`; `rebaseConfirmed`
@@ -352,10 +359,11 @@ you do not re-enter each product's price.
 → No. The base-change feature is **value-preserving**: it multiplies/divides the numbers consistently, so the
 displayed price in every currency stays the same. Old orders are also left untouched.
 
-**Q5: Why can't I edit/delete the base currency?**
+**Q5: Why can't I delete the base currency or edit its rate?**
 
-→ Because the base is the catalog's price measuring stick; hand-editing it would misprice everything. To
-replace it, use **Change base currency** instead of editing it directly.
+→ Because the base is the catalog's price measuring stick; changing its code or rate, or disabling it, would misprice
+everything. To replace it, use **Change base currency**. Its name, symbol, thousands separator and other display settings
+can be edited (since gp247/shop 3.17.4).
 
 **Q6: What does the `(VND)` hint beside a money input mean?**
 
@@ -384,4 +392,4 @@ update.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-25 · ✍️ **Author:** GP247</sub>
