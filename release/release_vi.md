@@ -4,16 +4,16 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.15.2** (2026-12-27).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.15.3** (2026-12-27).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
 
 | Package | Tối thiểu khuyến nghị | Mới nhất |
 | --- | --- | --- |
-| gp247/core | **3.23.2** | 3.23.2 |
+| gp247/core | **3.23.2** | 3.23.3 |
 | gp247/front | **3.16.1** | 3.16.2 |
-| gp247/shop | **3.17.5** | 3.17.5 |
+| gp247/shop | **3.17.5** | 3.17.6 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Thấp hơn** cột "Tối thiểu khuyến nghị" → nên [cập nhật](#cập-nhật-thế-nào).
@@ -21,7 +21,7 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
 - **Thư viện bên thứ ba** → chạy thêm `composer audit` để kiểm, xem [Thư viện bên thứ ba](#thư-viện-bên-thứ-ba).
 
 > ⚠️ **Lưu ý:** luôn cập nhật **cả bộ package cùng lúc** bằng lệnh ở [Cập nhật thế nào](#cập-nhật-thế-nào) — Composer tự chọn
-> các bản khớp nhau (vd `gp247/shop` 3.17.5 cần `gp247/core` ≥ 3.22). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
+> các bản khớp nhau (vd `gp247/shop` 3.17.6 cần `gp247/core` ≥ 3.22). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
 
 ## Vòng đời hỗ trợ
 | Dòng | Nền tảng | Trạng thái | Vá bảo mật đến |
@@ -63,6 +63,21 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.15.3 — 2026-12-27
+Bản sửa lỗi cho đơn hàng tạo và sửa trong trang quản trị: thuế, tồn kho và tổng tiền luôn khớp nhau.
+
+**🔧 Cải thiện:** màn tạo đơn điền sẵn % thuế của sản phẩm và lưu đúng tổng đang hiện, sửa số lượng hay giá thì thuế tính lại theo; huỷ, sửa
+đơn cùng lúc không còn làm lệch tồn kho; biểu đồ doanh thu tính đúng sau khi đổi đồng tiền gốc
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update` rồi `php artisan gp247:update`
+- Tạo đơn trong trang quản trị nay cần ít nhất một sản phẩm; hoàn tiền ghi tay không vượt số đơn đã nhận
+  ([tài liệu](../s-cart/order-processing/order-lifecycle_vi.md))
+- Thuế đang dùng, đồng tiền mặc định của một cửa hàng và đơn còn vận đơn chưa huỷ nay không xoá được; màn hình nêu lý do
+- *(Đã từng đổi đồng tiền gốc)* biểu đồ chỉ quy đổi được các lần đổi làm từ bản này trở đi
+
+<sub>Gồm core 3.23.3 · front 3.16.2 · shop 3.17.6 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.3)</sub>
 
 ### S-Cart 3.15.2 — 2026-12-27
 Bản cải thiện độ an toàn cho mọi site, nhất là site nhiều cửa hàng và sàn nhiều người bán. **Nên cập nhật ngay.**
@@ -146,34 +161,10 @@ thôi hiện hai lần khối "Sản phẩm mới"; bật, tắt, cập nhật p
 
 <sub>Gồm core 3.22.0 · front 3.16.0 · shop 3.17.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.14.0)</sub>
 
-### S-Cart 3.13.0 — 2026-11-29
-**Sao lưu dễ theo dõi hơn; báo lỗi của site gửi thẳng tới Slack, Google Chat.**
-
-**✨ Mới**
-- **Màn sao lưu gọn hơn** — cài đặt chia theo mục, mỗi mục một dòng tóm tắt; bảng tiến độ ghi các bước và kết quả lần chạy cuối
-  ([tài liệu](../backup/backup-and-restore_vi.md))
-- **Hoàn tác phục hồi an toàn hơn** — xem trước bảng và số bản ghi sẽ quay lại, gõ mã xác nhận, tự sao lưu các bảng trước khi hoàn tác
-  ([tài liệu](../backup/restore-guide_vi.md))
-- **Báo lỗi qua Slack, Google Chat** — màn Webhook gửi lỗi của site tới Slack, Google Chat hoặc dịch vụ nhận `{"text"}` (Mattermost,
-  Discord…) ([tài liệu](../system/error-reporting_vi.md))
-- **Cho lập trình viên:** form cấu hình có ghi chú, ví dụ dưới từng ô và nút xoá giá trị bí mật đã lưu; bộ xử lý source map của Livewire
-  ghi đè được từ `app/GP247/`
-
-**🛡️ Thư viện bên thứ ba:** Symfony (routing, http-kernel, mailer) — [xem chi tiết](#thư-viện-bên-thứ-ba). **Nên cập nhật ngay.**
-
-**🔧 Cải thiện:** file sao lưu mang vào nay báo rõ site chưa đổi gì và gợi ý phục hồi từ nó; tải file sao lưu lên có ô mật khẩu riêng;
-xoá, kiểm lại bản sao lưu mở hộp thoại ghi rõ bản nào
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update`
-- *(Đang nhận báo lỗi qua Chatwork)* Chatwork không còn được hỗ trợ — chuyển sang Slack, Google Chat hoặc webhook bên thứ ba ở màn **Webhook**
-- `composer update` kéo symfony/routing, http-kernel, mailer ≥ 7.4.24 — kiểm bằng `composer audit`
-
-<sub>Gồm core 3.20.5 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.13.0)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.13.0](https://github.com/gp247-official/s-cart/releases/tag/3.13.0) | 2026-11-29 | Sao lưu dễ theo dõi hơn; báo lỗi của site gửi thẳng tới Slack, Google Chat |
 | [S-Cart 3.12.0](https://github.com/gp247-official/s-cart/releases/tag/3.12.0) | 2026-11-26 | Khách tự tải, tự xoá dữ liệu của mình; địa chỉ chọn từ danh sách |
 | [S-Cart 3.11.0](https://github.com/gp247-official/s-cart/releases/tag/3.11.0) | 2026-11-23 | Bản sao sản phẩm, trang không mang SEO của bản gốc; cài mới có tên, logo S-Cart |
 | [S-Cart 3.10.0](https://github.com/gp247-official/s-cart/releases/tag/3.10.0) | 2026-11-20 | Gắn GA4, Meta Pixel chỉ bằng dán ID, có banner cookie; nhân bản sản phẩm một nút |

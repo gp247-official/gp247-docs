@@ -250,8 +250,9 @@ to avoid breaking the shop or losing old-order data:
 
 - **It is the base currency (v2.1)** — the base is where all prices are stored; deleting it would orphan every
   product price. To remove it, **change the base** to another currency first (section 4).
-- **It is the shop's default display currency** — deleting it would leave the shop with no currency to display
-  by default. *Change the default to another currency first (Website Info), then delete.*
+- **It is the default display currency of a store** (on a multi-store site: of any store) — deleting it would leave that store with no
+  currency to display by default. It **cannot be disabled** either. *Change the default to another currency first (Website Info), then
+  delete or disable it.*
 - **Some order uses this currency** — deleting it would strip old orders of their currency info and display
   wrong amounts. This is a key rule protecting order history.
 - **It is the last enabled currency** — the shop always needs at least one usable currency; deleting the last
@@ -392,4 +393,4 @@ update.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-25 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-27 · ✍️ **Author:** GP247</sub>

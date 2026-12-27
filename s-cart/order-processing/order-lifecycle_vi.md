@@ -71,14 +71,18 @@ flowchart TD
 | 📝 **Lịch sử** | Một dòng `New order`. |
 | Trạng thái | Đơn = *Mới*, giao hàng = *Chưa gửi*. |
 
-Đơn tạo trong admin **trừ kho y hệt** đơn khách đặt ngoài storefront — không có ngoại lệ.
+Đơn tạo trong admin **trừ kho y hệt** đơn khách đặt ngoài storefront. Riêng đơn tạo sẵn ở trạng thái **Đã hủy** không trừ kho; mở lại
+đơn đó thì hàng mới bị trừ.
+
+Khi tạo đơn trong admin, chọn sản phẩm là ô **Thuế (%)** được điền sẵn theo mức thuế của sản phẩm; bạn sửa được và đơn lưu đúng số
+% đang hiện.
 
 ### 3.2. Sửa đơn (thêm/bớt/sửa dòng hàng)
 
 | | Điều gì xảy ra |
 |---|---|
 | 📦 **Kho** | Thêm dòng → **giảm**. Xóa dòng → **hoàn**. Đổi số lượng → chỉ trừ/hoàn **phần chênh lệch**. |
-| 💰 **Tiền** | Tổng đơn tính lại; giảm giá được chia lại về các dòng; thuế tính lại trên phần sau giảm. **Số tiền đã thu không đổi** — chỉ số còn nợ đổi theo. |
+| 💰 **Tiền** | Tổng đơn tính lại; giảm giá được chia lại về các dòng; thuế tính lại trên phần sau giảm, **giữ nguyên % thuế của dòng** trừ khi bạn tự gõ số tiền thuế khác. **Số tiền đã thu không đổi** — chỉ số còn nợ đổi theo. |
 | 📝 **Lịch sử** | Một dòng cho mỗi thao tác (`Add product: …`, `Remove item …`, `Edit product #…`). |
 
 ### 3.3. Thu tiền
@@ -180,10 +184,13 @@ Xóa đơn cũng xóa luôn dòng hàng, dòng tổng tiền và toàn bộ lị
 **Khi đặt đơn / thêm dòng hàng**
 - **Không đặt vượt tồn kho** nếu bạn tắt "Cho phép mua khi hết hàng" — áp dụng như nhau cho khách ngoài
   storefront và cho bạn trong admin, để không bán quá số hàng thật có.
+- **Đơn tạo trong admin cần ít nhất một dòng hàng**, số lượng lớn hơn 0, giá không âm, sản phẩm thuộc cửa hàng của đơn. Dòng sai được
+  nêu số thứ tự và những gì đã nhập vẫn còn. Sản phẩm đang ẩn vẫn bán được ở màn này (vd khách đặt qua điện thoại).
 - **Giảm giá không vượt quá tiền hàng (chưa thuế)** — giảm nhiều hơn giá trị hàng sẽ tạo đơn tổng âm, thứ không
   màn hình nào phía sau xử lý được. Nhập vượt sẽ bị cắt về đúng bằng tiền hàng.
 
 **Khi ghi tiền**
+- **Hoàn tiền ghi tay không vượt số đơn đã nhận** — tiền hoàn do cổng thanh toán báo về vẫn luôn được ghi.
 - **Số tiền phải lớn hơn 0** — muốn ghi chiều ngược lại thì dùng chức năng hoàn tiền, không nhập số âm.
 - **Cổng thanh toán ghi đúng số tiền thật nhận**, kể cả khi khác tổng đơn; lệch thì đơn ở trạng thái trả một
   phần và được ghi log để bạn đối chiếu — hệ thống không tự làm tròn cho khớp.
@@ -196,6 +203,7 @@ Xóa đơn cũng xóa luôn dòng hàng, dòng tổng tiền và toàn bộ lị
 **Khi xóa đơn**
 - **Đơn đã phát sinh tiền không xóa được** — kể cả khi số dư đã về 0 sau khi hoàn tiền. Xóa đơn sẽ hủy luôn bằng
   chứng của khoản tiền đó. Đơn có tiền thì **hủy**, đừng xóa.
+- **Đơn còn vận đơn chưa hủy không xóa được**, kể cả khi trạng thái giao hàng đã chỉnh về "Chưa gửi" — hủy vận đơn trước.
 - **Đơn đã gửi hàng không xóa được** — hàng đang ở chỗ khách, không ở kho; xóa sẽ cộng nhầm hàng về kho.
 - **Xóa là vĩnh viễn** — mất cả dòng hàng, tổng tiền và lịch sử. Hàng thì vẫn được trả về kho.
 
@@ -254,9 +262,10 @@ suy ra từ dòng đổi trạng thái, chưa có dòng riêng.
 
 | Ngày | Phiên bản S-Cart | Thay đổi |
 | --- | --- | --- |
+| 2026-12-27 | S-Cart 3.15.3 | Sửa số lượng / giá **giữ % thuế của dòng**; đơn tạo ở trạng thái Đã hủy không trừ kho; hoàn tiền ghi tay không vượt số đã nhận; đơn còn vận đơn chưa hủy không xóa được |
 | 2026-10-18 | gp247/shop 3.1.4 | Trạng thái giao hàng **tự đổi theo vận đơn** khi đơn có vận đơn với hãng vận chuyển; đơn không có vận đơn vẫn chọn tay |
 | 2026-08-29 | v3.0 | Tài liệu mới. Phản ánh vòng đời sau v3.0: **hủy đơn hoàn kho**; **xóa đơn cũng hoàn kho** (chỉ khi hàng chưa về) nhưng **bị chặn nếu đã gửi hàng**; **mở lại đơn hủy** có kiểm tra tồn và bị từ chối toàn bộ nếu thiếu; tiền của đơn là **sổ thanh toán** từng lần thu/hoàn; đơn đã phát sinh tiền **không xóa được** |
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-27 · ✍️ **Tác giả (Author):** GP247</sub>

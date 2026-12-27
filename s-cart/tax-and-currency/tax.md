@@ -43,7 +43,7 @@ Each product has 3 tax choices:
 2. Open the **Tax** section in the admin menu.
 3. Click add-new and fill in:
    - **Name:** an easy-to-understand name, e.g. `VAT 8%` or `Standard tax`.
-   - **Value:** enter the percentage number, e.g. `8` (meaning 8%). Fractional values such as `8.5` are allowed.
+   - **Value:** enter the percentage number, e.g. `8` (meaning 8%). Up to 4 decimals are allowed (`8.5`, `8.375`).
 4. Save.
 
    If it succeeds, the new tax rate appears in the list on the right side of the Tax screen.
@@ -89,6 +89,8 @@ Each product has 3 tax choices:
 
 ## 4. A few important notes
 
+- **A tax rate in use cannot be deleted.** When it is the default tax of a store or is set on products, the system blocks it and says why
+  (with the number of products). Switch them to another rate first, then delete.
 - **Changing a tax rate does not change old orders.** Previously placed orders keep the tax that was
   recorded; changes affect **new** orders only.
 - **Disable tax for the whole shop** fastest by setting `product_tax` = **None** (Step 2) — no need to edit
@@ -206,4 +208,4 @@ line taxes.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-27 · ✍️ **Author:** GP247</sub>

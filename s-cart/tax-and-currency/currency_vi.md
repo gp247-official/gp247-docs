@@ -236,8 +236,9 @@ tránh làm hỏng cửa hàng hoặc mất dữ liệu đơn cũ:
 
 - **Là đồng tiền gốc (v2.1)** — đồng gốc là nơi lưu mọi giá; xóa sẽ làm "mồ côi" toàn bộ giá sản phẩm. Muốn
   bỏ, hãy **đổi đồng gốc** sang đồng khác trước (mục 4).
-- **Đang là đồng tiền hiển thị mặc định của cửa hàng** — nếu xóa, shop sẽ không còn đồng tiền để hiển thị
-  mặc định. *Hãy đổi đồng mặc định sang đồng khác trước (Website Info), rồi mới xóa.*
+- **Đang là đồng tiền hiển thị mặc định của một cửa hàng** (site nhiều cửa hàng: bất kỳ cửa hàng nào) — nếu xóa, cửa hàng đó sẽ không còn
+  đồng tiền để hiển thị mặc định. Đồng này cũng **không tắt được**. *Hãy đổi đồng mặc định sang đồng khác trước (Website Info), rồi mới
+  xóa hoặc tắt.*
 - **Đã có đơn hàng dùng đồng tiền này** — nếu xóa, các đơn cũ sẽ mất thông tin đồng tiền và hiển thị sai số
   tiền. Đây là ràng buộc quan trọng để bảo vệ lịch sử đơn hàng.
 - **Là đồng tiền đang bật cuối cùng** — shop luôn cần ít nhất một đồng tiền dùng được; xóa cái cuối cùng sẽ
@@ -367,4 +368,4 @@ storefront.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-25 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-27 · ✍️ **Tác giả (Author):** GP247</sub>

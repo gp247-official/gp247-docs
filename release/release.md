@@ -4,16 +4,16 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.15.2** (2026-12-27).
+and how to update. Latest release: **S-Cart 3.15.3** (2026-12-27).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.23.2** | 3.23.2 |
+| gp247/core | **3.23.2** | 3.23.3 |
 | gp247/front | **3.16.1** | 3.16.2 |
-| gp247/shop | **3.17.5** | 3.17.5 |
+| gp247/shop | **3.17.5** | 3.17.6 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Below** the "Recommended minimum" column → [update](#how-to-update) when you can.
@@ -21,7 +21,7 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
 - **Third-party libraries** → also run `composer audit`; see [Third-party libraries](#third-party-libraries).
 
 > ⚠️ **Note:** always update **all the packages together** with the command in [How to update](#how-to-update) — Composer picks
-> versions that fit each other (e.g. `gp247/shop` 3.17.5 needs `gp247/core` ≥ 3.22). Which lines are still supported: see
+> versions that fit each other (e.g. `gp247/shop` 3.17.6 needs `gp247/core` ≥ 3.22). Which lines are still supported: see
 > [Support lifecycle](#support-lifecycle).
 
 ## Support lifecycle
@@ -64,6 +64,21 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.15.3 — 2026-12-27
+Bug fixes for orders created and edited in the admin: tax, stock and totals always agree.
+
+**🔧 Improvements:** the create-order screen fills in the tax percent of each product and saves the total it shows, and tax follows a new quantity or
+price; cancelling or editing an order at the same moment no longer upsets stock; revenue charts stay right after the base currency changes
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update`
+- An order created in the admin now needs at least one product; a refund typed by hand cannot exceed what the order received
+  ([docs](../s-cart/order-processing/order-lifecycle.md))
+- A tax in use, the default currency of a store and an order with a shipment that is not cancelled can no longer be deleted; the screen says why
+- *(Changed the base currency before)* the charts can only convert changes made from this release on
+
+<sub>Includes core 3.23.3 · front 3.16.2 · shop 3.17.6 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.3)</sub>
 
 ### S-Cart 3.15.2 — 2026-12-27
 Safety improvements for every site, above all multi-store sites and marketplaces. **Update now.**
@@ -155,34 +170,10 @@ hangs the admin on sites using the config cache
 
 <sub>Includes core 3.22.0 · front 3.16.0 · shop 3.17.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.14.0)</sub>
 
-### S-Cart 3.13.0 — 2026-11-29
-**Easier-to-follow backups; site error reports straight to Slack and Google Chat.**
-
-**✨ New**
-- **Tidier backup screen** — settings split into sections, each summed up in one line; a progress panel shows the steps and how the
-  last job ended ([docs](../backup/backup-and-restore.md))
-- **Safer undo of a restore** — preview the tables and row counts that will roll back, type a confirmation code, the tables are saved
-  before the undo ([docs](../backup/restore-guide.md))
-- **Error reports to Slack, Google Chat** — the Webhook screen sends site errors to Slack, Google Chat or any service taking `{"text"}`
-  (Mattermost, Discord…) ([docs](../system/error-reporting.md))
-- **For developers:** config forms show notes, examples under each field and a remove action for saved secrets; the Livewire
-  source-map handler can be overridden from `app/GP247/`
-
-**🛡️ Third-party libraries:** Symfony (routing, http-kernel, mailer) — [see details](#third-party-libraries). **Update now.**
-
-**🔧 Improvements:** an imported backup file now says the site has not changed yet and offers to restore from it; uploading a backup
-file has its own password field; delete and check again open a dialog naming the backup
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update`
-- *(Receiving error reports through Chatwork)* Chatwork is no longer supported — switch to Slack, Google Chat or a third-party webhook on the **Webhook** screen
-- `composer update` pulls symfony/routing, http-kernel and mailer 7.4.24 or later — check with `composer audit`
-
-<sub>Includes core 3.20.5 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.13.0)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.13.0](https://github.com/gp247-official/s-cart/releases/tag/3.13.0) | 2026-11-29 | Easier-to-follow backups; site error reports straight to Slack and Google Chat |
 | [S-Cart 3.12.0](https://github.com/gp247-official/s-cart/releases/tag/3.12.0) | 2026-11-26 | Customers download and delete their own data; addresses picked from a list |
 | [S-Cart 3.11.0](https://github.com/gp247-official/s-cart/releases/tag/3.11.0) | 2026-11-23 | Copies of products and pages do not carry the original's SEO; new installs come with the S-Cart name and logo |
 | [S-Cart 3.10.0](https://github.com/gp247-official/s-cart/releases/tag/3.10.0) | 2026-11-20 | Add GA4 and Meta Pixel by pasting an ID, with a cookie banner; duplicate a product in one click |

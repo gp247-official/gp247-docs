@@ -70,14 +70,18 @@ flowchart TD
 | 📝 **History** | One line: `New order`. |
 | Statuses | Order = *New*, shipping = *Not sent*. |
 
-An order created in admin decrements stock **exactly like** a storefront order — no exceptions.
+An order created in admin decrements stock **exactly like** a storefront order. The one exception is an order created as
+**Cancelled**: it takes no stock until you re-open it.
+
+When you create an order in admin, picking a product fills in the **Tax (%)** field from the product's tax rate; you can change it,
+and the order keeps the percent on the screen.
 
 ### 3.2. Editing the order (adding / removing / changing line items)
 
 | | What happens |
 |---|---|
 | 📦 **Stock** | Add a line → **decrease**. Delete a line → **return**. Change a quantity → only the **difference** moves. |
-| 💰 **Money** | Order totals recalculated; the discount is re-split across the lines; tax is recomputed on what remains after it. **Money already received does not change** — only the outstanding balance does. |
+| 💰 **Money** | Order totals recalculated; the discount is re-split across the lines; tax is recomputed on what remains after it, **keeping the tax percent of the line** unless you type another tax amount. **Money already received does not change** — only the outstanding balance does. |
 | 📝 **History** | One line per action (`Add product: …`, `Remove item …`, `Edit product #…`). |
 
 ### 3.3. Receiving money
@@ -183,11 +187,15 @@ undo.**
 **When placing an order / adding line items**
 - **You cannot order beyond stock** while "Allow buying out of stock" is off — the same rule applies to customers
   on the storefront and to you in admin, so nothing is sold beyond what physically exists.
+- **An order created in admin needs at least one line**, with a quantity above 0, a price that is not negative and a product of the
+  order's store. A wrong line is named by its number and what you typed stays. A hidden product can still be sold here (e.g. an order
+  taken by phone).
 - **A discount may not exceed the goods (before tax)** — discounting more than the items are worth gives the
   order a negative total, which nothing downstream is built to handle. Anything larger is capped at the value of
   the goods.
 
 **When recording money**
+- **A refund typed by hand cannot exceed what the order received** — a refund reported by a payment gateway is always recorded.
 - **The amount must be greater than 0** — to record the opposite direction, use the refund action rather than
   entering a negative number.
 - **A gateway records the amount it actually took**, even when that differs from the order total; a mismatch
@@ -202,6 +210,8 @@ undo.**
 **When deleting an order**
 - **An order that has handled money cannot be deleted** — even when its balance is back to zero after a refund.
   Deleting it would destroy the evidence of that money. Such an order should be **cancelled**, not deleted.
+- **An order with a shipment that is not cancelled cannot be deleted**, even when its shipping status was set back to "Not sent" —
+  cancel the shipment first.
 - **An order that has shipped cannot be deleted** — the goods are with the customer, not in your warehouse, so
   crediting them back to stock would be wrong.
 - **Deletion is permanent** — line items, totals and history all go. The goods, however, do come back to stock.
@@ -263,9 +273,10 @@ is cancelled or re-opened** is currently only implied by the status-change line,
 
 | Date | GP247 version | Change |
 | --- | --- | --- |
+| 2026-12-27 | S-Cart 3.15.3 | A new quantity / price **keeps the tax percent of the line**; an order created as Cancelled takes no stock; a refund typed by hand cannot exceed what was received; an order with a shipment that is not cancelled cannot be deleted |
 | 2026-10-18 | gp247/shop 3.1.4 | The shipping status **follows the shipment** when the order has one booked with a carrier; orders without a shipment are still set by hand |
 | 2026-08-29 | v3.0 | New document. Reflects the lifecycle after v3.0: **cancelling returns stock**; **deleting also returns it** (only when the goods have not already come back) but is **blocked once the order has shipped**; **re-opening a cancelled order** checks stock and is refused outright when short; an order's money is a **payment ledger** of individual receipts and refunds; an order that has handled money **cannot be deleted** |
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-27 · ✍️ **Author:** GP247</sub>

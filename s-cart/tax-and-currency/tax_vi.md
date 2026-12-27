@@ -42,7 +42,7 @@ Mỗi sản phẩm có 3 lựa chọn thuế:
 2. Vào khu vực **Thuế (Tax)** trong menu quản trị.
 3. Bấm thêm mới, điền:
    - **Tên (Name):** đặt tên dễ hiểu, ví dụ `VAT 8%` hoặc `Thuế tiêu chuẩn`.
-   - **Giá trị (Value):** nhập con số phần trăm, ví dụ `8` (nghĩa là 8%). Có thể nhập số lẻ như `8.5`.
+   - **Giá trị (Value):** nhập con số phần trăm, ví dụ `8` (nghĩa là 8%). Có thể nhập số lẻ, tối đa 4 chữ số (`8.5`, `8.375`).
 4. Lưu lại.
 
    Nếu thành công, mức thuế mới sẽ xuất hiện trong danh sách bên phải màn hình Thuế.
@@ -88,6 +88,8 @@ Mỗi sản phẩm có 3 lựa chọn thuế:
 
 ## 4. Một vài lưu ý quan trọng
 
+- **Mức thuế đang dùng không xóa được.** Nếu nó là thuế mặc định của một cửa hàng hoặc đang gắn với sản phẩm, hệ thống chặn và cho biết
+  lý do (kèm số sản phẩm). Hãy đổi sang mức khác trước rồi xóa.
 - **Đổi mức thuế không làm đổi đơn hàng cũ.** Các đơn đã đặt trước đó giữ nguyên số thuế đã ghi; thay đổi
   chỉ ảnh hưởng đơn **mới**.
 - **Tắt thuế toàn shop** nhanh nhất bằng cách đặt `product_tax` = **Không dùng** (Bước 2), không cần sửa
@@ -204,4 +206,4 @@ sản phẩm (Bước 3).
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-27 · ✍️ **Tác giả (Author):** GP247</sub>
