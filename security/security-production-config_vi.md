@@ -176,6 +176,20 @@ Mục này chặn việc tải trực tiếp các file nhạy cảm (`.env`, log
 - **Document root phải trỏ vào thư mục `public/`** của site, không phải thư mục gốc dự án. Mọi thứ ngoài `public/` (gồm `.env`, `storage/`, `vendor/`) khi đó không truy cập được từ web.
 - **Shared hosting chỉ có `public_html`**: đặt mã nguồn ngoài `public_html`, chỉ đưa nội dung `public/` vào `public_html`; hoặc đổi document root của tên miền sang `…/public` trong bảng điều khiển.
 - **Quyền ghi**: chỉ `storage/` và `bootstrap/cache/` cần ghi (thêm `app/GP247/`, `public/GP247/` nếu cài plugin qua trang quản trị). Không đặt `777` cho cả site.
+- **Không chạy PHP trong thư mục tải lên**: `/storage` chỉ chứa ảnh và tài liệu. S-Cart 3.15.2 trở đi có sẵn luật này trong `public/.htaccess` (Apache, LiteSpeed)
+  và cấu hình nginx của bộ Docker. Site cài trước đó tự thêm một lần: nginx đặt **trước** khối `location ~ \.php$`, Apache đặt ngay sau dòng `RewriteEngine On`.
+
+```nginx
+location ~* ^/storage/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) {
+    deny all;
+}
+```
+
+```apache
+RewriteRule ^storage/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) - [F,L,NC]
+```
+
+- **Kiểm thư mục tải lên**: `find storage/app/public -iname "*.php*" -o -iname "*.pht*" -o -iname "*.phar*"` phải không ra tệp nào. Có tệp `.php` lạ — coi như site có thể đã bị xâm nhập, làm theo [Cập nhật và xử lý sự cố](./security-updates-and-incidents_vi.md).
 - **Kiểm tra nhanh**: mở `https://ten-mien-cua-ban/.env` trong trình duyệt. Kết quả đúng là **lỗi 404 hoặc 403**. Nếu thấy nội dung file — sửa document root ngay và đổi mọi mật khẩu trong file.
 
 ## Cài mã nguồn cho production
@@ -268,4 +282,4 @@ Làm lần lượt; mỗi bước có kết quả đúng để đối chiếu.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-20 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-27 · ✍️ **Tác giả (Author):** GP247</sub>

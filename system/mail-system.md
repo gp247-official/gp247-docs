@@ -65,6 +65,10 @@ Fill in these fields on the Email/SMTP screen:
 | `smtp_port` | Port; **leave empty** and GP247 fills it per the table below |
 | `smtp_name` / `smtp_from` | Sender name and address (empty → use the store name & email) |
 
+**Who can change it** *(from gp247/core 3.23.2)*: for the root store only an **Administrator** can save this screen; other staff can view it. The admin of a sub-store
+still sets the SMTP of their own store. Changing `smtp_host` or turning encryption off needs the **SMTP password again**. Password-reset mails of admin accounts are always sent
+with the settings of the root store.
+
 **Security → port mapping** (GP247 applies the correct transport automatically):
 
 | `smtp_security` | Connection type | Default port |
@@ -151,4 +155,4 @@ Right above the Email/SMTP screen, GP247 shows a **reminder box** that adapts to
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-01 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-27 · ✍️ **Author:** GP247</sub>

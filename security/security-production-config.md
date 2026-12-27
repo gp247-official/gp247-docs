@@ -176,6 +176,20 @@ This section stops sensitive files (`.env`, logs, backups) from being downloaded
 - **The document root must point to the site's `public/` folder**, not the project root. Everything outside `public/` (including `.env`, `storage/`, `vendor/`) is then not reachable from the web.
 - **Shared hosting with only `public_html`**: put the code outside `public_html` and copy only the contents of `public/` into `public_html`; or change the domain's document root to `…/public` in the control panel.
 - **Write permissions**: only `storage/` and `bootstrap/cache/` need write access (plus `app/GP247/` and `public/GP247/` if you install plugins from the admin). Do not set `777` on the whole site.
+- **Never run PHP in the upload folder**: `/storage` only holds pictures and documents. From S-Cart 3.15.2 this rule comes with `public/.htaccess` (Apache, LiteSpeed)
+  and the nginx configuration of the Docker setup. Sites installed earlier add it once: in nginx **before** the `location ~ \.php$` block, in Apache right after the `RewriteEngine On` line.
+
+```nginx
+location ~* ^/storage/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) {
+    deny all;
+}
+```
+
+```apache
+RewriteRule ^storage/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) - [F,L,NC]
+```
+
+- **Check the upload folder**: `find storage/app/public -iname "*.php*" -o -iname "*.pht*" -o -iname "*.phar*"` must list nothing. An unknown `.php` file means the site may have been compromised — follow [Updates and incidents](./security-updates-and-incidents.md).
 - **Quick check**: open `https://your-domain/.env` in a browser. The correct result is a **404 or 403 error**. If you see the file's contents — fix the document root right away and change every password in the file.
 
 ## Installing the code for production
@@ -268,4 +282,4 @@ Do these in order; each step has a correct result to compare against.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-20 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-27 · ✍️ **Author:** GP247</sub>

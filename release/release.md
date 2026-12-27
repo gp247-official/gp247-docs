@@ -4,16 +4,16 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.15.1** (2026-12-23).
+and how to update. Latest release: **S-Cart 3.15.2** (2026-12-27).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.23.0** | 3.23.1 |
+| gp247/core | **3.23.2** | 3.23.2 |
 | gp247/front | **3.16.1** | 3.16.2 |
-| gp247/shop | **3.12.0** | 3.17.3 |
+| gp247/shop | **3.17.5** | 3.17.5 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Below** the "Recommended minimum" column → [update](#how-to-update) when you can.
@@ -21,7 +21,7 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
 - **Third-party libraries** → also run `composer audit`; see [Third-party libraries](#third-party-libraries).
 
 > ⚠️ **Note:** always update **all the packages together** with the command in [How to update](#how-to-update) — Composer picks
-> versions that fit each other (e.g. `gp247/shop` 3.17.3 needs `gp247/core` ≥ 3.22). Which lines are still supported: see
+> versions that fit each other (e.g. `gp247/shop` 3.17.5 needs `gp247/core` ≥ 3.22). Which lines are still supported: see
 > [Support lifecycle](#support-lifecycle).
 
 ## Support lifecycle
@@ -64,6 +64,24 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.15.2 — 2026-12-27
+Safety improvements for every site, above all multi-store sites and marketplaces. **Update now.**
+
+**🔧 Improvements:** stricter file-upload and settings permissions between stores; at checkout the shop checks the delivery method, payment method
+and product availability again, and shows errors right at the field; the Report screen counts correctly per store, and the name, symbol and thousands
+separator of the base currency can be edited
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update`
+- Only an Administrator can now change the email settings, domain and email address of the root store; changing the mail server needs the password again
+  ([docs](../system/mail-system.md))
+- The file manager keeps the extension when a file is renamed and no longer takes new SVG files; SVG files already uploaded still show — use PNG or WebP
+  for a new logo
+- *(Sites installed before this release)* add one line to the web server configuration so PHP never runs in the upload folder, and check that folder
+  ([docs](../security/security-production-config.md))
+
+<sub>Includes core 3.23.2 · front 3.16.2 · shop 3.17.5 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.2)</sub>
 
 ### S-Cart 3.15.1 — 2026-12-23
 Improvements for robots.txt, maintenance mode and the searchable select boxes in the admin.
@@ -162,41 +180,10 @@ file has its own password field; delete and check again open a dialog naming the
 
 <sub>Includes core 3.20.5 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.13.0)</sub>
 
-### S-Cart 3.12.0 — 2026-11-26
-**Customers download and delete their own data; addresses picked from a list.**
-
-**✨ New**
-- **My data** — customers download a copy of their data (a ZIP file) and delete their own account, with time to change their mind
-  ([docs](../s-cart/personal-data/personal-data.md))
-- **Personal data requests** — one screen for every request to see or erase a customer's data, including shoppers without an
-  account through the `/privacy-request` page; overdue requests raise a warning
-- **Erasing a customer erases everything** — personal data goes from every place; orders stay for the books without name or
-  contact; restoring an old backup does not bring an erased customer back
-- **Data retention** — abandoned carts, contact messages and old logs are cleaned after the number of days you set, no cron needed
-- **Province and ward picked from a list** — customers type to search, and look up by postcode, with a country address plugin
-  ([docs](../s-cart/customer-address/customer-address.md))
-- **For developers:** plugins declare their tables that hold customer data so they are exported, erased and cleaned on time
-  ([docs](../extension/declare-personal-data.md)); country address plugins
-  ([docs](../extension/create-address-plugin.md)); the `gp247:personal-data-retention` command
-
-**🔧 Improvements:** backups no longer pack the table copies left by an earlier restore; a plugin or template whose folder is
-gone can be removed with the **Forget** button and installed again as new; Composer no longer warns that `laravel/legacy-factories` is abandoned
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update` (creates the personal data request and retention tables; adds the customer's last sign-in column)
-- Check **Security › Data retention**: the items on by default (admin activity log kept 365 days, carts 180 days…) start cleaning
-  after 30 days — to keep data longer, change the days or turn the item off before then
-- The admin **Delete** button for a customer now creates an erasure request that waits 3 days (it can be called off; change the days
-  in **Website configuration › Personal data**)
-- Link to the `/privacy-request` page from your footer or privacy policy (the page exists only when the shop sends email)
-- *(Your own template)* add **My data** to the account area — the default theme and GP247-EC ≥ 1.0.7 have it
-- *(Site code still calling Laravel 7 style `factory()`)* run `composer require laravel/legacy-factories`
-
-<sub>Includes core 3.19.0 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.12.0)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.12.0](https://github.com/gp247-official/s-cart/releases/tag/3.12.0) | 2026-11-26 | Customers download and delete their own data; addresses picked from a list |
 | [S-Cart 3.11.0](https://github.com/gp247-official/s-cart/releases/tag/3.11.0) | 2026-11-23 | Copies of products and pages do not carry the original's SEO; new installs come with the S-Cart name and logo |
 | [S-Cart 3.10.0](https://github.com/gp247-official/s-cart/releases/tag/3.10.0) | 2026-11-20 | Add GA4 and Meta Pixel by pasting an ID, with a cookie banner; duplicate a product in one click |
 | [S-Cart 3.9.0](https://github.com/gp247-official/s-cart/releases/tag/3.9.0) | 2026-11-18 | SEO built in: an SEO tab for each piece of content, automatic 301s, an SEO check screen |
@@ -263,4 +250,4 @@ exposed before a fix is released.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-23 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-27 · ✍️ **Author:** GP247</sub>

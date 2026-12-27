@@ -176,6 +176,20 @@ GP247 は、`TRUSTED_PROXIES` に設定したプロキシから届いたリク�
 - **ドキュメントルートはサイトの `public/` フォルダを指す必要があります**。プロジェクトのルートフォルダではありません。そうすれば、`public/` の外にあるもの（`.env`、`storage/`、`vendor/` を含む）は Web からアクセスできなくなります。
 - **共有ホスティングに `public_html` しかない場合**：ソースコードを `public_html` の外に置き、`public/` の中身だけを `public_html` に入れます。またはコントロールパネルで、ドメインのドキュメントルートを `…/public` に変更します。
 - **書き込み権限**：書き込みが必要なのは `storage/` と `bootstrap/cache/` だけです（管理画面からプラグインをインストールする場合は `app/GP247/`、`public/GP247/` も）。サイト全体に `777` を設定しないでください。
+- **アップロードフォルダで PHP を実行しない**：`/storage` に置くのは画像と文書だけです。S-Cart 3.15.2 以降は、このルールが `public/.htaccess`（Apache、LiteSpeed）と Docker 構成の nginx 設定に含まれています。
+  それより前にインストールしたサイトでは一度だけ追加してください。nginx では `location ~ \.php$` ブロックの**前**に、Apache では `RewriteEngine On` の行のすぐ後に置きます。
+
+```nginx
+location ~* ^/storage/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) {
+    deny all;
+}
+```
+
+```apache
+RewriteRule ^storage/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) - [F,L,NC]
+```
+
+- **アップロードフォルダの確認**：`find storage/app/public -iname "*.php*" -o -iname "*.pht*" -o -iname "*.phar*"` の結果が空であることを確認します。見覚えのない `.php` ファイルがある場合は、サイトが侵害された可能性があります。[更新とインシデント対応](./security-updates-and-incidents_ja.md)に従ってください。
 - **簡単な確認**：ブラウザで `https://your-domain/.env` を開きます。正しい結果は **404 または 403 エラー**です。ファイルの中身が表示されたら — すぐにドキュメントルートを修正し、ファイル内のすべてのパスワードを変更してください。
 
 ## 本番環境向けのソースコードのインストール
@@ -268,4 +282,4 @@ S-Cart の Docker 構成には、本番環境向けの保護層がいくつか�
 
 ---
 
-<sub>📅 **最終更新:** 2026-11-20 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2026-12-27 · ✍️ **作成者 (Author):** GP247</sub>

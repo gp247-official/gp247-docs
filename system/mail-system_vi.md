@@ -65,6 +65,10 @@ Nhập các ô sau trong màn Email/SMTP:
 | `smtp_port` | Cổng; **để trống** thì GP247 tự chọn theo bảng dưới |
 | `smtp_name` / `smtp_from` | Tên và địa chỉ người gửi (để trống → lấy tên & email cửa hàng) |
 
+**Ai được đổi** *(từ gp247/core 3.23.2)*: ở cửa hàng gốc chỉ **Administrator** lưu được màn này, nhân viên khác xem được. Quản trị viên của một cửa hàng con
+vẫn tự đặt SMTP cho cửa hàng mình. Đổi `smtp_host` hoặc tắt mã hoá thì phải **nhập lại mật khẩu SMTP**. Thư đặt lại mật khẩu của tài khoản quản trị luôn gửi bằng
+cấu hình của cửa hàng gốc.
+
 **Bảng chọn bảo mật → cổng** (GP247 tự áp dụng đúng chuẩn):
 
 | `smtp_security` | Kiểu kết nối | Cổng mặc định |
@@ -151,4 +155,4 @@ Ngay trên màn Email/SMTP, GP247 hiện một **khung nhắc nhở** tự đổ
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-01 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-27 · ✍️ **Tác giả (Author):** GP247</sub>

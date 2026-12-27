@@ -4,16 +4,16 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.15.1** (2026-12-23).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.15.2** (2026-12-27).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
 
 | Package | Tối thiểu khuyến nghị | Mới nhất |
 | --- | --- | --- |
-| gp247/core | **3.23.0** | 3.23.1 |
+| gp247/core | **3.23.2** | 3.23.2 |
 | gp247/front | **3.16.1** | 3.16.2 |
-| gp247/shop | **3.12.0** | 3.17.3 |
+| gp247/shop | **3.17.5** | 3.17.5 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Thấp hơn** cột "Tối thiểu khuyến nghị" → nên [cập nhật](#cập-nhật-thế-nào).
@@ -21,7 +21,7 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
 - **Thư viện bên thứ ba** → chạy thêm `composer audit` để kiểm, xem [Thư viện bên thứ ba](#thư-viện-bên-thứ-ba).
 
 > ⚠️ **Lưu ý:** luôn cập nhật **cả bộ package cùng lúc** bằng lệnh ở [Cập nhật thế nào](#cập-nhật-thế-nào) — Composer tự chọn
-> các bản khớp nhau (vd `gp247/shop` 3.17.3 cần `gp247/core` ≥ 3.22). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
+> các bản khớp nhau (vd `gp247/shop` 3.17.5 cần `gp247/core` ≥ 3.22). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
 
 ## Vòng đời hỗ trợ
 | Dòng | Nền tảng | Trạng thái | Vá bảo mật đến |
@@ -63,6 +63,22 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.15.2 — 2026-12-27
+Bản cải thiện độ an toàn cho mọi site, nhất là site nhiều cửa hàng và sàn nhiều người bán. **Nên cập nhật ngay.**
+
+**🔧 Cải thiện:** quyền tải tệp và quyền cấu hình giữa các cửa hàng chặt chẽ hơn; lúc đặt hàng, cửa hàng kiểm lại cách giao, cách thanh toán,
+hàng còn bán và báo lỗi ngay tại ô; trang Báo cáo tính đúng theo từng cửa hàng, đồng tiền cơ sở sửa được tên, ký hiệu, dấu phần nghìn
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update` rồi `php artisan gp247:update`
+- Cấu hình email, tên miền và địa chỉ email của cửa hàng gốc nay chỉ Administrator đổi được; đổi máy chủ gửi thư phải nhập lại mật khẩu
+  ([tài liệu](../system/mail-system_vi.md))
+- Trình quản lý tệp giữ nguyên đuôi khi đổi tên và không nhận tệp SVG mới; SVG đã tải lên vẫn hiện — logo mới nên dùng PNG hoặc WebP
+- *(Site cài trước bản này)* thêm một dòng cấu hình web server để không chạy PHP trong thư mục tải lên, và kiểm thư mục đó
+  ([tài liệu](../security/security-production-config_vi.md))
+
+<sub>Gồm core 3.23.2 · front 3.16.2 · shop 3.17.5 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.2)</sub>
 
 ### S-Cart 3.15.1 — 2026-12-23
 Bản sửa lỗi cho robots.txt, chế độ bảo trì và ô chọn có tìm kiếm trong trang quản trị.
@@ -155,40 +171,10 @@ xoá, kiểm lại bản sao lưu mở hộp thoại ghi rõ bản nào
 
 <sub>Gồm core 3.20.5 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.13.0)</sub>
 
-### S-Cart 3.12.0 — 2026-11-26
-**Khách tự tải, tự xoá dữ liệu của mình; địa chỉ chọn từ danh sách.**
-
-**✨ Mới**
-- **Dữ liệu của tôi** — khách tự tải bản sao dữ liệu (tệp ZIP) và tự xoá tài khoản, có thời gian chờ để đổi ý
-  ([tài liệu](../s-cart/personal-data/personal-data_vi.md))
-- **Yêu cầu dữ liệu cá nhân** — một màn xử lý mọi yêu cầu xem, xoá của khách, kể cả khách không có tài khoản qua trang
-  `/privacy-request`; quá hạn có cảnh báo
-- **Xoá khách là xoá sạch** — dữ liệu cá nhân bị xoá ở mọi nơi, đơn hàng giữ cho sổ sách và bỏ tên, liên hệ; khôi phục bản sao lưu
-  cũ không đưa khách đã xoá trở lại
-- **Hạn lưu giữ dữ liệu** — tự dọn giỏ hàng bỏ dở, tin nhắn liên hệ, nhật ký cũ theo số ngày bạn đặt, không cần cron
-- **Chọn tỉnh, phường từ danh sách** — khách gõ để tìm, tra theo mã bưu chính khi cài plugin địa chỉ của quốc gia
-  ([tài liệu](../s-cart/customer-address/customer-address_vi.md))
-- **Cho lập trình viên:** plugin khai báo bảng có dữ liệu khách để được tải, xoá, dọn theo hạn
-  ([tài liệu](../extension/declare-personal-data_vi.md)); plugin địa chỉ theo quốc gia
-  ([tài liệu](../extension/create-address-plugin_vi.md)); lệnh `gp247:personal-data-retention`
-
-**🔧 Cải thiện:** bản sao lưu không còn gói kèm bản sao bảng do lần phục hồi trước tạo ra; plugin, template mất thư mục gỡ đăng ký
-được bằng nút **Gỡ đăng ký** rồi cài lại như mới; Composer thôi cảnh báo gói `laravel/legacy-factories` bị bỏ
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update` (tạo bảng yêu cầu dữ liệu, hạn lưu giữ; thêm cột lần đăng nhập cuối của khách)
-- Xem màn **Bảo mật › Hạn lưu giữ dữ liệu**: các mục bật sẵn (nhật ký thao tác quản trị giữ 365 ngày, giỏ hàng 180 ngày…) bắt đầu dọn
-  sau 30 ngày — muốn giữ lâu hơn thì đổi số ngày hoặc tắt trước đó
-- Nút **Xoá** khách trong quản trị nay tạo yêu cầu xoá, chờ 3 ngày rồi mới xoá (huỷ được; đổi số ngày ở **Cấu hình website › Dữ liệu cá nhân**)
-- Đặt liên kết tới trang `/privacy-request` ở chân trang hoặc trang chính sách bảo mật (trang chỉ có khi cửa hàng đã bật gửi email)
-- *(Template tự viết)* thêm mục **Dữ liệu của tôi** vào khu tài khoản — giao diện mặc định và GP247-EC ≥ 1.0.7 có sẵn
-- *(Code của site còn gọi `factory()` kiểu Laravel 7)* chạy `composer require laravel/legacy-factories`
-
-<sub>Gồm core 3.19.0 · front 3.15.0 · shop 3.16.0 · mcp 2.1.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.12.0)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.12.0](https://github.com/gp247-official/s-cart/releases/tag/3.12.0) | 2026-11-26 | Khách tự tải, tự xoá dữ liệu của mình; địa chỉ chọn từ danh sách |
 | [S-Cart 3.11.0](https://github.com/gp247-official/s-cart/releases/tag/3.11.0) | 2026-11-23 | Bản sao sản phẩm, trang không mang SEO của bản gốc; cài mới có tên, logo S-Cart |
 | [S-Cart 3.10.0](https://github.com/gp247-official/s-cart/releases/tag/3.10.0) | 2026-11-20 | Gắn GA4, Meta Pixel chỉ bằng dán ID, có banner cookie; nhân bản sản phẩm một nút |
 | [S-Cart 3.9.0](https://github.com/gp247-official/s-cart/releases/tag/3.9.0) | 2026-11-18 | SEO có sẵn: tab SEO từng nội dung, tự 301, màn Kiểm tra SEO |
@@ -255,4 +241,4 @@ trước khi có bản vá.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-23 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-27 · ✍️ **Tác giả (Author):** GP247</sub>
