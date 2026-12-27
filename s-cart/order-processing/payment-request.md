@@ -97,7 +97,7 @@ The status is **worked out from the money that has moved**; nobody sets it by ha
 | **Partly settled** | Some money recorded, but less than requested. |
 | **Settled** | The full amount recorded. |
 | **Expired** | It has a deadline, the deadline has passed and nothing has been received yet. Shown automatically — no scheduled job needed. |
-| **Cancelled** | You cancelled the request (only possible while it holds no money). |
+| **Cancelled** | You cancelled the request (only possible while it holds no money), or it closed by itself because its order was cancelled or paid in full. |
 
 ```mermaid
 stateDiagram-v2
@@ -211,10 +211,10 @@ sequenceDiagram
 | The customer sees | Meaning |
 |---|---|
 | "This has been paid. Thank you!" | The request is **Settled**. |
-| "This payment request was cancelled." | You cancelled the request. |
+| "This payment request was cancelled." | You cancelled the request, or its order was cancelled or paid in full. |
 | "This payment link has expired — please contact the store." | The request is **Expired**. |
 | "No online payment method is available — please contact the store to pay." | The store has no enabled online gateway that can collect. |
-| "This cannot be paid online right now — please contact the store." | The purpose is no longer active (e.g. its plugin was turned off) or nothing is left to pay. |
+| "This cannot be paid online right now — please contact the store." | The purpose is no longer active (e.g. its plugin was turned off) nothing is left to pay, or the order owes less than the request asks for. |
 | A "not found" page | Wrong link, a link that was re-issued, a **Money out** request, or another store's link. All of them answer with the same page, so someone guessing links learns nothing. |
 
 ## 7. Flow B · Record by hand (bank transfer, cash)
@@ -475,4 +475,4 @@ longer takes payments. Without a deadline, the link works until the amount is pa
 
 ---
 
-<sub>📅 **Last updated:** 2026-10-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-27 · ✍️ **Author:** GP247</sub>

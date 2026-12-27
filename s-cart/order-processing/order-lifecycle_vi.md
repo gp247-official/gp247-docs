@@ -203,6 +203,8 @@ Xóa đơn cũng xóa luôn dòng hàng, dòng tổng tiền và toàn bộ lị
 **Khi xóa đơn**
 - **Đơn đã phát sinh tiền không xóa được** — kể cả khi số dư đã về 0 sau khi hoàn tiền. Xóa đơn sẽ hủy luôn bằng
   chứng của khoản tiền đó. Đơn có tiền thì **hủy**, đừng xóa.
+- **Đơn còn link thu tiền đang mở không xóa được**, và đơn khách chọn trả qua cổng online thì chưa xóa được trong 24 giờ đầu — tiền có thể đang
+  trên đường về. **Hủy** đơn: link tự đóng và hồ sơ còn nguyên.
 - **Đơn còn vận đơn chưa hủy không xóa được**, kể cả khi trạng thái giao hàng đã chỉnh về "Chưa gửi" — hủy vận đơn trước.
 - **Đơn đã gửi hàng không xóa được** — hàng đang ở chỗ khách, không ở kho; xóa sẽ cộng nhầm hàng về kho.
 - **Xóa là vĩnh viễn** — mất cả dòng hàng, tổng tiền và lịch sử. Hàng thì vẫn được trả về kho.

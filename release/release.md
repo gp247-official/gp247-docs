@@ -4,7 +4,7 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.15.3** (2026-12-27).
+and how to update. Latest release: **S-Cart 3.15.4** (2026-12-27).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
@@ -13,7 +13,7 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
 | --- | --- | --- |
 | gp247/core | **3.23.2** | 3.23.3 |
 | gp247/front | **3.16.1** | 3.16.2 |
-| gp247/shop | **3.17.5** | 3.17.6 |
+| gp247/shop | **3.17.5** | 3.17.7 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Below** the "Recommended minimum" column → [update](#how-to-update) when you can.
@@ -21,7 +21,7 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
 - **Third-party libraries** → also run `composer audit`; see [Third-party libraries](#third-party-libraries).
 
 > ⚠️ **Note:** always update **all the packages together** with the command in [How to update](#how-to-update) — Composer picks
-> versions that fit each other (e.g. `gp247/shop` 3.17.6 needs `gp247/core` ≥ 3.22). Which lines are still supported: see
+> versions that fit each other (e.g. `gp247/shop` 3.17.7 needs `gp247/core` ≥ 3.22). Which lines are still supported: see
 > [Support lifecycle](#support-lifecycle).
 
 ## Support lifecycle
@@ -64,6 +64,23 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.15.4 — 2026-12-27
+Bug fixes for payments, shipping and the cart: money collected, delivery fees and email totals always match the order.
+
+**🔧 Improvements:** payment links close by themselves once the order is cancelled or paid in full, and administrators are told about overpayments; carts
+always use today's option surcharges, a cart of downloads skips the delivery step, and goods sold by weight are quoted at their real weight; order emails
+show the tax and other fees
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update`
+- An order with an open payment link, or whose customer chose to pay online within the last 24 hours, can no longer be deleted — cancel it instead
+  ([docs](../s-cart/order-processing/order-lifecycle.md))
+- A promotion price must now be above 0 and below the price; a product with an invalid one has to be corrected when you save it
+- *(Google Analytics / Tag Manager)* an order paid through an online gateway reports revenue only once the full amount is received, so figures may be lower than before
+- *(Product review plugin, or the GP247-EC or GP247MKP theme)* update to ProductRating 1.2.2, GP247EC 1.0.9, GP247MKP 1.1.11
+
+<sub>Includes core 3.23.3 · front 3.16.2 · shop 3.17.7 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.4)</sub>
 
 ### S-Cart 3.15.3 — 2026-12-27
 Bug fixes for orders created and edited in the admin: tax, stock and totals always agree.
@@ -140,39 +157,10 @@ multiplies prices twice; when the database is down, visitors see a clean "tempor
 
 <sub>Includes core 3.23.0 · front 3.16.1 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.0)</sub>
 
-### S-Cart 3.14.0 — 2026-12-02
-**Product search through an index; large stores open product lists much faster.**
-
-**✨ New**
-- **Product search through an index** — typing without accents still finds products, name matches come first; kept up to date on
-  save, no cron; shared by the storefront, the admin, the REST API and MCP ([docs](../s-cart/product/product-search.md))
-- **Faster product lists on large stores** — the home page, categories and all products no longer slow down as the catalog grows
-- **Performance & cache screen** — see the cache driver in use, clear the cache by group, rebuild the config and route caches right
-  in the admin, handy on shared hosting without a command line ([docs](../system/cache-system.md))
-- **Connect an external search engine** — pick a driver (e.g. Meilisearch) in **Configuration → Search**; it takes over only after
-  its first sync and you are told when it falls out of sync; half-width katakana and hiragana find full-width katakana
-- **For developers:** search driver contract ([docs](../extension/create-search-driver.md)); plugins add buttons to the
-  Performance & cache screen; `gp247:shop-search-index` command; `gp247:cache-rebuild` returns an error code when a cache cannot be
-  rebuilt
-
-**🔧 Improvements:** queued mail now goes out with the right store's settings and language and with settings just saved *(sites
-using a queue)*; the home page no longer shows the "New products" block twice; enabling, disabling or updating a plugin no longer
-hangs the admin on sites using the config cache
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update` (creates the search index tables, adds 2 indexes to the product table —
-  run it off-peak on very large stores; removes the duplicate "New products" block)
-- Build the search index once in **Configuration → Search** (or `php artisan gp247:shop-search-index`); until then, search works
-  the old way
-- The **Cache** menu item is now **Performance & cache**; the 5 lookup list cache settings are gone — categories, pages and
-  countries use the cache on their own when the driver is Redis or Memcached
-- *(Running a queue worker)* run `php artisan queue:restart` so the worker picks up the new code
-
-<sub>Includes core 3.22.0 · front 3.16.0 · shop 3.17.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.14.0)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.14.0](https://github.com/gp247-official/s-cart/releases/tag/3.14.0) | 2026-12-02 | Product search through an index; large stores open product lists much faster |
 | [S-Cart 3.13.0](https://github.com/gp247-official/s-cart/releases/tag/3.13.0) | 2026-11-29 | Easier-to-follow backups; site error reports straight to Slack and Google Chat |
 | [S-Cart 3.12.0](https://github.com/gp247-official/s-cart/releases/tag/3.12.0) | 2026-11-26 | Customers download and delete their own data; addresses picked from a list |
 | [S-Cart 3.11.0](https://github.com/gp247-official/s-cart/releases/tag/3.11.0) | 2026-11-23 | Copies of products and pages do not carry the original's SEO; new installs come with the S-Cart name and logo |

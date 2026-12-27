@@ -95,7 +95,7 @@ Trạng thái **tự tính theo tiền đã di chuyển**, không ai sửa tay.
 | **Đã ghi nhận một phần** | Đã có tiền nhưng chưa đủ số yêu cầu. |
 | **Hoàn tất** | Đã ghi nhận đủ số yêu cầu. |
 | **Quá hạn** | Có hạn thanh toán, đã qua hạn mà yêu cầu vẫn chưa nhận đồng nào. Hệ thống tự hiển thị, không cần tác vụ chạy định kỳ. |
-| **Đã huỷ** | Bạn huỷ yêu cầu (chỉ được khi chưa có đồng nào). |
+| **Đã huỷ** | Bạn huỷ yêu cầu (chỉ được khi chưa có đồng nào), hoặc hệ thống tự huỷ khi đơn hàng liên quan đã huỷ hay đã trả đủ. |
 
 ```mermaid
 stateDiagram-v2
@@ -209,10 +209,10 @@ sequenceDiagram
 | Khách thấy | Nghĩa là |
 |---|---|
 | "Khoản này đã được thanh toán. Cảm ơn bạn!" | Yêu cầu đã **Hoàn tất**. |
-| "Yêu cầu thanh toán này đã bị huỷ." | Bạn đã huỷ yêu cầu. |
+| "Yêu cầu thanh toán này đã bị huỷ." | Bạn đã huỷ yêu cầu, hoặc đơn hàng đã huỷ hay đã trả đủ. |
 | "Link thanh toán đã hết hạn — vui lòng liên hệ cửa hàng." | Yêu cầu đã **Quá hạn**. |
 | "Chưa có cổng thanh toán online — vui lòng liên hệ cửa hàng để thanh toán." | Cửa hàng chưa bật cổng online nào thu được tiền. |
-| "Khoản này hiện không thanh toán online được — vui lòng liên hệ cửa hàng." | Mục đích không còn hoạt động (vd plugin liên quan đã tắt) hoặc không còn gì để trả. |
+| "Khoản này hiện không thanh toán online được — vui lòng liên hệ cửa hàng." | Mục đích không còn hoạt động (vd plugin liên quan đã tắt) không còn gì để trả, hoặc đơn còn nợ ít hơn số yêu cầu. |
 | Trang "không tìm thấy" | Link sai, link đã bị tạo lại, yêu cầu là chiều **Chi**, hoặc link của cửa hàng khác. Mọi trường hợp đều trả về cùng một trang để người dò link không đoán được gì. |
 
 ## 7. Luồng B · Ghi nhận tay (chuyển khoản, tiền mặt)
@@ -466,4 +466,4 @@ link dùng được cho tới khi trả đủ hoặc bị huỷ.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-10-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-27 · ✍️ **Tác giả (Author):** GP247</sub>

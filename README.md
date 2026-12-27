@@ -96,7 +96,7 @@ New to GP247? Read [About GP247](./about/gp247.md).
 | Document | Summary | Last updated |
 | --- | --- | --- |
 | [Order lifecycle](./s-cart/order-processing/order-lifecycle.md) | Every stage of an order — placing, editing, receiving money, refunding, cancelling, re-opening, deleting — with stock/money/history at each, plus flow diagrams | 2026-12-27 |
-| [Payment requests](./s-cart/order-processing/payment-request.md) | Money in/out outside the cart: online payment links, hand entries, refunds; 4 money flows, order/InOut/MultiVendor purposes, pay-out rights, flow diagrams | 2026-10-22 |
+| [Payment requests](./s-cart/order-processing/payment-request.md) | Money in/out outside the cart: online payment links, hand entries, refunds; 4 money flows, order/InOut/MultiVendor purposes, pay-out rights, flow diagrams | 2026-12-27 |
 | [Payments in S-Cart](./s-cart/payment/payment.md) | Store setup and day-to-day use: payment gateways (test → live, webhook), the order payment ledger, COD, the instructions customers see; developers are pointed to [Creating a payment plugin](./extension/create-payment-plugin.md) | 2026-11-22 |
 | [Shipping in S-Cart](./s-cart/shipping/shipping.md) | Store setup and day-to-day use: Shipping tab, pick-up warehouse, shipments, tracking, cash on delivery (since shop 3.1.4); developers are pointed to [Creating a shipping plugin](./extension/create-shipping-plugin.md) | 2026-11-22 |
 | [Customer addresses](./s-cart/customer-address/customer-address.md) | Pick lists (province → ward) and postal code lookup: the free AddressVN and AddressJP plugins, setup, the Address lists screen; developers see [Creating an address plugin](./extension/create-address-plugin.md) | 2026-11-24 |

@@ -210,6 +210,8 @@ undo.**
 **When deleting an order**
 - **An order that has handled money cannot be deleted** — even when its balance is back to zero after a refund.
   Deleting it would destroy the evidence of that money. Such an order should be **cancelled**, not deleted.
+- **An order with an open payment link cannot be deleted**, and an order whose customer chose an online gateway cannot be deleted for the first
+  24 hours — the money may be on its way. **Cancel** it: its links close by themselves and the record stays.
 - **An order with a shipment that is not cancelled cannot be deleted**, even when its shipping status was set back to "Not sent" —
   cancel the shipment first.
 - **An order that has shipped cannot be deleted** — the goods are with the customer, not in your warehouse, so

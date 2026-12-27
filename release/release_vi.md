@@ -4,7 +4,7 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.15.3** (2026-12-27).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.15.4** (2026-12-27).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
@@ -13,7 +13,7 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
 | --- | --- | --- |
 | gp247/core | **3.23.2** | 3.23.3 |
 | gp247/front | **3.16.1** | 3.16.2 |
-| gp247/shop | **3.17.5** | 3.17.6 |
+| gp247/shop | **3.17.5** | 3.17.7 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Thấp hơn** cột "Tối thiểu khuyến nghị" → nên [cập nhật](#cập-nhật-thế-nào).
@@ -21,7 +21,7 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
 - **Thư viện bên thứ ba** → chạy thêm `composer audit` để kiểm, xem [Thư viện bên thứ ba](#thư-viện-bên-thứ-ba).
 
 > ⚠️ **Lưu ý:** luôn cập nhật **cả bộ package cùng lúc** bằng lệnh ở [Cập nhật thế nào](#cập-nhật-thế-nào) — Composer tự chọn
-> các bản khớp nhau (vd `gp247/shop` 3.17.6 cần `gp247/core` ≥ 3.22). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
+> các bản khớp nhau (vd `gp247/shop` 3.17.7 cần `gp247/core` ≥ 3.22). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
 
 ## Vòng đời hỗ trợ
 | Dòng | Nền tảng | Trạng thái | Vá bảo mật đến |
@@ -63,6 +63,22 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.15.4 — 2026-12-27
+Bản sửa lỗi cho thanh toán, vận chuyển và giỏ hàng: tiền thu, phí giao và tổng trong email luôn đúng với đơn.
+
+**🔧 Cải thiện:** link thu tiền tự đóng khi đơn đã huỷ hoặc đã trả đủ, tiền trả thừa có thông báo cho quản trị; giỏ luôn dùng phụ phí hiện tại, giỏ
+chỉ có hàng tải về bỏ qua bước giao hàng, hàng bán lẻ theo cân tính cước đúng cân nặng; email đơn hàng hiện đủ thuế và phí khác
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update` rồi `php artisan gp247:update`
+- Đơn còn link thu đang mở, hoặc khách vừa chọn trả online trong 24 giờ, nay không xoá được — hãy huỷ đơn thay vì xoá
+  ([tài liệu](../s-cart/order-processing/order-lifecycle_vi.md))
+- Giá khuyến mãi nay phải lớn hơn 0 và nhỏ hơn giá bán; sản phẩm đang có giá không hợp lệ cần sửa lại khi lưu
+- *(Có dùng Google Analytics / Tag Manager)* đơn trả qua cổng online chỉ báo doanh thu khi đã nhận đủ tiền, nên số có thể thấp hơn trước
+- *(Dùng plugin Đánh giá sản phẩm hoặc giao diện GP247-EC, GP247MKP)* cập nhật ProductRating 1.2.2, GP247EC 1.0.9, GP247MKP 1.1.11
+
+<sub>Gồm core 3.23.3 · front 3.16.2 · shop 3.17.7 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.4)</sub>
 
 ### S-Cart 3.15.3 — 2026-12-27
 Bản sửa lỗi cho đơn hàng tạo và sửa trong trang quản trị: thuế, tồn kho và tổng tiền luôn khớp nhau.
@@ -134,36 +150,10 @@ gặp sự cố, khách thấy trang báo gián đoạn gọn gàng
 
 <sub>Gồm core 3.23.0 · front 3.16.1 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.0)</sub>
 
-### S-Cart 3.14.0 — 2026-12-02
-**Tìm sản phẩm qua chỉ mục; cửa hàng lớn mở trang danh sách nhanh hơn hẳn.**
-
-**✨ Mới**
-- **Tìm kiếm sản phẩm qua chỉ mục** — gõ không dấu vẫn ra, sản phẩm khớp tên đứng trước; tự cập nhật khi lưu, không cần cron;
-  dùng chung cho cửa hàng, trang quản trị, REST API và MCP ([tài liệu](../s-cart/product/product-search_vi.md))
-- **Trang danh sách nhanh hơn trên cửa hàng lớn** — trang chủ, danh mục, tất cả sản phẩm không còn chậm dần theo số sản phẩm
-- **Màn Hiệu năng & Cache** — xem driver cache đang dùng, xoá cache theo nhóm, dựng lại cache cấu hình, route ngay trong trang quản trị,
-  hữu ích trên shared host không có dòng lệnh ([tài liệu](../system/cache-system_vi.md))
-- **Kết nối công cụ tìm kiếm ngoài** — chọn driver (vd Meilisearch) ở **Cấu hình → Tìm kiếm**; chỉ chuyển sang sau lần đồng bộ đầu, báo khi
-  lệch; katakana nửa độ rộng, hiragana tìm ra katakana toàn độ rộng
-- **Cho lập trình viên:** hợp đồng driver tìm kiếm ([tài liệu](../extension/create-search-driver_vi.md)); plugin thêm nút vào màn
-  Hiệu năng & Cache; lệnh `gp247:shop-search-index`; `gp247:cache-rebuild` trả mã lỗi khi không dựng lại được cache
-
-**🔧 Cải thiện:** mail gửi qua hàng đợi nay dùng cấu hình, ngôn ngữ của đúng cửa hàng và cài đặt vừa lưu *(site dùng queue)*; trang chủ
-thôi hiện hai lần khối "Sản phẩm mới"; bật, tắt, cập nhật plugin không còn làm treo trang quản trị trên site dùng cache cấu hình
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update` (tạo bảng chỉ mục tìm kiếm, thêm 2 chỉ mục cho bảng sản phẩm — cửa hàng rất lớn
-  nên chạy ngoài giờ cao điểm; bỏ khối "Sản phẩm mới" bị trùng)
-- Dựng chỉ mục tìm kiếm một lần ở **Cấu hình → Tìm kiếm** (hoặc `php artisan gp247:shop-search-index`); trong lúc chờ, tìm kiếm chạy như cũ
-- Mục menu **Bộ nhớ đệm** nay là **Hiệu năng & Cache**; 5 ô cài đặt cache danh sách tra cứu đã bỏ — danh mục, trang, quốc gia tự dùng cache khi
-  driver là Redis, Memcached
-- *(Chạy queue worker)* chạy `php artisan queue:restart` để worker nhận mã mới
-
-<sub>Gồm core 3.22.0 · front 3.16.0 · shop 3.17.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.14.0)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.14.0](https://github.com/gp247-official/s-cart/releases/tag/3.14.0) | 2026-12-02 | Tìm sản phẩm qua chỉ mục; cửa hàng lớn mở trang danh sách nhanh hơn hẳn |
 | [S-Cart 3.13.0](https://github.com/gp247-official/s-cart/releases/tag/3.13.0) | 2026-11-29 | Sao lưu dễ theo dõi hơn; báo lỗi của site gửi thẳng tới Slack, Google Chat |
 | [S-Cart 3.12.0](https://github.com/gp247-official/s-cart/releases/tag/3.12.0) | 2026-11-26 | Khách tự tải, tự xoá dữ liệu của mình; địa chỉ chọn từ danh sách |
 | [S-Cart 3.11.0](https://github.com/gp247-official/s-cart/releases/tag/3.11.0) | 2026-11-23 | Bản sao sản phẩm, trang không mang SEO của bản gốc; cài mới có tên, logo S-Cart |
