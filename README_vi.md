@@ -61,14 +61,14 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 | Tài liệu | Mô tả ngắn | Cập nhật lần cuối |
 | --- | --- | --- |
 | [Hướng dẫn tạo Plugin](./extension/create-plugin_vi.md) | Điểm bắt đầu: chọn đúng hướng dẫn theo loại plugin, lộ trình 6 bước có code (thiết lập lưu trong database, màn cấu hình, cài, phát hành) | 2026-11-25 |
-| [Tạo plugin thanh toán](./extension/create-payment-plugin_vi.md) | Từng bước có code: plugin chuyển khoản chạy được ngay + khung nối cổng thanh toán online (ghi tiền đúng một lần, webhook) | 2026-11-25 |
+| [Tạo plugin thanh toán](./extension/create-payment-plugin_vi.md) | Từng bước có code: plugin chuyển khoản chạy được ngay + khung nối cổng thanh toán online (ghi tiền đúng một lần, webhook) | 2026-12-28 |
 | [Tạo plugin vận chuyển](./extension/create-shipping-plugin_vi.md) | Từng bước có code: plugin phí theo khối lượng chạy được ngay + khung nối hãng vận chuyển có API (vận đơn, webhook, thu hộ) | 2026-11-25 |
 | [Tạo plugin địa chỉ](./extension/create-address-plugin_vi.md) | Từng bước có code: plugin danh sách hai cấp chạy được ngay + tra mã bưu chính; khi nào trả lỗi, dữ liệu đi kèm, khối địa chỉ trong template | 2026-11-24 |
 | [Viết driver tìm kiếm sản phẩm](./extension/create-search-driver_vi.md) | Cắm search engine ngoài (Meilisearch, Typesense…) qua `ProductSearchDriver`: đăng ký, khung driver, đồng bộ, fallback và lọc lại của lõi (từ shop 3.17.0) | 2026-12-02 |
 | [Plugin an toàn khi cập nhật](./extension/create-plugin-update-safety_vi.md) | Cập nhật chạy thế nào, 7 quy tắc, hook `update()`, bảng dữ liệu riêng | 2026-11-17 |
 | [Khai báo dữ liệu cá nhân](./extension/declare-personal-data_vi.md) | Bảng của plugin có dữ liệu khách: khai báo bằng code hoặc `gp247.json`, quy tắc xoá / ẩn danh, mục hạn lưu giữ | 2026-11-25 |
 | [Plugin nâng cao](./extension/create-plugin-advanced_vi.md) | Cấu hình theo cửa hàng, khoá bí mật, trang / khối / điểm cắm storefront, mã giảm giá, menu | 2026-11-17 |
-| [Hướng dẫn tạo Template (giao diện)](./extension/create-template_vi.md) | Tạo template storefront mới; cơ chế fallback view của gp247/shop | 2026-11-20 |
+| [Hướng dẫn tạo Template (giao diện)](./extension/create-template_vi.md) | Tạo template storefront mới; cơ chế fallback view của gp247/shop | 2026-12-28 |
 | [Cài đặt Plugin & Template](./extension/install-extension_vi.md) | 4 cách cài: online (thư viện), import (.zip), thủ công, CLI (`gp247:ext-*`) | 2026-11-22 |
 | [Cập nhật Plugin & Template](./extension/update-extension_vi.md) | Cập nhật từ thư viện (trang quản trị, dòng lệnh), chép đè bản mới (git pull, FTP, `.zip`), xử lý khi thiếu hoặc cũ file trong `public/`, khôi phục khi lỗi | 2026-11-19 |
 | [Chuyển đổi Plugin v1 lên v2](./extension/convert-plugin-v1-to-v2_vi.md) | Nâng cấp plugin từ Core 1.x lên Core 2.0 | 2026-11-22 |
@@ -97,7 +97,7 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 | --- | --- | --- |
 | [Vòng đời đơn hàng](./s-cart/order-processing/order-lifecycle_vi.md) | Từng chặng của đơn — đặt, sửa, thu tiền, hoàn tiền, hủy, mở lại, xóa — kèm tồn kho/tiền/lịch sử ở mỗi chặng và sơ đồ luồng | 2026-12-27 |
 | [Yêu cầu thanh toán (Payment Request)](./s-cart/order-processing/payment-request_vi.md) | Thu/chi tiền ngoài giỏ hàng: link thanh toán online, ghi nhận tay, hoàn tiền; 4 luồng tiền, mục đích đơn hàng/InOut/MultiVendor, phân quyền chi tiền, sơ đồ luồng | 2026-12-27 |
-| [Thanh toán trong S-Cart](./s-cart/payment/payment_vi.md) | Thiết lập và vận hành: cài cổng thanh toán (thử → thật, webhook), sổ thanh toán của đơn, COD, hướng dẫn khách thấy khi thanh toán; developer xem [Tạo plugin thanh toán](./extension/create-payment-plugin_vi.md) | 2026-11-22 |
+| [Thanh toán trong S-Cart](./s-cart/payment/payment_vi.md) | Thiết lập và vận hành: cài cổng thanh toán (thử → thật, webhook), sổ thanh toán của đơn, COD, hướng dẫn khách thấy khi thanh toán; developer xem [Tạo plugin thanh toán](./extension/create-payment-plugin_vi.md) | 2026-12-28 |
 | [Vận chuyển trong S-Cart](./s-cart/shipping/shipping_vi.md) | Thiết lập và vận hành: tab Vận chuyển, kho lấy hàng, vận đơn, theo dõi, thu hộ (từ shop 3.1.4); developer xem [Tạo plugin vận chuyển](./extension/create-shipping-plugin_vi.md) | 2026-11-22 |
 | [Địa chỉ khách hàng](./s-cart/customer-address/customer-address_vi.md) | Danh sách chọn tỉnh → phường/xã, tra theo mã bưu chính: plugin miễn phí AddressVN, AddressJP, cài đặt, màn Danh mục địa chỉ; developer xem [Tạo plugin địa chỉ](./extension/create-address-plugin_vi.md) | 2026-11-24 |
 | [Tiền tệ (Currency)](./s-cart/tax-and-currency/currency_vi.md) | Đồng tiền gốc tường minh, đổi gốc bảo toàn giá trị, ghi chú ô nhập tiền (từ shop 2.1) | 2026-12-27 |
@@ -108,7 +108,7 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 | [Thuộc tính sản phẩm (Color/Size)](./s-cart/product/product-attribute_vi.md) | Nhóm & giá trị thuộc tính + phụ phí; khai báo ở admin; luồng giá/giỏ/đơn; an toàn giá | 2026-11-22 |
 | [Thẻ từ khóa sản phẩm (Product Tag)](./s-cart/product/product-tag_vi.md) | Tạo/gán thẻ từ khóa cho sản phẩm; phân biệt với Loại giao hàng; tắt vs xóa (từ shop 2.1.6) | 2026-11-22 |
 | [Nhân bản sản phẩm và trang](./s-cart/product/product-duplicate_vi.md) | Một nút tạo bản sao (đang tắt) của sản phẩm / trang nội dung; chép gì, không chép gì (tồn kho, mã vạch, đánh giá); việc cần làm trước khi bật bán (từ shop 3.13.0, front 3.12.0) | 2026-11-20 |
-| [Tìm kiếm sản phẩm](./s-cart/product/product-search_vi.md) | Chỉ mục tìm kiếm: khớp phần đầu của từ, gõ không dấu, tiếng Nhật liền chữ, kết quả khớp tên đứng trước; dựng chỉ mục một lần sau khi cập nhật (từ shop 3.17.0) | 2026-12-02 |
+| [Tìm kiếm sản phẩm](./s-cart/product/product-search_vi.md) | Chỉ mục tìm kiếm: khớp phần đầu của từ, gõ không dấu, tiếng Nhật liền chữ, kết quả khớp tên đứng trước; dựng chỉ mục một lần sau khi cập nhật (từ shop 3.17.0) | 2026-12-28 |
 | [Dữ liệu cá nhân của khách](./s-cart/personal-data/personal-data_vi.md) | Khách tự tải / xoá dữ liệu, yêu cầu của khách không có tài khoản, màn xử lý yêu cầu, hạn lưu giữ (không cần cron), danh sách dữ liệu cho chính sách bảo mật | 2026-11-25 |
 
 ### Nhiều cửa hàng & Sàn bán hàng

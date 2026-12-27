@@ -58,7 +58,7 @@ One index serves every place where products are searched:
   containing it (`緑茶`, `紅茶`).
 - **Half-width katakana and hiragana**: `ｹﾄﾙ` (common in data imported from point-of-sale systems and old spreadsheets) and `けとる` both find
   "ケトル", and the other way round. Searching by the reading of a kanji does not work: `でんき` does not find "電気".
-- **SKUs** match from their start: `ZZ-KET` or `zzket` both find `ZZ-KET-001`.
+- **SKUs** match from their start: `ZZ-KET` or `zzket` both find `ZZ-KET-001`. A code with one-character parts such as `ZZ-2-1` finds exactly that code *(from gp247/shop 3.19)*.
 - **Order**: when the shopper has not picked a sort, products matching in the name come first, then SKU, keywords, brand, category,
   description. Products that match equally follow the **sort order you set** in the admin, then newer products first. When the shopper
   picks a sort (price, newest…), that order is used.
@@ -190,4 +190,4 @@ needs a server able to run it (a VPS or the Meilisearch Cloud service).
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-02 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-28 · ✍️ **Author:** GP247</sub>

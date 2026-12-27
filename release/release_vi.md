@@ -4,16 +4,16 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.16.0** (2026-12-28).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.17.0** (2026-12-28).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
 
 | Package | Tối thiểu khuyến nghị | Mới nhất |
 | --- | --- | --- |
-| gp247/core | **3.25.0** | 3.25.0 |
-| gp247/front | **3.17.0** | 3.17.0 |
-| gp247/shop | **3.18.0** | 3.18.0 |
+| gp247/core | **3.26.0** | 3.26.0 |
+| gp247/front | **3.18.0** | 3.18.0 |
+| gp247/shop | **3.19.0** | 3.19.0 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Thấp hơn** cột "Tối thiểu khuyến nghị" → nên [cập nhật](#cập-nhật-thế-nào).
@@ -21,7 +21,7 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
 - **Thư viện bên thứ ba** → chạy thêm `composer audit` để kiểm, xem [Thư viện bên thứ ba](#thư-viện-bên-thứ-ba).
 
 > ⚠️ **Lưu ý:** luôn cập nhật **cả bộ package cùng lúc** bằng lệnh ở [Cập nhật thế nào](#cập-nhật-thế-nào) — Composer tự chọn
-> các bản khớp nhau (vd `gp247/shop` 3.18.0 cần `gp247/core` ≥ 3.25). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
+> các bản khớp nhau (vd `gp247/shop` 3.19.0 cần `gp247/front` ≥ 3.18). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
 
 ## Vòng đời hỗ trợ
 | Dòng | Nền tảng | Trạng thái | Vá bảo mật đến |
@@ -36,11 +36,11 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
   `composer require … -W` và `php artisan gp247:update` — xem [Nâng cấp lên dòng 3.x](../install-upgrade/upgrade_vi.md).
 
 ## Điểm mới nổi bật
+- **Nút "Thanh toán ngay" cho đơn chưa trả tiền** — khách trả tiếp đúng đơn, không phải đặt lại *(S-Cart 3.17)*
+- **Trình soạn thảo mới** — còn được vá bảo mật, các nút giữ nguyên *(S-Cart 3.17)*
+- **Khách xem đủ các khoản tiền của đơn** — theo đúng đồng tiền của đơn *(S-Cart 3.17)*
 - **Đổi mật khẩu là đăng xuất mọi thiết bị khác** — giành lại tài khoản ngay khi nghi bị lộ *(S-Cart 3.16)*
 - **Captcha khi đặt hàng** — bot không tạo được đơn rác *(S-Cart 3.16)*
-- **Trang chủ quản trị theo quyền** — nhân viên chỉ thấy phần việc của mình *(S-Cart 3.16)*
-- **Đặt lại khoá sao lưu** — mất cả mật khẩu lẫn recovery key vẫn sao lưu tiếp được *(S-Cart 3.15)*
-- **Phân quyền chặt hơn** — chỉ Administrator đổi vai trò, quyền và tài khoản quản trị *(S-Cart 3.15)*
 
 ## Cập nhật thế nào
 **Bước 1 —** Sao lưu cơ sở dữ liệu và thư mục site.
@@ -63,6 +63,30 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.17.0 — 2026-12-28
+**Khách trả tiếp được đơn chưa thanh toán; trình soạn thảo mới còn được vá bảo mật.** Nên cập nhật ngay.
+
+**✨ Mới**
+- **Nút "Thanh toán ngay" cho đơn chưa trả tiền** — khách rời cổng thanh toán giữa chừng vẫn trả được đúng đơn đó, không phải đặt lại
+- **Trình soạn thảo mới** — thay cho bản cũ đã ngừng được vá, các nút giữ nguyên; ảnh trong bài hiện đúng cả ở email và ứng dụng
+- **Khách xem đủ các khoản tiền của đơn** — tạm tính, thuế, phí giao, giảm giá, tổng theo đúng đồng tiền của đơn; danh sách đơn chia trang
+- **Đặt hàng không mất phần đã nhập** — tải lại trang vẫn ở đúng bước với địa chỉ và lựa chọn
+- **Giỏ hàng luôn đi theo khách** — đăng nhập bằng "ghi nhớ", đăng ký hay đặt lại mật khẩu đều giữ giỏ đã lưu
+- **Cho lập trình viên:** `$orderResult`, `$order->amountLines()` cho giao diện; khoá `gp247-config.front.maintenance_open_routes` để giữ trang mở khi bảo trì
+
+**🛡️ Thư viện bên thứ ba:** thay trình soạn thảo TinyMCE — [xem chi tiết](#thư-viện-bên-thứ-ba). **Nên cập nhật ngay.**
+
+**🔧 Cải thiện:** vượt tồn kho được báo ngay ở giỏ; lọc giá chỉ nhập "từ" có tác dụng, tìm mã như `AB-2-1` ra đúng sản phẩm; link trả tiền vẫn mở khi bảo trì
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update` rồi `php artisan gp247:update`
+- *(Dùng plugin, giao diện tương ứng)* cập nhật GP247EC 1.0.11, GP247MKP 1.1.13, GoogleCaptcha 2.1.6, MultiVendor 1.2.1
+- *(Giao diện tự viết có trang lịch sử đơn)* thêm dòng phân trang, nếu không khách chỉ thấy 20 đơn mới nhất ([tài liệu](../extension/create-template_vi.md))
+- *(nginx tự cấu hình)* thêm `fastcgi_buffer_size 16k;` và `fastcgi_buffers 16 16k;` như file mẫu `docker/nginx/default.conf`
+- Dán hoặc kéo ảnh vào bài viết không còn được nhận: dùng nút chèn ảnh
+
+<sub>Gồm core 3.26.0 · front 3.18.0 · shop 3.19.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.17.0)</sub>
 
 ### S-Cart 3.16.0 — 2026-12-28
 **Đổi mật khẩu là đăng xuất mọi thiết bị khác; captcha chặn đơn rác lúc đặt hàng.** Nên cập nhật ngay.
@@ -138,24 +162,10 @@ hàng còn bán và báo lỗi ngay tại ô; trang Báo cáo tính đúng theo 
 
 <sub>Gồm core 3.23.2 · front 3.16.2 · shop 3.17.5 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.2)</sub>
 
-### S-Cart 3.15.1 — 2026-12-23
-Bản sửa lỗi cho robots.txt, chế độ bảo trì và ô chọn có tìm kiếm trong trang quản trị.
-
-**🔧 Cải thiện:** nội dung robots.txt soạn trong trang quản trị nay tới được Google, Bing; cửa hàng đang bảo trì trả mã 503 "quay lại sau"
-nên công cụ tìm kiếm không lưu trang bảo trì; ô chọn có tìm kiếm luôn hiện giá trị đã lưu, thêm mục mới vẫn giữ các mục cũ
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update` (gỡ tệp `public/robots.txt` mặc định; tệp bạn tự viết được giữ)
-- Mở `/robots.txt` kiểm tra đúng nội dung ở màn **Meta & JSON-LD**; quy tắc bạn từng soạn ở đó nay mới có hiệu lực
-- *(Site chạy nginx, gồm Docker cài trước bản này)* nếu `/robots.txt` báo 404 thì sửa một dòng cấu hình nginx
-  ([tài liệu](../seo/seo-settings_vi.md))
-- *(Dùng công cụ theo dõi uptime)* cửa hàng đang bảo trì nay trả mã 503 nên công cụ sẽ báo site ngừng; tạm dừng theo dõi trong lúc bảo trì
-
-<sub>Gồm core 3.23.1 · front 3.16.2 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.1)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.15.1](https://github.com/gp247-official/s-cart/releases/tag/3.15.1) | 2026-12-23 | robots.txt sửa trong admin có tác dụng; trang bảo trì báo đúng cho công cụ tìm kiếm |
 | [S-Cart 3.15.0](https://github.com/gp247-official/s-cart/releases/tag/3.15.0) | 2026-12-22 | Đặt lại khoá sao lưu khi mất mật khẩu; phân quyền quản trị chặt hơn |
 | [S-Cart 3.14.0](https://github.com/gp247-official/s-cart/releases/tag/3.14.0) | 2026-12-02 | Tìm sản phẩm qua chỉ mục; cửa hàng lớn mở trang danh sách nhanh hơn hẳn |
 | [S-Cart 3.13.0](https://github.com/gp247-official/s-cart/releases/tag/3.13.0) | 2026-11-29 | Sao lưu dễ theo dõi hơn; báo lỗi của site gửi thẳng tới Slack, Google Chat |
@@ -213,6 +223,7 @@ cập nhật cả bộ.
 | **symfony/routing** — URL tạo ra có thể trỏ sang host khác (CVE-2026-133746, CVE-2026-133754) | Chưa công bố | symfony/routing 7.4.24 · 8.1.12 |
 | **symfony/http-kernel** — URL của `asset()` có thể đi theo header chuyển tiếp không tin cậy (CVE-2026-133743) | Chưa công bố | symfony/http-kernel 7.4.24 · 8.1.12 |
 | **symfony/mailer** — mail có thể gửi không mã hoá khi bị chặn giữa đường (CVE-2026-133751, CVE-2026-133755) | Chưa công bố | symfony/mailer 7.4.24 · 8.1.12 |
+| **TinyMCE** (trình soạn thảo) — XSS (CVE-2026-47759, CVE-2026-47760) | Cao | core 3.26.0 (thay bằng HugeRTE 1.0.15) |
 | **Livewire** — vượt kiểm tra quyền (GHSA-mhf7-xp6r-6qrc) | Trung bình | livewire/livewire 4.4.8 (core 3.10.2 yêu cầu bản này) |
 | **symfony/mime** — chèn header email (CVE-2026-45070) | Trung bình | symfony/mime 7.4.22 |
 

@@ -337,6 +337,8 @@ class AdminLivewire extends ConfigForm
 ### 手順 5 — 振込案内ページ
 
 `Controllers/FrontController.php` — `processOrder()` は、ストアが **注文を作成した直後** に呼ぶ関数です。
+gp247/shop 3.19 以降は、未払いの注文でお客様が **今すぐ支払う** を押すと、**同じ注文** に対してもう一度呼ばれます。有効な支払いセッションを再利用し、
+別に支払えてしまう 2 つ目のセッションは開かないでください。ゲートウェイに接続できないときは通常どおり `cancelOrder()` を呼びます。再支払いの場合、注文は保持されます。
 
 ```php
 <?php
@@ -1049,4 +1051,4 @@ class MyGatewayWebhookTest extends TestCase
 
 ---
 
-<sub>📅 **最終更新:** 2026-11-25 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2026-12-28 · ✍️ **作成者 (Author):** GP247</sub>

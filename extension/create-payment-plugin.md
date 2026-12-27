@@ -336,7 +336,9 @@ class AdminLivewire extends ConfigForm
 
 ### Step 5 — Transfer instructions page
 
-`Controllers/FrontController.php` — `processOrder()` is the function the shop calls **right after creating the order**:
+`Controllers/FrontController.php` — `processOrder()` is the function the shop calls **right after creating the order**.
+From gp247/shop 3.19, a shopper who presses **Pay now** on an unpaid order makes the shop call it again for **the same order**: reuse the payment
+session that is still open, never open a second one that could also be paid. When the gateway cannot be reached, call `cancelOrder()` as usual; when paying again, the shop keeps the order.
 
 ```php
 <?php
@@ -1056,4 +1058,4 @@ save keeps the old secret.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-25 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-28 · ✍️ **Author:** GP247</sub>

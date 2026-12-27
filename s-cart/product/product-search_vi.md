@@ -56,7 +56,7 @@ Cùng một chỉ mục phục vụ mọi nơi tìm sản phẩm:
 - **Tiếng Nhật, Trung, Hàn không cần dấu cách**: `電気ケトル` ra "ステンレス電気ケトル"; gõ **một chữ** (`茶`) ra mọi sản phẩm chứa chữ đó (`緑茶`, `紅茶`).
 - **Katakana nửa độ rộng và hiragana**: `ｹﾄﾙ` (hay gặp khi nhập dữ liệu từ máy bán hàng, bảng tính cũ) và `けとる` đều ra "ケトル", và ngược lại.
   Tìm theo cách đọc của chữ Hán thì không: `でんき` không ra "電気".
-- **Mã SKU** khớp từ đầu mã: `ZZ-KET` hoặc `zzket` đều ra `ZZ-KET-001`.
+- **Mã SKU** khớp từ đầu mã: `ZZ-KET` hoặc `zzket` đều ra `ZZ-KET-001`. Mã có đoạn một ký tự như `ZZ-2-1` ra đúng mã đó *(từ gp247/shop 3.19)*.
 - **Thứ tự**: khi khách chưa chọn cách sắp xếp, sản phẩm khớp ở tên đứng trước, rồi SKU, từ khoá, thương hiệu, danh mục, mô tả. Các sản
   phẩm khớp ngang nhau theo **thứ tự sắp xếp bạn đặt** trong trang quản trị, rồi sản phẩm mới hơn trước. Khách chọn sắp xếp (giá, mới
   nhất…) thì theo lựa chọn đó.
@@ -185,4 +185,4 @@ một máy chủ chạy được dịch vụ đó (VPS hoặc dịch vụ Meilis
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-02 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-28 · ✍️ **Tác giả (Author):** GP247</sub>

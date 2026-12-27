@@ -336,7 +336,9 @@ class AdminLivewire extends ConfigForm
 
 ### Bước 5 — Trang hướng dẫn chuyển khoản
 
-`Controllers/FrontController.php` — `processOrder()` là hàm cửa hàng gọi **ngay sau khi tạo đơn**:
+`Controllers/FrontController.php` — `processOrder()` là hàm cửa hàng gọi **ngay sau khi tạo đơn**.
+Từ gp247/shop 3.19, khách bấm **Thanh toán ngay** ở đơn chưa trả tiền thì hàm này được gọi lại cho **cùng đơn đó**: hãy dùng lại phiên thanh toán
+còn hạn, không mở phiên thứ hai cũng trả được tiền. Không nối được cổng thì vẫn gọi `cancelOrder()` như thường; ở lượt trả tiếp, cửa hàng giữ lại đơn.
 
 ```php
 <?php
@@ -1049,4 +1051,4 @@ hàng của **đơn** (`$order->store_id`).
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-25 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-28 · ✍️ **Tác giả (Author):** GP247</sub>

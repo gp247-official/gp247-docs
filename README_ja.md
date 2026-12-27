@@ -61,14 +61,14 @@ GP247 を初めてお使いの方は、[GP247について](./about/gp247_ja.md)�
 | ドキュメント | 概要 | 最終更新 |
 | --- | --- | --- |
 | [プラグインの作り方](./extension/create-plugin_ja.md) | 出発点：プラグインの種類に合ったガイドの選び方、コード付きの 6 ステップ（データベースに保存する設定、設定画面、インストール、公開） | 2026-11-25 |
-| [決済プラグインを作る](./extension/create-payment-plugin_ja.md) | コード付きの手順：すぐに動く銀行振込プラグイン＋オンライン決済ゲートウェイ接続の枠組み（入金を一度だけ記録、Webhook） | 2026-11-25 |
+| [決済プラグインを作る](./extension/create-payment-plugin_ja.md) | コード付きの手順：すぐに動く銀行振込プラグイン＋オンライン決済ゲートウェイ接続の枠組み（入金を一度だけ記録、Webhook） | 2026-12-28 |
 | [配送プラグインを作る](./extension/create-shipping-plugin_ja.md) | コード付きの手順：すぐに動く重量別送料プラグイン＋API を持つ配送会社接続の枠組み（送り状、Webhook、代金引換） | 2026-11-25 |
 | [住所プラグインを作る](./extension/create-address-plugin_ja.md) | コード付きの手順：すぐに動く 2 階層の一覧プラグイン + 郵便番号検索、エラーを返すとき、同梱データ、テンプレートの住所ブロック | 2026-11-24 |
 | [商品検索ドライバーを作る](./extension/create-search-driver_ja.md) | `ProductSearchDriver` で外部検索エンジン（Meilisearch、Typesense など）を接続：登録、ドライバーの雛形、同期、コアのフォールバックと再フィルタ（shop 3.17.0 から） | 2026-12-02 |
 | [更新に強いプラグイン](./extension/create-plugin-update-safety_ja.md) | 更新の仕組み、7 つのルール、`update()` フック、独自のデータテーブル | 2026-11-17 |
 | [個人データの宣言](./extension/declare-personal-data_ja.md) | 顧客データを持つプラグインのテーブル: コードまたは `gp247.json` で宣言、削除 / 匿名化のルール、保存期間の項目 | 2026-11-25 |
 | [高度なプラグイン](./extension/create-plugin-advanced_ja.md) | ストアごとの設定、秘密キー、ストアフロントのページ／ブロック／差し込みポイント、割引コード、メニュー | 2026-11-17 |
-| [テンプレート（デザイン）の作り方](./extension/create-template_ja.md) | 新しいストアフロントテンプレートの作成、gp247/shop のビューフォールバックの仕組み | 2026-11-20 |
+| [テンプレート（デザイン）の作り方](./extension/create-template_ja.md) | 新しいストアフロントテンプレートの作成、gp247/shop のビューフォールバックの仕組み | 2026-12-28 |
 | [プラグインとテンプレートのインストール](./extension/install-extension_ja.md) | 4 つのインストール方法：オンライン（ライブラリ）、インポート（.zip）、手動、CLI（`gp247:ext-*`） | 2026-11-22 |
 | [プラグインとテンプレートの更新](./extension/update-extension_ja.md) | ライブラリからの更新（管理画面、コマンドライン）、新しいバージョンの上書きコピー（git pull、FTP、`.zip`）、`public/` のファイル不足・古いファイルの対処、エラー時の復元 | 2026-11-19 |
 | [プラグイン v1 から v2 への移行](./extension/convert-plugin-v1-to-v2_ja.md) | プラグインを Core 1.x から Core 2.0 へアップグレード | 2026-11-22 |
@@ -97,7 +97,7 @@ GP247 を初めてお使いの方は、[GP247について](./about/gp247_ja.md)�
 | --- | --- | --- |
 | [注文のライフサイクル](./s-cart/order-processing/order-lifecycle_ja.md) | 注文の各段階 — 注文、編集、入金、返金、キャンセル、再開、削除 — と各段階での在庫／金額／履歴、フロー図 | 2026-12-27 |
 | [支払リクエスト（Payment Request）](./s-cart/order-processing/payment-request_ja.md) | カート外での入金／出金：オンライン支払リンク、手動記録、返金；4 つのお金の流れ、注文／InOut／MultiVendor の用途、出金の権限、フロー図 | 2026-12-27 |
-| [S-Cart の決済](./s-cart/payment/payment_ja.md) | 設定と運用：決済ゲートウェイの導入（テスト → 本番、Webhook）、注文の支払台帳、代金引換、支払時にお客様に表示する案内；開発者は[決済プラグインを作る](./extension/create-payment-plugin_ja.md)を参照 | 2026-11-22 |
+| [S-Cart の決済](./s-cart/payment/payment_ja.md) | 設定と運用：決済ゲートウェイの導入（テスト → 本番、Webhook）、注文の支払台帳、代金引換、支払時にお客様に表示する案内；開発者は[決済プラグインを作る](./extension/create-payment-plugin_ja.md)を参照 | 2026-12-28 |
 | [S-Cart の配送](./s-cart/shipping/shipping_ja.md) | 設定と運用：配送タブ、集荷倉庫、送り状、追跡、代金引換（shop 3.1.4 から）；開発者は[配送プラグインを作る](./extension/create-shipping-plugin_ja.md)を参照 | 2026-11-22 |
 | [お客様の住所](./s-cart/customer-address/customer-address_ja.md) | 選択式の一覧（省 → 坊・社）と郵便番号検索：無料の AddressVN・AddressJP プラグイン、設定、住所リスト画面。開発者は [住所プラグインを作る](./extension/create-address-plugin_ja.md) を参照 | 2026-11-24 |
 | [通貨（Currency）](./s-cart/tax-and-currency/currency_ja.md) | 明示的な基準通貨、価値を保ったままの基準通貨の変更、金額入力欄の注記（shop 2.1 から） | 2026-12-27 |
@@ -108,7 +108,7 @@ GP247 を初めてお使いの方は、[GP247について](./about/gp247_ja.md)�
 | [商品属性（Color/Size）](./s-cart/product/product-attribute_ja.md) | 属性グループと値＋追加料金；管理画面での設定；価格／カート／注文の流れ；価格の安全性 | 2026-11-22 |
 | [商品タグ（Product Tag）](./s-cart/product/product-tag_ja.md) | 商品へのタグの作成と割り当て；配送タイプとの違い；無効化と削除の違い（shop 2.1.6 から） | 2026-11-22 |
 | [商品とページの複製](./s-cart/product/product-duplicate_ja.md) | ボタン 1 つで商品 / コンテンツページの複製（非公開）を作成；コピーされるもの・されないもの（在庫、バーコード、レビュー）；販売開始前の確認（shop 3.13.0、front 3.12.0 から） | 2026-11-20 |
-| [商品検索](./s-cart/product/product-search_ja.md) | 検索インデックス：単語の先頭一致、アクセント記号なしの入力、スペースなしの日本語、商品名一致を優先；アップデート後にインデックスを一度作成（shop 3.17.0 から） | 2026-12-02 |
+| [商品検索](./s-cart/product/product-search_ja.md) | 検索インデックス：単語の先頭一致、アクセント記号なしの入力、スペースなしの日本語、商品名一致を優先；アップデート後にインデックスを一度作成（shop 3.17.0 から） | 2026-12-28 |
 | [顧客の個人データ](./s-cart/personal-data/personal-data_ja.md) | 顧客によるデータのダウンロード / 削除、アカウントのないお客様の請求、請求画面、データ保存期間（cron 不要）、プライバシーポリシー用のデータ一覧 | 2026-11-25 |
 
 ### 複数店舗とマーケットプレイス

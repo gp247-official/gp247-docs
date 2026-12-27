@@ -260,6 +260,20 @@ exact sub-path the shop expects. List of shop pages you can override (placed in 
 | `screen/shop_search.blade.php` | Search |
 | `screen/shop_order_success.blade.php` | Order success |
 
+**The order success page** *(from gp247/shop 3.19)* also shows orders that are not paid. `$orderResult->state` is `paid`, `offline`,
+`confirming`, `unpaid` or `canceled`; when `$orderResult->canPay` is true, show the button to pay:
+
+```blade
+@if ($orderResult?->canPay ?? false)
+    <form method="POST" action="{{ gp247_route_front('order.pay') }}">@csrf
+        <button type="submit">{{ gp247_language_quickly('checkout.pay_now', 'Pay now') }}</button>
+    </form>
+@endif
+```
+
+**The customer's order pages** *(from gp247/shop 3.19)*: `account/shop_order_list` receives 20 orders per page, so add `{{ $orders->links() }}`
+under the table. `account/shop_order_detail` prints the amounts from `$order->amountLines()` (`code`, `title`, `text`), already in the currency of the order.
+
 Besides `screen/`, the shop package has other view folders you can override the same way (`account/`,
 `auth/`, `blocks/`, `common/`, `livewire/`) — place them in the template at the same sub-path as in the
 shop package.
@@ -456,4 +470,4 @@ most common issue, caused by Laravel still holding the old cache.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-20 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-28 · ✍️ **Author:** GP247</sub>

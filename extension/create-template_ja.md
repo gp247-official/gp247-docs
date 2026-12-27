@@ -250,6 +250,20 @@ Livewire コンポーネントで作り、そのビューは `livewire/` に置�
 | `screen/shop_search.blade.php` | 検索 |
 | `screen/shop_order_success.blade.php` | 注文完了 |
 
+**注文完了ページ** *（gp247/shop 3.19 以降）* には未払いの注文も表示されます。`$orderResult->state` は `paid`、`offline`、`confirming`、
+`unpaid`、`canceled` のいずれかです。`$orderResult->canPay` が true のときは支払いボタンを表示します。
+
+```blade
+@if ($orderResult?->canPay ?? false)
+    <form method="POST" action="{{ gp247_route_front('order.pay') }}">@csrf
+        <button type="submit">{{ gp247_language_quickly('checkout.pay_now', 'Pay now') }}</button>
+    </form>
+@endif
+```
+
+**お客様の注文ページ** *（gp247/shop 3.19 以降）*：`account/shop_order_list` は 1 ページに 20 件を受け取るため、表の下に `{{ $orders->links() }}` を追加します。
+`account/shop_order_detail` では `$order->amountLines()`（`code`、`title`、`text`）から金額を表示します。通貨は注文時のものになっています。
+
 `screen/` のほかにも、ショップパッケージには同じように上書きできるビューのフォルダーがあります（`account/`、`auth/`、
 `blocks/`、`common/`、`livewire/`）。ショップパッケージと同じサブパスで、テンプレートの中に置いてください。
 
@@ -443,4 +457,4 @@ CSS ファイルを再コンパイル（`npx tailwindcss ...`）すると反映�
 
 ---
 
-<sub>📅 **最終更新:** 2026-11-20 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2026-12-28 · ✍️ **作成者 (Author):** GP247</sub>

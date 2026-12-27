@@ -4,16 +4,16 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.16.0** (2026-12-28).
+and how to update. Latest release: **S-Cart 3.17.0** (2026-12-28).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.25.0** | 3.25.0 |
-| gp247/front | **3.17.0** | 3.17.0 |
-| gp247/shop | **3.18.0** | 3.18.0 |
+| gp247/core | **3.26.0** | 3.26.0 |
+| gp247/front | **3.18.0** | 3.18.0 |
+| gp247/shop | **3.19.0** | 3.19.0 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Below** the "Recommended minimum" column → [update](#how-to-update) when you can.
@@ -21,7 +21,7 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
 - **Third-party libraries** → also run `composer audit`; see [Third-party libraries](#third-party-libraries).
 
 > ⚠️ **Note:** always update **all the packages together** with the command in [How to update](#how-to-update) — Composer picks
-> versions that fit each other (e.g. `gp247/shop` 3.18.0 needs `gp247/core` ≥ 3.25). Which lines are still supported: see
+> versions that fit each other (e.g. `gp247/shop` 3.19.0 needs `gp247/front` ≥ 3.18). Which lines are still supported: see
 > [Support lifecycle](#support-lifecycle).
 
 ## Support lifecycle
@@ -37,11 +37,11 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
   `composer require … -W` and `php artisan gp247:update` — see [Upgrading to the 3.x line](../install-upgrade/upgrade.md).
 
 ## Highlights
+- **A "Pay now" button for unpaid orders** — shoppers pay the same order, without ordering again *(S-Cart 3.17)*
+- **A new text editor** — still receives security fixes, same buttons *(S-Cart 3.17)*
+- **Customers see every amount of an order** — in the currency of the order *(S-Cart 3.17)*
 - **A changed password signs every other device out** — take an account back at once when you suspect a leak *(S-Cart 3.16)*
 - **Captcha when the order is placed** — bots cannot create junk orders *(S-Cart 3.16)*
-- **Admin home page by permission** — staff see only their own part of the work *(S-Cart 3.16)*
-- **Reset the backup keys** — keep backing up after losing both the password and the recovery key *(S-Cart 3.15)*
-- **Tighter permissions** — only an Administrator changes roles, permissions and admin accounts *(S-Cart 3.15)*
 
 ## How to update
 **Step 1 —** Back up the database and the site folder.
@@ -64,6 +64,30 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.17.0 — 2026-12-28
+**Shoppers can pay an order they left unpaid; a new text editor that still receives security fixes.** Update as soon as you can.
+
+**✨ New**
+- **A "Pay now" button for unpaid orders** — a shopper who left the payment page halfway pays that very order, without ordering again
+- **A new text editor** — replaces the old one, which no longer received fixes, with the same buttons; pictures also show in emails and apps
+- **Customers see every amount of an order** — subtotal, tax, delivery, discount and total in the currency of the order; the order list has pages
+- **Checkout keeps what was entered** — a reload stays on the same step with the address and the choices
+- **The cart follows the customer** — signing in by "remember me", sign-up or a password reset keeps the saved cart
+- **For developers:** `$orderResult` and `$order->amountLines()` for templates; the key `gp247-config.front.maintenance_open_routes` keeps a page open during maintenance
+
+**🛡️ Third-party libraries:** the TinyMCE editor was replaced — [details](#third-party-libraries). **Update as soon as you can.**
+
+**🔧 Improvements:** more than the stock is reported right in the cart; a price filter with only "from" works, and a code such as `AB-2-1` finds the right product; payment links stay open during maintenance
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update`
+- *(If you use them)* update to GP247EC 1.0.11, GP247MKP 1.1.13, GoogleCaptcha 2.1.6, MultiVendor 1.2.1
+- *(Own template with an order history page)* add the pagination line, or customers only see their 20 newest orders ([docs](../extension/create-template.md))
+- *(Own nginx configuration)* add `fastcgi_buffer_size 16k;` and `fastcgi_buffers 16 16k;` as in the sample file `docker/nginx/default.conf`
+- Pictures can no longer be pasted or dropped into a text: use the image button
+
+<sub>Includes core 3.26.0 · front 3.18.0 · shop 3.19.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.17.0)</sub>
 
 ### S-Cart 3.16.0 — 2026-12-28
 **A changed password signs every other device out; a captcha stops junk orders at checkout.** Update as soon as you can.
@@ -142,26 +166,10 @@ separator of the base currency can be edited
 
 <sub>Includes core 3.23.2 · front 3.16.2 · shop 3.17.5 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.2)</sub>
 
-### S-Cart 3.15.1 — 2026-12-23
-Improvements for robots.txt, maintenance mode and the searchable select boxes in the admin.
-
-**🔧 Improvements:** the robots.txt you write in the admin now reaches Google and Bing; a store in maintenance answers "503, come back
-later", so search engines do not index the maintenance page; searchable select boxes always show the saved choice, and adding an item
-keeps the ones already there
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update` (removes the default `public/robots.txt`; a file you wrote yourself is kept)
-- Open `/robots.txt` on your site and check that it shows the content from **Meta & JSON-LD**; if you had written rules there before,
-  they now take effect
-- *(nginx, including Docker setups installed before this release)* if `/robots.txt` answers 404, change one line of the nginx
-  configuration ([docs](../seo/seo-settings.md))
-- *(Uptime monitoring)* a store in maintenance now answers 503, so your monitor reports it as down; pause the monitor during maintenance
-
-<sub>Includes core 3.23.1 · front 3.16.2 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.1)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.15.1](https://github.com/gp247-official/s-cart/releases/tag/3.15.1) | 2026-12-23 | robots.txt edited in the admin takes effect; maintenance pages tell search engines correctly |
 | [S-Cart 3.15.0](https://github.com/gp247-official/s-cart/releases/tag/3.15.0) | 2026-12-22 | Reset the backup keys when the password is lost; tighter admin permissions |
 | [S-Cart 3.14.0](https://github.com/gp247-official/s-cart/releases/tag/3.14.0) | 2026-12-02 | Product search through an index; large stores open product lists much faster |
 | [S-Cart 3.13.0](https://github.com/gp247-official/s-cart/releases/tag/3.13.0) | 2026-11-29 | Easier-to-follow backups; site error reports straight to Slack and Google Chat |
@@ -219,6 +227,7 @@ the whole set anyway.
 | **symfony/routing** — generated URLs could point to another host (CVE-2026-133746, CVE-2026-133754) | Not published | symfony/routing 7.4.24 · 8.1.12 |
 | **symfony/http-kernel** — `asset()` URLs could follow untrusted forwarded headers (CVE-2026-133743) | Not published | symfony/http-kernel 7.4.24 · 8.1.12 |
 | **symfony/mailer** — mail could be sent unencrypted under a man-in-the-middle (CVE-2026-133751, CVE-2026-133755) | Not published | symfony/mailer 7.4.24 · 8.1.12 |
+| **TinyMCE** (text editor) — XSS (CVE-2026-47759, CVE-2026-47760) | High | core 3.26.0 (replaced by HugeRTE 1.0.15) |
 | **Livewire** — authorization bypass (GHSA-mhf7-xp6r-6qrc) | Medium | livewire/livewire 4.4.8 (required by core 3.10.2) |
 | **symfony/mime** — email header injection (CVE-2026-45070) | Medium | symfony/mime 7.4.22 |
 

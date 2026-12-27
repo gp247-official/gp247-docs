@@ -254,6 +254,20 @@ theo phong cách của bạn...). Lúc đó bạn tạo view shop **ngay trong t
 | `screen/shop_search.blade.php` | Tìm kiếm |
 | `screen/shop_order_success.blade.php` | Đặt hàng thành công |
 
+**Trang đặt hàng thành công** *(từ gp247/shop 3.19)* cũng hiện đơn chưa trả tiền. `$orderResult->state` là `paid`, `offline`, `confirming`,
+`unpaid` hoặc `canceled`; khi `$orderResult->canPay` đúng thì hiện nút trả tiếp:
+
+```blade
+@if ($orderResult?->canPay ?? false)
+    <form method="POST" action="{{ gp247_route_front('order.pay') }}">@csrf
+        <button type="submit">{{ gp247_language_quickly('checkout.pay_now', 'Pay now') }}</button>
+    </form>
+@endif
+```
+
+**Trang đơn của khách** *(từ gp247/shop 3.19)*: `account/shop_order_list` nhận 20 đơn mỗi trang, thêm `{{ $orders->links() }}` dưới bảng.
+`account/shop_order_detail` in các dòng tiền từ `$order->amountLines()` (`code`, `title`, `text`), đã đúng đồng tiền của đơn.
+
 Ngoài `screen/`, gói shop còn có các thư mục view khác có thể override tương tự (`account/`, `auth/`,
 `blocks/`, `common/`, `livewire/`) — đặt trong template theo đúng đường dẫn con giống trong gói shop.
 
@@ -450,4 +464,4 @@ nhất do Laravel còn giữ cache cũ.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-20 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-28 · ✍️ **Tác giả (Author):** GP247</sub>
