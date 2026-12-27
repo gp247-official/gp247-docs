@@ -75,7 +75,7 @@ sequenceDiagram
 | `POST` | `api/v2/front/logout` | 必要（Bearer） | 現在のセッションをサインアウト（リフレッシュトークンを含む） |
 | `GET` | `api/v2/front/info` | 必要（Bearer） | 顧客アカウントの情報 |
 | `GET` | `api/v2/front/member/profile` | 必要（Bearer） | プロフィール全体：メール確認の状態、既定の住所 |
-| `PUT` | `api/v2/front/member/profile` | 必要（Bearer） | プロフィールを編集 |
+| `PUT` | `api/v2/front/member/profile` | 必要（Bearer） | プロフィールを編集（gp247/shop 3.18 以降、`email` と `group` は変更できません） |
 | `PUT` | `api/v2/front/member/password` | 必要（Bearer） | パスワードを変更（ほかの端末はすべてサインアウト） |
 | `POST` | `api/v2/front/member/email/verify` | 必要（Bearer） | 確認メールを再送 |
 | `GET` | `api/v2/front/member/address/list` | 必要（Bearer） | 住所録 |
@@ -401,4 +401,4 @@ v2 の商品（`product/list`、`product/detail/{id}`）には、アプリがバ
 
 ---
 
-<sub>📅 **最終更新:** 2026-11-20 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2026-12-28 · ✍️ **作成者 (Author):** GP247</sub>

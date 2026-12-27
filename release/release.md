@@ -4,16 +4,16 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.15.4** (2026-12-27).
+and how to update. Latest release: **S-Cart 3.16.0** (2026-12-28).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.23.2** | 3.23.3 |
-| gp247/front | **3.16.1** | 3.16.2 |
-| gp247/shop | **3.17.5** | 3.17.7 |
+| gp247/core | **3.25.0** | 3.25.0 |
+| gp247/front | **3.17.0** | 3.17.0 |
+| gp247/shop | **3.18.0** | 3.18.0 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Below** the "Recommended minimum" column → [update](#how-to-update) when you can.
@@ -21,7 +21,7 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
 - **Third-party libraries** → also run `composer audit`; see [Third-party libraries](#third-party-libraries).
 
 > ⚠️ **Note:** always update **all the packages together** with the command in [How to update](#how-to-update) — Composer picks
-> versions that fit each other (e.g. `gp247/shop` 3.17.7 needs `gp247/core` ≥ 3.22). Which lines are still supported: see
+> versions that fit each other (e.g. `gp247/shop` 3.18.0 needs `gp247/core` ≥ 3.25). Which lines are still supported: see
 > [Support lifecycle](#support-lifecycle).
 
 ## Support lifecycle
@@ -37,11 +37,11 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
   `composer require … -W` and `php artisan gp247:update` — see [Upgrading to the 3.x line](../install-upgrade/upgrade.md).
 
 ## Highlights
+- **A changed password signs every other device out** — take an account back at once when you suspect a leak *(S-Cart 3.16)*
+- **Captcha when the order is placed** — bots cannot create junk orders *(S-Cart 3.16)*
+- **Admin home page by permission** — staff see only their own part of the work *(S-Cart 3.16)*
 - **Reset the backup keys** — keep backing up after losing both the password and the recovery key *(S-Cart 3.15)*
 - **Tighter permissions** — only an Administrator changes roles, permissions and admin accounts *(S-Cart 3.15)*
-- **Product search through an index** — typing without accents still finds products, name matches come first *(S-Cart 3.14)*
-- **Faster product lists on large stores** — no longer slow down as the catalog grows *(S-Cart 3.14)*
-- **Performance & cache screen** — clear and rebuild caches right in the admin *(S-Cart 3.14)*
 
 ## How to update
 **Step 1 —** Back up the database and the site folder.
@@ -64,6 +64,33 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.16.0 — 2026-12-28
+**A changed password signs every other device out; a captcha stops junk orders at checkout.** Update as soon as you can.
+
+**✨ New**
+- **A changed password signs every other device out** — customers and administrators take their account back at once when they suspect a leak; older
+  password-reset links stop working too ([docs](../security/security-accounts-and-access.md))
+- **Captcha when the order is placed** — with the captcha on for the checkout, bots cannot create junk orders
+- **Safer content from your staff** — staff format pages, products and banners as before; only an Administrator can add embed code
+- **Uploaded photos carry no location** — GPS and device details are removed from phone photos, with no loss of quality
+- **Admin home page by permission** — staff see orders, customers and revenue only when they may open the matching screen
+- **For developers:** `StaffHtml`, `RichHtmlCleaner`, `ImageMetadata` and the key `gp247-config.admin.home_block_screens` are available to plugins
+
+**🔧 Improvements:** account forms limit repeated requests and never tell who has an account; the operation log records switches saved at once, and only
+Administrators delete it or see what was typed; with email verification on, customers can still sign out and the link in the mail always works
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update`
+- *(Mail by SMTP with TLS)* send a test mail: a mail server without TLS now reports an error instead of sending unencrypted
+  ([docs](../system/mail-system.md))
+- *(Multi-store site)* a store that uses a mail server inside the internal network switches to the site mail
+- HTML layout blocks and new embed code (maps, scripts) now have to be saved by an Administrator
+- *(Own app on the REST API)* customers no longer change their email or group through the profile API
+- *(If you use them)* update to ProductRating 1.2.3, GoogleCaptcha 2.1.5, GP247EC 1.0.10, GP247MKP 1.1.12
+- *(Marketplace)* update to MultiVendor 1.2.0, then run `php artisan gp247:vendor-clean-content` to see which older vendor content needs cleaning
+
+<sub>Includes core 3.25.0 · front 3.17.0 · shop 3.18.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.16.0)</sub>
 
 ### S-Cart 3.15.4 — 2026-12-27
 Bug fixes for payments, shipping and the cart: money collected, delivery fees and email totals always match the order.
@@ -132,34 +159,10 @@ keeps the ones already there
 
 <sub>Includes core 3.23.1 · front 3.16.2 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.1)</sub>
 
-### S-Cart 3.15.0 — 2026-12-22
-**Reset the backup keys when the password is lost; tighter admin permissions.**
-
-**✨ New**
-- **Reset the backup keys** — with both the password and the recovery key lost, set backups up again and carry on; no backup is
-  deleted, earlier ones are labelled "Old key" ([docs](../backup/backup-and-restore.md))
-- **Tighter permissions** — only an Administrator adds, edits or deletes roles, permissions and admin accounts; staff given these
-  screens can view them ([docs](../system/permission-and-role.md))
-- **Locking an account works at once** — a locked admin account is signed out on its next action, and the login page says why
-- **Layout screen easier to review** — the block list shows each block's template and flags blocks that no longer appear
-- **Banner type and link group codes per store** *(multi-store sites)* — every store can use the standard codes `menu` and `banner`
-- **For developers:** `gp247:backup-key-reset` command; `gp247:backup-list` shows which backups use the current keys
-
-**🔧 Improvements:** discounts and order totals are never negative; a double click when changing the base currency no longer
-multiplies prices twice; when the database is down, visitors see a clean "temporarily unavailable" page
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update`
-- Staff who are not Administrators can now only view the Roles, Permissions and Users screens; give the Administrator role to anyone
-  who manages accounts
-- An admin username cannot change after the account is created
-- Newly entered banner and page images must be inside the store's upload folder
-
-<sub>Includes core 3.23.0 · front 3.16.1 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.0)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.15.0](https://github.com/gp247-official/s-cart/releases/tag/3.15.0) | 2026-12-22 | Reset the backup keys when the password is lost; tighter admin permissions |
 | [S-Cart 3.14.0](https://github.com/gp247-official/s-cart/releases/tag/3.14.0) | 2026-12-02 | Product search through an index; large stores open product lists much faster |
 | [S-Cart 3.13.0](https://github.com/gp247-official/s-cart/releases/tag/3.13.0) | 2026-11-29 | Easier-to-follow backups; site error reports straight to Slack and Google Chat |
 | [S-Cart 3.12.0](https://github.com/gp247-official/s-cart/releases/tag/3.12.0) | 2026-11-26 | Customers download and delete their own data; addresses picked from a list |
@@ -229,4 +232,4 @@ exposed before a fix is released.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-27 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-28 · ✍️ **Author:** GP247</sub>

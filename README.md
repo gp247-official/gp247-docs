@@ -76,14 +76,14 @@ New to GP247? Read [About GP247](./about/gp247.md).
 ### Releases
 | Document | Summary | Last updated |
 | --- | --- | --- |
-| [S-Cart releases and security](./release/release.md) | Recommended versions (minimum per package); highlights; how to update; S-Cart releases (each bundling core/front/shop/mcp): what is new, bug fixes, what to do when updating; security and reporting a vulnerability | 2026-12-27 |
+| [S-Cart releases and security](./release/release.md) | Recommended versions (minimum per package); highlights; how to update; S-Cart releases (each bundling core/front/shop/mcp): what is new, bug fixes, what to do when updating; security and reporting a vulnerability | 2026-12-28 |
 
 ### System
 | Document | Summary | Last updated |
 | --- | --- | --- |
 | [GP247 v3.0 release notes — order money](./system/release-notes-3.0.md) | Upgrading from v2.1/v3.0: payment ledger per order, cash flow counted by receipt date, payment status off-by-one fixed, **discount taken before tax**; note for plugin developers | 2026-11-07 |
 | [Multi-language system](./system/language-system.md) | Using languages / i18n in GP247 | 2026-11-10 |
-| [Mail system](./system/mail-system.md) | Mail sending flow (with diagrams), SMTP config, channel selection | 2026-12-27 |
+| [Mail system](./system/mail-system.md) | Mail sending flow (with diagrams), SMTP config, channel selection | 2026-12-28 |
 | [Sensitive data encryption](./system/data-encryption.md) | At-rest secret encryption (SMTP/OAuth/license); dedicated `GP247_ENCRYPTION_KEY`; **safe key-change steps** with `gp247:encryption-key-rotate`; encrypting custom columns | 2026-11-04 |
 | [Scheduler & Queue](./system/schedule-and-queue.md) | schedule:run vs queue:work; per-environment cron for mail | 2026-11-07 |
 | [Error reports to Slack, Google Chat…](./system/error-reporting.md) | Webhook screen: send site errors to Slack, Google Chat or any `{"text"}` webhook; example URLs, .env fallback, limits | 2026-11-25 |

@@ -76,7 +76,7 @@ cho đúng chủ tài khoản.
 | `POST` | `api/v2/front/logout` | Có (Bearer) | Đăng xuất phiên hiện tại (cả refresh token) |
 | `GET` | `api/v2/front/info` | Có (Bearer) | Thông tin tài khoản khách |
 | `GET` | `api/v2/front/member/profile` | Có (Bearer) | Hồ sơ đầy đủ: trạng thái xác minh email, địa chỉ mặc định |
-| `PUT` | `api/v2/front/member/profile` | Có (Bearer) | Sửa hồ sơ |
+| `PUT` | `api/v2/front/member/profile` | Có (Bearer) | Sửa hồ sơ (`email` và `group` không đổi được từ gp247/shop 3.18) |
 | `PUT` | `api/v2/front/member/password` | Có (Bearer) | Đổi mật khẩu (đăng xuất mọi thiết bị khác) |
 | `POST` | `api/v2/front/member/email/verify` | Có (Bearer) | Gửi lại email xác minh |
 | `GET` | `api/v2/front/member/address/list` | Có (Bearer) | Sổ địa chỉ |
@@ -398,4 +398,4 @@ hủy đơn.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-20 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-28 · ✍️ **Tác giả (Author):** GP247</sub>

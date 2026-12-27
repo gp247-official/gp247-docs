@@ -77,10 +77,12 @@ Chính sách áp cho **mọi chỗ** loại tài khoản đó đặt mật khẩ
 
 GP247 tự chặn đoán mật khẩu bằng cách giới hạn số lần đăng nhập sai.
 
-- **Mặc định**: 5 lần mỗi phút cho mỗi tài khoản + IP (`GP247_LOGIN_THROTTLE=5,1`), 20 lần mỗi phút cho mỗi IP (`GP247_LOGIN_IP_THROTTLE=20,1`). Trang đăng nhập quản trị và đăng nhập qua API dùng chung bộ đếm.
+- **Mặc định**: 5 lần mỗi phút cho mỗi tài khoản + IP (`GP247_LOGIN_THROTTLE=5,1`), 20 lần mỗi phút cho mỗi IP (`GP247_LOGIN_IP_THROTTLE=20,1`). Trang đăng nhập quản trị, đăng nhập của khách và đăng nhập qua API dùng chung cách đếm.
 - **Muốn chặt hơn**: giảm số lần trong `.env`, rồi chạy `php artisan config:clear`.
 - **Quên mật khẩu quản trị** bật sẵn (`GP247_ADMIN_FORGOT_PASSWORD=1`), gửi link qua email của tài khoản. Nếu mọi quản trị viên đều tự khôi phục được qua người khác, đặt `GP247_ADMIN_FORGOT_PASSWORD=0` để bỏ hẳn trang này.
 - **Mất mật khẩu mà Quên mật khẩu không dùng được** (tài khoản còn email lúc cài, site chưa gửi được mail): người có quyền vào máy chủ chạy `php artisan gp247:admin-password <tên-đăng-nhập>` để đặt mật khẩu mới — lệnh theo chính sách mật khẩu và thu hồi mọi phiên API của tài khoản — có từ gp247/core 3.11.0 ([cách dùng](../cli/cli-maintenance_vi.md#đặt-lại-mật-khẩu-quản-trị)).
+- **Quên mật khẩu, đặt lại, đăng ký, đổi mật khẩu** *(từ gp247/core 3.25)*: mỗi form tối đa 5 lần mỗi phút cho mỗi IP, mỗi địa chỉ chỉ nhận một thư đặt lại mỗi phút, và câu trả lời luôn giống nhau dù địa chỉ có tài khoản hay không.
+- **Đổi mật khẩu đăng xuất mọi thiết bị khác** *(từ gp247/core 3.25)*, cho cả quản trị viên và khách: thiết bị đang đổi giữ đăng nhập, thiết bị khác phải đăng nhập lại, liên kết đặt lại đã gửi trước đó hết hiệu lực.
 - **Site chạy sau proxy / CDN**: khai `TRUSTED_PROXIES`, nếu không mọi khách bị coi là cùng một IP. Xem [Cấu hình production](./security-production-config_vi.md).
 
 ## Bật xác thực hai lớp (MFA)
@@ -121,6 +123,7 @@ Làm trong ngày người đó nghỉ, theo thứ tự:
 Màn **Nhật ký truy cập** (menu Bảo mật) ghi lại thao tác của quản trị viên: ai, lúc nào, địa chỉ nào, IP nào, dữ liệu gửi lên.
 
 - **Bật mặc định** (`GP247_ADMIN_LOG=1`). Mật khẩu, secret, token, license được che trước khi ghi; muốn che thêm trường nào, khai trong `GP247_ADMIN_LOG_EXCEPT`.
+- **Chỉ Administrator xoá được nhật ký và xem được dữ liệu đã nhập** *(từ gp247/core 3.25)*; người khác được cấp màn này chỉ thấy tên thao tác và tên trường.
 - **Thao tác qua API quản trị và qua AI agent (MCP)** cũng được ghi.
 - Lần đăng nhập sai được ghi ở màn riêng **Đăng nhập sai** (xem trang **Cơ chế bảo vệ có sẵn**); nhật ký thao tác **không tự xoá bản ghi cũ** — xem định kỳ (mỗi tuần hoặc mỗi tháng) và dọn bớt khi danh sách quá dài.
 - **Dấu hiệu cần chú ý**: thao tác vào giờ lạ, IP lạ, tài khoản lẽ ra đã tắt, thay đổi ở màn **Người dùng** / **Nhóm quyền** / cấu hình thanh toán mà không ai nhận.
@@ -131,6 +134,7 @@ Khách đăng ký trên cửa hàng cũng cần được bảo vệ:
 
 - **Đăng nhập khách có giới hạn số lần sai**, mật khẩu lưu dạng băm.
 - **Chống đăng ký rác**: cài plugin **GoogleCaptcha**, bật captcha cho đăng ký, quên mật khẩu, thanh toán, liên hệ trong cấu hình cửa hàng.
+- **Email và nhóm khách** chỉ quản trị viên đổi được, khách xem được ở trang hồ sơ.
 - **Xác thực hai lớp cho khách** có qua plugin MFA, tuỳ chọn.
 
 ## Điều kiện & ràng buộc (hiểu trước khi thao tác)
@@ -177,4 +181,4 @@ Khách đăng ký trên cửa hàng cũng cần được bảo vệ:
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-09 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-28 · ✍️ **Tác giả (Author):** GP247</sub>

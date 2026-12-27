@@ -77,7 +77,7 @@ owner.
 | `POST` | `api/v2/front/logout` | Yes (Bearer) | Sign the current session out (refresh token included) |
 | `GET` | `api/v2/front/info` | Yes (Bearer) | Customer account info |
 | `GET` | `api/v2/front/member/profile` | Yes (Bearer) | Full profile: e-mail verification state, default address |
-| `PUT` | `api/v2/front/member/profile` | Yes (Bearer) | Edit the profile |
+| `PUT` | `api/v2/front/member/profile` | Yes (Bearer) | Edit the profile (`email` and `group` cannot be changed from gp247/shop 3.18 on) |
 | `PUT` | `api/v2/front/member/password` | Yes (Bearer) | Change the password (signs every other device out) |
 | `POST` | `api/v2/front/member/email/verify` | Yes (Bearer) | Send the verification e-mail again |
 | `GET` | `api/v2/front/member/address/list` | Yes (Bearer) | Address book |
@@ -410,4 +410,4 @@ cancel the order.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-20 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-28 · ✍️ **Author:** GP247</sub>

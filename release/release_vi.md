@@ -4,16 +4,16 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.15.4** (2026-12-27).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.16.0** (2026-12-28).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
 
 | Package | Tối thiểu khuyến nghị | Mới nhất |
 | --- | --- | --- |
-| gp247/core | **3.23.2** | 3.23.3 |
-| gp247/front | **3.16.1** | 3.16.2 |
-| gp247/shop | **3.17.5** | 3.17.7 |
+| gp247/core | **3.25.0** | 3.25.0 |
+| gp247/front | **3.17.0** | 3.17.0 |
+| gp247/shop | **3.18.0** | 3.18.0 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Thấp hơn** cột "Tối thiểu khuyến nghị" → nên [cập nhật](#cập-nhật-thế-nào).
@@ -21,7 +21,7 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
 - **Thư viện bên thứ ba** → chạy thêm `composer audit` để kiểm, xem [Thư viện bên thứ ba](#thư-viện-bên-thứ-ba).
 
 > ⚠️ **Lưu ý:** luôn cập nhật **cả bộ package cùng lúc** bằng lệnh ở [Cập nhật thế nào](#cập-nhật-thế-nào) — Composer tự chọn
-> các bản khớp nhau (vd `gp247/shop` 3.17.7 cần `gp247/core` ≥ 3.22). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
+> các bản khớp nhau (vd `gp247/shop` 3.18.0 cần `gp247/core` ≥ 3.25). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
 
 ## Vòng đời hỗ trợ
 | Dòng | Nền tảng | Trạng thái | Vá bảo mật đến |
@@ -36,11 +36,11 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
   `composer require … -W` và `php artisan gp247:update` — xem [Nâng cấp lên dòng 3.x](../install-upgrade/upgrade_vi.md).
 
 ## Điểm mới nổi bật
+- **Đổi mật khẩu là đăng xuất mọi thiết bị khác** — giành lại tài khoản ngay khi nghi bị lộ *(S-Cart 3.16)*
+- **Captcha khi đặt hàng** — bot không tạo được đơn rác *(S-Cart 3.16)*
+- **Trang chủ quản trị theo quyền** — nhân viên chỉ thấy phần việc của mình *(S-Cart 3.16)*
 - **Đặt lại khoá sao lưu** — mất cả mật khẩu lẫn recovery key vẫn sao lưu tiếp được *(S-Cart 3.15)*
 - **Phân quyền chặt hơn** — chỉ Administrator đổi vai trò, quyền và tài khoản quản trị *(S-Cart 3.15)*
-- **Tìm kiếm sản phẩm qua chỉ mục** — gõ không dấu vẫn ra, sản phẩm khớp tên đứng trước *(S-Cart 3.14)*
-- **Trang danh sách nhanh hơn trên cửa hàng lớn** — không còn chậm dần theo số sản phẩm *(S-Cart 3.14)*
-- **Màn Hiệu năng & Cache** — xoá, dựng lại cache ngay trong trang quản trị *(S-Cart 3.14)*
 
 ## Cập nhật thế nào
 **Bước 1 —** Sao lưu cơ sở dữ liệu và thư mục site.
@@ -63,6 +63,33 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.16.0 — 2026-12-28
+**Đổi mật khẩu là đăng xuất mọi thiết bị khác; captcha chặn đơn rác lúc đặt hàng.** Nên cập nhật ngay.
+
+**✨ Mới**
+- **Đổi mật khẩu là đăng xuất mọi thiết bị khác** — khách và quản trị viên giành lại tài khoản ngay khi nghi bị lộ; liên kết đặt lại mật khẩu cũ cũng
+  hết hiệu lực ([tài liệu](../security/security-accounts-and-access_vi.md))
+- **Captcha khi đặt hàng** — bật captcha cho trang thanh toán thì bot không tạo được đơn rác
+- **Nội dung của nhân viên an toàn hơn** — nhân viên định dạng trang, sản phẩm, banner như cũ; mã nhúng chỉ Administrator đặt được
+- **Ảnh tải lên không kèm vị trí chụp** — ảnh điện thoại được bỏ GPS và thông tin máy, giữ nguyên chất lượng
+- **Trang chủ quản trị theo quyền** — nhân viên chỉ thấy đơn hàng, khách và doanh thu khi được mở màn tương ứng
+- **Cho lập trình viên:** `StaffHtml`, `RichHtmlCleaner`, `ImageMetadata` và khoá `gp247-config.admin.home_block_screens` dùng được trong plugin
+
+**🔧 Cải thiện:** các form tài khoản có giới hạn số lần gửi và không cho biết ai có tài khoản; nhật ký thao tác ghi cả công tắc lưu ngay, chỉ
+Administrator xoá và xem dữ liệu đã nhập; bật xác minh email thì khách vẫn đăng xuất được và liên kết trong thư luôn chạy
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update` rồi `php artisan gp247:update`
+- *(Gửi thư bằng SMTP, bảo mật TLS)* gửi thử một thư: máy chủ thư không hỗ trợ TLS nay sẽ báo lỗi thay vì gửi không mã hoá
+  ([tài liệu](../system/mail-system_vi.md))
+- *(Site nhiều cửa hàng)* cửa hàng đang dùng máy chủ thư trong mạng nội bộ sẽ chuyển sang thư của site
+- Khối bố cục loại HTML và mã nhúng mới (bản đồ, script) nay cần Administrator lưu
+- *(Có ứng dụng riêng dùng REST API)* khách không còn tự đổi email và nhóm qua API hồ sơ
+- *(Dùng plugin, giao diện tương ứng)* cập nhật ProductRating 1.2.3, GoogleCaptcha 2.1.5, GP247EC 1.0.10, GP247MKP 1.1.12
+- *(Sàn nhiều người bán)* cập nhật MultiVendor 1.2.0, rồi chạy `php artisan gp247:vendor-clean-content` để xem nội dung cũ của người bán cần dọn
+
+<sub>Gồm core 3.25.0 · front 3.17.0 · shop 3.18.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.16.0)</sub>
 
 ### S-Cart 3.15.4 — 2026-12-27
 Bản sửa lỗi cho thanh toán, vận chuyển và giỏ hàng: tiền thu, phí giao và tổng trong email luôn đúng với đơn.
@@ -126,33 +153,10 @@ nên công cụ tìm kiếm không lưu trang bảo trì; ô chọn có tìm ki�
 
 <sub>Gồm core 3.23.1 · front 3.16.2 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.1)</sub>
 
-### S-Cart 3.15.0 — 2026-12-22
-**Đặt lại được khoá sao lưu khi mất mật khẩu; phân quyền quản trị chặt hơn.**
-
-**✨ Mới**
-- **Đặt lại khoá sao lưu** — mất cả mật khẩu lẫn recovery key vẫn thiết lập lại để site sao lưu tiếp; không xoá bản cũ, bản cũ mang nhãn
-  "Khoá cũ" ([tài liệu](../backup/backup-and-restore_vi.md))
-- **Phân quyền chặt hơn** — chỉ Administrator thêm, sửa, xoá vai trò, quyền và tài khoản quản trị; nhân viên được cấp các màn này chỉ xem
-  ([tài liệu](../system/permission-and-role_vi.md))
-- **Khoá tài khoản có hiệu lực ngay** — tài khoản quản trị bị khoá được đăng xuất ở thao tác kế tiếp, màn đăng nhập báo rõ lý do
-- **Màn bố cục dễ rà hơn** — danh sách khối ghi rõ template, đánh dấu khối không còn hiển thị
-- **Mã loại banner, nhóm link theo từng cửa hàng** *(site đa cửa hàng)* — mỗi cửa hàng dùng được mã chuẩn `menu`, `banner`
-- **Cho lập trình viên:** lệnh `gp247:backup-key-reset`; `gp247:backup-list` cho biết bản nào dùng khoá hiện tại
-
-**🔧 Cải thiện:** giảm giá và tổng đơn không bao giờ âm; bấm hai lần khi đổi tiền cơ sở không còn nhân giá hai lần; khi cơ sở dữ liệu
-gặp sự cố, khách thấy trang báo gián đoạn gọn gàng
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update`
-- Nhân viên không phải Administrator nay chỉ xem được màn Vai trò, Quyền, Người dùng; ai cần quản lý tài khoản thì gán Administrator
-- Tên đăng nhập quản trị không đổi được sau khi tạo tài khoản
-- Ảnh banner, ảnh trang nhập mới phải nằm trong thư mục tải lên của cửa hàng
-
-<sub>Gồm core 3.23.0 · front 3.16.1 · shop 3.17.3 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.0)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.15.0](https://github.com/gp247-official/s-cart/releases/tag/3.15.0) | 2026-12-22 | Đặt lại khoá sao lưu khi mất mật khẩu; phân quyền quản trị chặt hơn |
 | [S-Cart 3.14.0](https://github.com/gp247-official/s-cart/releases/tag/3.14.0) | 2026-12-02 | Tìm sản phẩm qua chỉ mục; cửa hàng lớn mở trang danh sách nhanh hơn hẳn |
 | [S-Cart 3.13.0](https://github.com/gp247-official/s-cart/releases/tag/3.13.0) | 2026-11-29 | Sao lưu dễ theo dõi hơn; báo lỗi của site gửi thẳng tới Slack, Google Chat |
 | [S-Cart 3.12.0](https://github.com/gp247-official/s-cart/releases/tag/3.12.0) | 2026-11-26 | Khách tự tải, tự xoá dữ liệu của mình; địa chỉ chọn từ danh sách |
@@ -222,4 +226,4 @@ trước khi có bản vá.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-27 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-28 · ✍️ **Tác giả (Author):** GP247</sub>

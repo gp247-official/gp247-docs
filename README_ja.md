@@ -76,14 +76,14 @@ GP247 を初めてお使いの方は、[GP247について](./about/gp247_ja.md)�
 ### リリース
 | ドキュメント | 概要 | 最終更新 |
 | --- | --- | --- |
-| [S-Cart のリリースとセキュリティ](./release/release_ja.md) | 推奨バージョン（パッケージごとの最低バージョン）；注目の新機能；更新方法；S-Cart の各リリース（core／front／shop／mcp をまとめたもの）：新機能、不具合の修正、更新時の対応；セキュリティと脆弱性の報告 | 2026-12-27 |
+| [S-Cart のリリースとセキュリティ](./release/release_ja.md) | 推奨バージョン（パッケージごとの最低バージョン）；注目の新機能；更新方法；S-Cart の各リリース（core／front／shop／mcp をまとめたもの）：新機能、不具合の修正、更新時の対応；セキュリティと脆弱性の報告 | 2026-12-28 |
 
 ### システム
 | ドキュメント | 概要 | 最終更新 |
 | --- | --- | --- |
 | [リリースノート v3.0 — 注文の金額](./system/release-notes-3.0_ja.md) | v2.1／v3.0 からのアップグレード：注文ごとの支払台帳、入金日基準のキャッシュフロー、一段ずれた支払ステータスの修正、**割引は税の前に差し引き**；プラグイン開発者向けの注意点 | 2026-11-07 |
 | [多言語システム](./system/language-system_ja.md) | GP247 での言語／i18n の使い方 | 2026-11-10 |
-| [メール送信システム](./system/mail-system_ja.md) | メール送信の流れ（図付き）、SMTP 設定、送信チャネルの選択 | 2026-12-27 |
+| [メール送信システム](./system/mail-system_ja.md) | メール送信の流れ（図付き）、SMTP 設定、送信チャネルの選択 | 2026-12-28 |
 | [機密データの暗号化](./system/data-encryption_ja.md) | 秘密情報（SMTP／OAuth／ライセンス）の保存時暗号化；専用キー `GP247_ENCRYPTION_KEY`；`gp247:encryption-key-rotate` による**安全なキー変更の手順**；他テーブルの列の暗号化 | 2026-11-04 |
 | [スケジュールとキュー](./system/schedule-and-queue_ja.md) | schedule:run と queue:work の違い；環境別のメール送信用 cron の設定 | 2026-11-07 |
 | [Slack・Google Chat などへのエラー通知](./system/error-reporting_ja.md) | Webhook 画面：サイトのエラーを Slack、Google Chat、任意の `{"text"}` Webhook に送信；URL の例、.env の予備設定、上限 | 2026-11-25 |

@@ -69,12 +69,15 @@ Nhập các ô sau trong màn Email/SMTP:
 vẫn tự đặt SMTP cho cửa hàng mình. Đổi `smtp_host` hoặc tắt mã hoá thì phải **nhập lại mật khẩu SMTP**. Thư đặt lại mật khẩu của tài khoản quản trị luôn gửi bằng
 cấu hình của cửa hàng gốc.
 
+*(Từ gp247/core 3.25)* chọn `tls` là **bắt buộc mã hoá**: máy chủ không hỗ trợ thì thư báo lỗi trong nhật ký thay vì gửi không mã hoá. Có tài khoản SMTP mà để
+trống bảo mật thì màn hình cảnh báo. Cửa hàng con không dùng được máy chủ thư trong mạng nội bộ; cửa hàng gốc thì được.
+
 **Bảng chọn bảo mật → cổng** (GP247 tự áp dụng đúng chuẩn):
 
 | `smtp_security` | Kiểu kết nối | Cổng mặc định |
 | --- | --- | --- |
 | `ssl` | Mã hoá ngay (implicit TLS) | 465 |
-| `tls` | Nâng cấp mã hoá (STARTTLS) | 587 |
+| `tls` | Nâng cấp mã hoá (STARTTLS), bắt buộc | 587 |
 | để trống | Không mã hoá / tự thương lượng | 587 |
 
 ## Bí mật lưu mã hoá
@@ -155,4 +158,4 @@ Ngay trên màn Email/SMTP, GP247 hiện một **khung nhắc nhở** tự đổ
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-27 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-28 · ✍️ **Tác giả (Author):** GP247</sub>

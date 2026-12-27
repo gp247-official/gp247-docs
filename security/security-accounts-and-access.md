@@ -79,10 +79,12 @@ forgotten password, apps through the API.
 
 GP247 blocks password guessing by itself by limiting the number of failed sign-ins.
 
-- **Default**: 5 attempts per minute per account + IP (`GP247_LOGIN_THROTTLE=5,1`), 20 attempts per minute per IP (`GP247_LOGIN_IP_THROTTLE=20,1`). The admin sign-in page and sign-in through the API share the same counter.
+- **Default**: 5 attempts per minute per account + IP (`GP247_LOGIN_THROTTLE=5,1`), 20 attempts per minute per IP (`GP247_LOGIN_IP_THROTTLE=20,1`). The admin sign-in page, customer sign-in and sign-in through the API are counted the same way.
 - **Want it stricter**: lower the numbers in `.env`, then run `php artisan config:clear`.
 - **Admin forgotten password** is on by default (`GP247_ADMIN_FORGOT_PASSWORD=1`) and sends a link to the account's email. If every administrator can recover access through someone else, set `GP247_ADMIN_FORGOT_PASSWORD=0` to remove this page completely.
 - **Lost password and Forgot password cannot help** (the account still has the install email, the site cannot send mail yet): someone with access to the server runs `php artisan gp247:admin-password <user-name>` to set a new password — the command follows the password policy and revokes every API session of the account — available since gp247/core 3.11.0 ([how to](../cli/cli-maintenance.md#reset-an-administrator-password)).
+- **Forgotten password, reset, sign-up and change password** *(from gp247/core 3.25)*: each form allows 5 requests per minute per IP, an address gets one reset mail per minute, and the answer is always the same whether or not the address has an account.
+- **A changed password signs every other device out** *(from gp247/core 3.25)*, for administrators and customers: the device that made the change stays signed in, the others have to sign in again, and reset links sent earlier stop working.
 - **Site behind a proxy / CDN**: set `TRUSTED_PROXIES`, otherwise every visitor is treated as the same IP. See [Production config](./security-production-config.md).
 
 ## Turn on two-factor authentication (MFA)
@@ -123,6 +125,7 @@ Do this on the day the person leaves, in this order:
 The **Log access** screen (Security menu) records administrators' actions: who, when, which address, which IP, what data was sent.
 
 - **On by default** (`GP247_ADMIN_LOG=1`). Passwords, secrets, tokens and licenses are masked before logging; to mask more fields, list them in `GP247_ADMIN_LOG_EXCEPT`.
+- **Only an Administrator can delete the log and see what was typed** *(from gp247/core 3.25)*; other staff given this screen see the action and the names of the fields.
 - **Actions through the admin API and through AI agents (MCP)** are logged too.
 - Failed sign-ins are recorded on their own **Login failures** screen (see **Built-in protections**); the activity log **does not delete old records automatically** — review regularly (every week or every month) and clean up when the list gets too long.
 - **Warning signs**: actions at odd hours, unknown IPs, accounts that should have been disabled, changes on the **Users** / **Roles** screens or the payment config that no one owns up to.
@@ -133,6 +136,7 @@ Customers who register on the shop also need protection:
 
 - **Customer sign-in limits failed attempts**, and passwords are stored hashed.
 - **Stop spam registrations**: install the **GoogleCaptcha** plugin and turn on captcha for registration, forgotten password, checkout and contact in the shop config.
+- **Email and customer group** can only be changed by an administrator; customers see them on their profile.
 - **Two-factor authentication for customers** is available through the MFA plugin, optional.
 
 ## Conditions & Rules (know before you act)
@@ -179,4 +183,4 @@ Customers who register on the shop also need protection:
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-09 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-28 · ✍️ **Author:** GP247</sub>

@@ -69,12 +69,15 @@ Fill in these fields on the Email/SMTP screen:
 still sets the SMTP of their own store. Changing `smtp_host` or turning encryption off needs the **SMTP password again**. Password-reset mails of admin accounts are always sent
 with the settings of the root store.
 
+*(From gp247/core 3.25)* choosing `tls` makes **encryption mandatory**: with a server that does not support it the mail fails with an error in the log instead of being sent unencrypted.
+The screen warns when there is an SMTP account and no security. A sub-store cannot use a mail server inside the internal network; the root store can.
+
 **Security → port mapping** (GP247 applies the correct transport automatically):
 
 | `smtp_security` | Connection type | Default port |
 | --- | --- | --- |
 | `ssl` | Encrypted immediately (implicit TLS) | 465 |
-| `tls` | Upgrade to encrypted (STARTTLS) | 587 |
+| `tls` | Upgrade to encrypted (STARTTLS), mandatory | 587 |
 | empty | Unencrypted / negotiated | 587 |
 
 ## Secrets at rest
@@ -155,4 +158,4 @@ Right above the Email/SMTP screen, GP247 shows a **reminder box** that adapts to
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-27 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-28 · ✍️ **Author:** GP247</sub>
