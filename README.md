@@ -76,7 +76,7 @@ New to GP247? Read [About GP247](./about/gp247.md).
 ### Releases
 | Document | Summary | Last updated |
 | --- | --- | --- |
-| [S-Cart releases and security](./release/release.md) | Recommended versions (minimum per package); highlights; how to update; S-Cart releases (each bundling core/front/shop/mcp): what is new, bug fixes, what to do when updating; security and reporting a vulnerability | 2026-12-28 |
+| [S-Cart releases and security](./release/release.md) | Recommended versions (minimum per package); highlights; how to update; S-Cart releases (each bundling core/front/shop/mcp): what is new, bug fixes, what to do when updating; security and reporting a vulnerability | 2026-12-29 |
 
 ### System
 | Document | Summary | Last updated |
@@ -109,7 +109,7 @@ New to GP247? Read [About GP247](./about/gp247.md).
 | [Product keyword tags (Product Tag)](./s-cart/product/product-tag.md) | Create/assign keyword tags to products; vs Delivery type; disable vs delete (from shop 2.1.6) | 2026-11-22 |
 | [Duplicating products and pages](./s-cart/product/product-duplicate.md) | One button makes a switched-off copy of a product / content page; what is copied and what is not (stock, barcodes, reviews); what to do before putting it on sale (from shop 3.13.0, front 3.12.0) | 2026-11-20 |
 | [Product search](./s-cart/product/product-search.md) | The search index: word-beginning matching, keywords without accents, Japanese without spaces, name matches first; build the index once after updating (from shop 3.17.0) | 2026-12-28 |
-| [Customers' personal data](./s-cart/personal-data/personal-data.md) | Customers download / delete their data, requests from shoppers without an account, the requests screen, data retention (no cron), the data list for your privacy policy | 2026-11-25 |
+| [Customers' personal data](./s-cart/personal-data/personal-data.md) | Customers download / delete their data, requests from shoppers without an account, the requests screen, data retention (no cron), the data list for your privacy policy | 2026-12-29 |
 
 ### Multi-store & Marketplace
 > The two models are **mutually exclusive** — pick one: several stores of your own (Multi-Store), or one marketplace for many sellers (Multi-Vendor).

@@ -106,6 +106,10 @@ Nguyên tắc: mỗi người chỉ có đúng quyền cho việc của mình. P
 - **Quyền quản lý file và cài plugin là quyền nhạy cảm**: file tải lên được phục vụ công khai trên tên miền của bạn; plugin chạy mã trên máy chủ. Chỉ cấp cho người tin cậy.
 - **Quyền chi tiền** (yêu cầu thanh toán, hoàn tiền) tách khỏi quyền vào màn — chỉ cấp cho người được phép chi.
 
+**Hỏi lại mật khẩu** (từ `gp247/core` 3.28): khi lưu tài khoản quản trị, vai trò Administrator hoặc cấu hình gửi thư, hệ thống hỏi lại mật khẩu của người đang
+thao tác, kèm mã xác thực hai lớp nếu tài khoản có bật. Xác nhận một lần dùng được 5 phút. Đổi mật khẩu hoặc email của chính mình thì phải nhập mật khẩu hiện tại.
+Nhờ vậy, máy bỏ ngỏ vài phút không đủ để người khác tạo lối vào mới. Mỗi lần xác nhận đúng hay sai đều có trong nhật ký thao tác.
+
 Hướng dẫn tạo quyền, vai trò, người dùng: [Phân quyền](../system/permission-and-role_vi.md).
 
 ## Khi nhân viên nghỉ việc
@@ -181,4 +185,4 @@ Khách đăng ký trên cửa hàng cũng cần được bảo vệ:
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-28 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-29 · ✍️ **Tác giả (Author):** GP247</sub>

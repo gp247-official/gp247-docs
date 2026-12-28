@@ -4,16 +4,16 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.18.0** (2026-12-28).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.19.0** (2026-12-29).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
 
 | Package | Tối thiểu khuyến nghị | Mới nhất |
 | --- | --- | --- |
-| gp247/core | **3.26.0** | 3.27.0 |
-| gp247/front | **3.18.0** | 3.18.1 |
-| gp247/shop | **3.19.0** | 3.20.0 |
+| gp247/core | **3.28.0** | 3.28.0 |
+| gp247/front | **3.18.0** | 3.18.2 |
+| gp247/shop | **3.21.0** | 3.21.0 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Thấp hơn** cột "Tối thiểu khuyến nghị" → nên [cập nhật](#cập-nhật-thế-nào).
@@ -21,7 +21,7 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
 - **Thư viện bên thứ ba** → chạy thêm `composer audit` để kiểm, xem [Thư viện bên thứ ba](#thư-viện-bên-thứ-ba).
 
 > ⚠️ **Lưu ý:** luôn cập nhật **cả bộ package cùng lúc** bằng lệnh ở [Cập nhật thế nào](#cập-nhật-thế-nào) — Composer tự chọn
-> các bản khớp nhau (vd `gp247/shop` 3.20.0 cần `gp247/core` ≥ 3.27). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
+> các bản khớp nhau (vd `gp247/shop` 3.21.0 cần `gp247/core` ≥ 3.27). Dòng nào còn được hỗ trợ: xem [Vòng đời hỗ trợ](#vòng-đời-hỗ-trợ).
 
 ## Vòng đời hỗ trợ
 | Dòng | Nền tảng | Trạng thái | Vá bảo mật đến |
@@ -36,11 +36,11 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
   `composer require … -W` và `php artisan gp247:update` — xem [Nâng cấp lên dòng 3.x](../install-upgrade/upgrade_vi.md).
 
 ## Điểm mới nổi bật
+- **Hỏi lại mật khẩu trước thao tác quan trọng** — máy bỏ ngỏ không đủ để tạo tài khoản quản trị mới *(S-Cart 3.19)*
+- **Xem trước bản cập nhật** — biết trước việc sẽ làm và bước nào xoá dữ liệu cũ *(S-Cart 3.19)*
 - **Thông báo mở đúng đơn** — mọi người có quyền xem đơn đều nhận *(S-Cart 3.18)*
 - **Form khách hàng đầy đủ** — giới tính, nhóm khách, tên kana *(S-Cart 3.18)*
 - **Nút "Thanh toán ngay" cho đơn chưa trả tiền** — khách trả tiếp đúng đơn, không phải đặt lại *(S-Cart 3.17)*
-- **Trình soạn thảo mới** — còn được vá bảo mật, các nút giữ nguyên *(S-Cart 3.17)*
-- **Khách xem đủ các khoản tiền của đơn** — theo đúng đồng tiền của đơn *(S-Cart 3.17)*
 
 ## Cập nhật thế nào
 **Bước 1 —** Sao lưu cơ sở dữ liệu và thư mục site.
@@ -63,6 +63,30 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.19.0 — 2026-12-29
+**Hỏi lại mật khẩu trước khi đổi ai vào được trang quản trị; xem trước bản cập nhật.**
+
+**✨ Mới**
+- **Hỏi lại mật khẩu trước thao tác quan trọng** — khi thêm, sửa tài khoản quản trị, vai trò Administrator hay cấu hình gửi thư; xác nhận một lần dùng 5 phút
+  ([tài liệu](../security/security-accounts-and-access_vi.md))
+- **Xem trước bản cập nhật** — `php artisan gp247:update --check` liệt kê việc sẽ làm và bước nào xoá dữ liệu cũ, không thay đổi gì
+  ([tài liệu](../cli/cli-install-update_vi.md))
+- **Thông báo quản trị cũ tự dọn** — đã đọc giữ 90 ngày, chưa đọc giữ 365 ngày; đổi hoặc tắt được ở màn Hạn lưu giữ dữ liệu
+- **Captcha cho form đánh giá** — bật ở cấu hình captcha, mục Đánh giá *(site dùng ProductRating)*
+- **Cho lập trình viên:** plugin khai bảng có form dùng trường tuỳ chỉnh qua `gp247-config.admin.custom_field_types`
+
+**🔧 Cải thiện:** hai người cùng sửa thông tin website không ghi đè ô của nhau; số trên biểu tượng giỏ khớp với món đang hiện; khách đăng xuất không làm quản trị viên
+trên cùng trình duyệt bị đăng xuất
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update` rồi `php artisan gp247:update`
+- *(Dùng plugin, giao diện tương ứng)* cập nhật ProductRating 1.2.4, MultiVendor 1.2.2, GP247EC 1.0.13, GP247MKP 1.1.15
+- *(Đã chép giao diện quản trị ra site)* chạy `php artisan gp247:update --publish=core-view` để có hộp hỏi mật khẩu; lệnh này ghi đè phần bạn đã sửa
+- *(Giao diện tự viết)* link xoá món và đăng xuất kiểu cũ vẫn chạy trên chính site; nên đổi sang nút gửi form
+- Khách tự đăng ký nay luôn phải nhập email; mỗi khách lưu tối đa 50 địa chỉ
+
+<sub>Gồm core 3.28.0 · front 3.18.2 · shop 3.21.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.19.0)</sub>
 
 ### S-Cart 3.18.0 — 2026-12-28
 **Thông báo đơn mới tới đúng người và mở đúng đơn; form khách hàng đầy đủ hơn.**
@@ -153,24 +177,10 @@ chỉ có hàng tải về bỏ qua bước giao hàng, hàng bán lẻ theo câ
 
 <sub>Gồm core 3.23.3 · front 3.16.2 · shop 3.17.7 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.4)</sub>
 
-### S-Cart 3.15.3 — 2026-12-27
-Bản sửa lỗi cho đơn hàng tạo và sửa trong trang quản trị: thuế, tồn kho và tổng tiền luôn khớp nhau.
-
-**🔧 Cải thiện:** màn tạo đơn điền sẵn % thuế của sản phẩm và lưu đúng tổng đang hiện, sửa số lượng hay giá thì thuế tính lại theo; huỷ, sửa
-đơn cùng lúc không còn làm lệch tồn kho; biểu đồ doanh thu tính đúng sau khi đổi đồng tiền gốc
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update`
-- Tạo đơn trong trang quản trị nay cần ít nhất một sản phẩm; hoàn tiền ghi tay không vượt số đơn đã nhận
-  ([tài liệu](../s-cart/order-processing/order-lifecycle_vi.md))
-- Thuế đang dùng, đồng tiền mặc định của một cửa hàng và đơn còn vận đơn chưa huỷ nay không xoá được; màn hình nêu lý do
-- *(Đã từng đổi đồng tiền gốc)* biểu đồ chỉ quy đổi được các lần đổi làm từ bản này trở đi
-
-<sub>Gồm core 3.23.3 · front 3.16.2 · shop 3.17.6 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.3)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.15.3](https://github.com/gp247-official/s-cart/releases/tag/3.15.3) | 2026-12-27 | Tiền, thuế và tồn kho trong đơn hàng chính xác hơn |
 | [S-Cart 3.15.2](https://github.com/gp247-official/s-cart/releases/tag/3.15.2) | 2026-12-27 | Quyền giữa các cửa hàng chặt chẽ hơn; kiểm lại giao hàng, thanh toán lúc đặt hàng |
 | [S-Cart 3.15.1](https://github.com/gp247-official/s-cart/releases/tag/3.15.1) | 2026-12-23 | robots.txt sửa trong admin có tác dụng; trang bảo trì báo đúng cho công cụ tìm kiếm |
 | [S-Cart 3.15.0](https://github.com/gp247-official/s-cart/releases/tag/3.15.0) | 2026-12-22 | Đặt lại khoá sao lưu khi mất mật khẩu; phân quyền quản trị chặt hơn |
@@ -244,4 +254,4 @@ trước khi có bản vá.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-28 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-29 · ✍️ **Tác giả (Author):** GP247</sub>

@@ -122,14 +122,22 @@ Cách dùng thường ngày:
    composer update
    ```
 
-3. Cập nhật site:
+3. Xem trước (tuỳ chọn, từ `gp247/core` 3.28): lệnh này chỉ liệt kê, **không thay đổi gì**.
+
+   ```bash
+   php artisan gp247:update --check
+   ```
+
+   Bước nào có chữ `REMOVES DATA` sẽ xoá dữ liệu cũ không còn dùng. Site chưa thiết lập sao lưu thì khi cập nhật bằng tay, lệnh sẽ hỏi lại trước khi chạy các
+   bước đó; script tự động chỉ nhận cảnh báo.
+4. Cập nhật site:
 
    ```bash
    php artisan gp247:update
    ```
 
    Nếu thành công, mỗi bước in một dòng `==> gp247:...` và lệnh kết thúc không báo lỗi.
-4. Kiểm tra lại: `php artisan gp247:doctor`.
+5. Kiểm tra lại: `php artisan gp247:doctor`. Lệnh cập nhật cũng tự mở thử trang chủ một lần và báo nếu trang lỗi.
 
 > ℹ️ **Thông tin:** từ khi GP247 công khai ở v2.1, mọi thay đổi cấu trúc dữ liệu đều đi kèm migration nâng cấp chạy qua
 > `gp247:update`. Bạn **không** cần tự gõ `php artisan migrate`.
@@ -266,9 +274,9 @@ database hoặc dữ liệu trùng), rồi chạy lại `gp247:update`.
 
 **Câu 8: Có cách nào xem trước `gp247:update` sẽ làm gì không?**
 
-→ Không có chế độ chạy thử cho cả lệnh. Phần dữ liệu extension thì xem trước được bằng
-`php artisan gp247:ext-update --local --all --dry-run`. Luôn sao lưu trước khi cập nhật site thật.
+→ Có, từ `gp247/core` 3.28: `php artisan gp247:update --check` liệt kê các bước đang chờ, extension cần cập nhật dữ liệu và cho biết đã
+thiết lập sao lưu hay chưa. Lệnh không thay đổi gì. Vẫn luôn sao lưu trước khi cập nhật site thật.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-18 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-29 · ✍️ **Tác giả (Author):** GP247</sub>

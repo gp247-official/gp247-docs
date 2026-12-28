@@ -123,14 +123,22 @@ Day-to-day use:
    composer update
    ```
 
-3. Update the site:
+3. Preview (optional, from `gp247/core` 3.28): this only lists the work and **changes nothing**.
+
+   ```bash
+   php artisan gp247:update --check
+   ```
+
+   A step marked `REMOVES DATA` deletes old data that is no longer used. On a site without backups, an update started by hand asks before running those steps;
+   an automated script only gets a warning.
+4. Update the site:
 
    ```bash
    php artisan gp247:update
    ```
 
    If it works, each step prints a `==> gp247:...` line and the command ends without errors.
-4. Check again: `php artisan gp247:doctor`.
+5. Check again: `php artisan gp247:doctor`. The update also opens the home page once and tells you if it fails.
 
 > ℹ️ **Info:** since GP247 went public at v2.1, every data-structure change ships with an upgrade migration run through
 > `gp247:update`. You do **not** need to type `php artisan migrate` yourself.
@@ -270,9 +278,9 @@ permissions or duplicate data), then run `gp247:update` again.
 
 **Q8: Can I preview what `gp247:update` will do?**
 
-→ There is no dry run for the whole command. The extension data part can be previewed with
-`php artisan gp247:ext-update --local --all --dry-run`. Always back up before updating a live site.
+→ Yes, from `gp247/core` 3.28: `php artisan gp247:update --check` lists the waiting steps, the extensions whose data needs an update, and whether
+backups are set up. It changes nothing. Still, always back up before updating a live site.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-18 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>

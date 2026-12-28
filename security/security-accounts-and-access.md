@@ -108,6 +108,10 @@ Rule: each person has exactly the permissions their job needs. GP247 permissions
 - **File management and plugin installation are sensitive permissions**: uploaded files are served publicly on your domain; plugins run code on the server. Grant them only to trusted people.
 - **Spending permissions** (payment requests, refunds) are separate from screen access — grant them only to people allowed to spend.
 
+**The password is asked again** (from `gp247/core` 3.28): saving an admin account, the Administrator role or the mail settings asks for the password of the person
+doing it, plus the two-factor code if the account uses one. One confirmation lasts 5 minutes. Changing your own password or e-mail needs your current password.
+A computer left open for a few minutes is then not enough for somebody else to create a way in. Every right or wrong answer is in the activity log.
+
 Guide to creating permissions, roles and users: [Admin permissions](../system/permission-and-role.md).
 
 ## When a staff member leaves
@@ -183,4 +187,4 @@ Customers who register on the shop also need protection:
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-28 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>

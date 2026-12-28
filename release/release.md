@@ -4,16 +4,16 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.18.0** (2026-12-28).
+and how to update. Latest release: **S-Cart 3.19.0** (2026-12-29).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.26.0** | 3.27.0 |
-| gp247/front | **3.18.0** | 3.18.1 |
-| gp247/shop | **3.19.0** | 3.20.0 |
+| gp247/core | **3.28.0** | 3.28.0 |
+| gp247/front | **3.18.0** | 3.18.2 |
+| gp247/shop | **3.21.0** | 3.21.0 |
 | gp247/mcp | **2.0.1** | 2.2.0 |
 
 - **Below** the "Recommended minimum" column → [update](#how-to-update) when you can.
@@ -21,7 +21,7 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
 - **Third-party libraries** → also run `composer audit`; see [Third-party libraries](#third-party-libraries).
 
 > ⚠️ **Note:** always update **all the packages together** with the command in [How to update](#how-to-update) — Composer picks
-> versions that fit each other (e.g. `gp247/shop` 3.20.0 needs `gp247/core` ≥ 3.27). Which lines are still supported: see
+> versions that fit each other (e.g. `gp247/shop` 3.21.0 needs `gp247/core` ≥ 3.27). Which lines are still supported: see
 > [Support lifecycle](#support-lifecycle).
 
 ## Support lifecycle
@@ -37,11 +37,11 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
   `composer require … -W` and `php artisan gp247:update` — see [Upgrading to the 3.x line](../install-upgrade/upgrade.md).
 
 ## Highlights
+- **Password asked again before important changes** — an unattended computer is not enough to create an admin account *(S-Cart 3.19)*
+- **Preview an update** — know what will be done and which steps remove old data *(S-Cart 3.19)*
 - **A notice opens its order** — everybody allowed to see orders is told *(S-Cart 3.18)*
 - **A complete customer form** — gender, customer group, kana names *(S-Cart 3.18)*
 - **A "Pay now" button for unpaid orders** — shoppers pay the same order, without ordering again *(S-Cart 3.17)*
-- **A new text editor** — still receives security fixes, same buttons *(S-Cart 3.17)*
-- **Customers see every amount of an order** — in the currency of the order *(S-Cart 3.17)*
 
 ## How to update
 **Step 1 —** Back up the database and the site folder.
@@ -64,6 +64,30 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.19.0 — 2026-12-29
+**Your password is asked again before a change of who gets into the admin area; updates can be previewed.**
+
+**✨ New**
+- **Password asked again before important changes** — when an admin account, the Administrator role or the mail settings are saved; one confirmation lasts 5 minutes
+  ([guide](../security/security-accounts-and-access.md))
+- **Preview an update** — `php artisan gp247:update --check` lists what will be done and which steps remove old data, and changes nothing
+  ([guide](../cli/cli-install-update.md))
+- **Old admin notices are cleaned up** — read ones are kept 90 days, unread ones 365 days; change or turn it off on the Data retention screen
+- **Captcha on the review form** — tick Review in the captcha settings *(sites using ProductRating)*
+- **For developers:** a plugin declares the tables whose form uses custom fields through `gp247-config.admin.custom_field_types`
+
+**🔧 Improvements:** two people editing the website information no longer overwrite each other's fields; the number on the cart icon matches the items shown; a customer signing out
+no longer signs an administrator out of the same browser
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update`
+- *(If you use them)* update to ProductRating 1.2.4, MultiVendor 1.2.2, GP247EC 1.0.13, GP247MKP 1.1.15
+- *(Admin views copied into the site)* run `php artisan gp247:update --publish=core-view` to get the password question; it overwrites your own changes to those views
+- *(Own template)* old-style links to remove an item or sign out still work on the site itself; prefer buttons that send a form
+- Customers who sign up now always enter an e-mail; a customer can keep up to 50 addresses
+
+<sub>Includes core 3.28.0 · front 3.18.2 · shop 3.21.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.19.0)</sub>
 
 ### S-Cart 3.18.0 — 2026-12-28
 **New-order notices reach the right people and open that order; a more complete customer form.**
@@ -155,24 +179,10 @@ show the tax and other fees
 
 <sub>Includes core 3.23.3 · front 3.16.2 · shop 3.17.7 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.4)</sub>
 
-### S-Cart 3.15.3 — 2026-12-27
-Bug fixes for orders created and edited in the admin: tax, stock and totals always agree.
-
-**🔧 Improvements:** the create-order screen fills in the tax percent of each product and saves the total it shows, and tax follows a new quantity or
-price; cancelling or editing an order at the same moment no longer upsets stock; revenue charts stay right after the base currency changes
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update`
-- An order created in the admin now needs at least one product; a refund typed by hand cannot exceed what the order received
-  ([docs](../s-cart/order-processing/order-lifecycle.md))
-- A tax in use, the default currency of a store and an order with a shipment that is not cancelled can no longer be deleted; the screen says why
-- *(Changed the base currency before)* the charts can only convert changes made from this release on
-
-<sub>Includes core 3.23.3 · front 3.16.2 · shop 3.17.6 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.3)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.15.3](https://github.com/gp247-official/s-cart/releases/tag/3.15.3) | 2026-12-27 | More accurate money, tax and stock in orders |
 | [S-Cart 3.15.2](https://github.com/gp247-official/s-cart/releases/tag/3.15.2) | 2026-12-27 | Tighter permissions between stores; delivery and payment checked again at checkout |
 | [S-Cart 3.15.1](https://github.com/gp247-official/s-cart/releases/tag/3.15.1) | 2026-12-23 | robots.txt edited in the admin takes effect; maintenance pages tell search engines correctly |
 | [S-Cart 3.15.0](https://github.com/gp247-official/s-cart/releases/tag/3.15.0) | 2026-12-22 | Reset the backup keys when the password is lost; tighter admin permissions |
@@ -246,4 +256,4 @@ exposed before a fix is released.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-28 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>

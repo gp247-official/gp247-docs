@@ -76,7 +76,7 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 ### Phát hành
 | Tài liệu | Mô tả ngắn | Cập nhật lần cuối |
 | --- | --- | --- |
-| [Phát hành và bảo mật S-Cart](./release/release_vi.md) | Phiên bản nên dùng (tối thiểu từng package); điểm mới nổi bật; cách cập nhật; các bản S-Cart (mỗi bản gom core/front/shop/mcp): có gì mới, sửa lỗi, cần làm khi cập nhật; bảo mật và báo lỗ hổng | 2026-12-28 |
+| [Phát hành và bảo mật S-Cart](./release/release_vi.md) | Phiên bản nên dùng (tối thiểu từng package); điểm mới nổi bật; cách cập nhật; các bản S-Cart (mỗi bản gom core/front/shop/mcp): có gì mới, sửa lỗi, cần làm khi cập nhật; bảo mật và báo lỗ hổng | 2026-12-29 |
 
 ### Hệ thống
 | Tài liệu | Mô tả ngắn | Cập nhật lần cuối |
@@ -109,7 +109,7 @@ Mới biết GP247? Đọc [Giới thiệu về GP247](./about/gp247_vi.md).
 | [Thẻ từ khóa sản phẩm (Product Tag)](./s-cart/product/product-tag_vi.md) | Tạo/gán thẻ từ khóa cho sản phẩm; phân biệt với Loại giao hàng; tắt vs xóa (từ shop 2.1.6) | 2026-11-22 |
 | [Nhân bản sản phẩm và trang](./s-cart/product/product-duplicate_vi.md) | Một nút tạo bản sao (đang tắt) của sản phẩm / trang nội dung; chép gì, không chép gì (tồn kho, mã vạch, đánh giá); việc cần làm trước khi bật bán (từ shop 3.13.0, front 3.12.0) | 2026-11-20 |
 | [Tìm kiếm sản phẩm](./s-cart/product/product-search_vi.md) | Chỉ mục tìm kiếm: khớp phần đầu của từ, gõ không dấu, tiếng Nhật liền chữ, kết quả khớp tên đứng trước; dựng chỉ mục một lần sau khi cập nhật (từ shop 3.17.0) | 2026-12-28 |
-| [Dữ liệu cá nhân của khách](./s-cart/personal-data/personal-data_vi.md) | Khách tự tải / xoá dữ liệu, yêu cầu của khách không có tài khoản, màn xử lý yêu cầu, hạn lưu giữ (không cần cron), danh sách dữ liệu cho chính sách bảo mật | 2026-11-25 |
+| [Dữ liệu cá nhân của khách](./s-cart/personal-data/personal-data_vi.md) | Khách tự tải / xoá dữ liệu, yêu cầu của khách không có tài khoản, màn xử lý yêu cầu, hạn lưu giữ (không cần cron), danh sách dữ liệu cho chính sách bảo mật | 2026-12-29 |
 
 ### Nhiều cửa hàng & Sàn bán hàng
 > Hai mô hình **loại trừ lẫn nhau** — chọn một: nhiều cửa hàng của chính bạn (Multi-Store), hay một sàn cho nhiều người bán (Multi-Vendor).

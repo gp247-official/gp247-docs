@@ -156,6 +156,7 @@ S-Cart không giữ dữ liệu cá nhân mãi: mỗi loại có **số ngày gi
 | Tin nhắn form liên hệ | 730 ngày | Xoá |
 | Đăng ký nhận tin đã tắt | 30 ngày | Xoá |
 | Nhật ký thao tác quản trị | 365 ngày | Xoá dòng cũ (không sửa nội dung dòng nào) |
+| Thông báo quản trị đã đọc / chưa đọc | 90 ngày / 365 ngày | Xoá thông báo cũ |
 | Đơn hàng đã đóng: thông tin người mua | **Tắt** (10 năm khi bật) | Ẩn danh như khi xoá khách; số tiền giữ nguyên |
 | Tài khoản khách lâu không dùng | **Tắt** (3 năm khi bật) | Báo trước 30 ngày, rồi xoá như khách tự xoá |
 | Yêu cầu dữ liệu cá nhân và lịch sử xử lý | 5 năm (cố định) | Xoá — giữ làm bằng chứng đã xử lý |
@@ -264,4 +265,4 @@ phần đó khi có yêu cầu.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-25 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-29 · ✍️ **Tác giả (Author):** GP247</sub>

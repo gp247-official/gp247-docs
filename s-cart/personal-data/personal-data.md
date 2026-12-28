@@ -157,6 +157,7 @@ S-Cart does not keep personal data forever: each kind has **days kept**, and pas
 | Contact form messages | 730 days | Deleted |
 | Newsletter sign-ups turned off | 30 days | Deleted |
 | Admin activity log | 365 days | Old rows deleted (no row is ever edited) |
+| Admin notices, read / not read | 90 days / 365 days | Old notices deleted |
 | Closed orders: buyer details | **Off** (10 years when on) | Anonymised as when a customer is erased; amounts kept |
 | Customer accounts not used | **Off** (3 years when on) | Told 30 days before, then erased like a customer's own deletion |
 | Personal data requests and their history | 5 years (fixed) | Deleted — kept as proof the request was handled |
@@ -268,4 +269,4 @@ them, or handle that part by hand when a request comes.
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-25 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>
