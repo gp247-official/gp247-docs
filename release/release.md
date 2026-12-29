@@ -82,7 +82,7 @@ no longer signs an administrator out of the same browser
 
 **📋 To do when updating**
 - Run `composer update`, then `php artisan gp247:update`
-- *(If you use them)* update to ProductRating 1.2.4, MultiVendor 1.2.2, GP247EC 1.0.13, GP247MKP 1.1.15
+- *(If you use them)* update to ProductRating 1.2.4, MultiVendor 1.2.3, GP247EC 1.0.13, GP247MKP 1.1.15
 - *(Admin views copied into the site)* run `php artisan gp247:update --publish=core-view` to get the password question; it overwrites your own changes to those views
 - *(Own template)* old-style links to remove an item or sign out still work on the site itself; prefer buttons that send a form
 - Customers who sign up now always enter an e-mail; a customer can keep up to 50 addresses

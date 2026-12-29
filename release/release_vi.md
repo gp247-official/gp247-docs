@@ -81,7 +81,7 @@ trên cùng trình duyệt bị đăng xuất
 
 **📋 Cần làm khi cập nhật**
 - Chạy `composer update` rồi `php artisan gp247:update`
-- *(Dùng plugin, giao diện tương ứng)* cập nhật ProductRating 1.2.4, MultiVendor 1.2.2, GP247EC 1.0.13, GP247MKP 1.1.15
+- *(Dùng plugin, giao diện tương ứng)* cập nhật ProductRating 1.2.4, MultiVendor 1.2.3, GP247EC 1.0.13, GP247MKP 1.1.15
 - *(Đã chép giao diện quản trị ra site)* chạy `php artisan gp247:update --publish=core-view` để có hộp hỏi mật khẩu; lệnh này ghi đè phần bạn đã sửa
 - *(Giao diện tự viết)* link xoá món và đăng xuất kiểu cũ vẫn chạy trên chính site; nên đổi sang nút gửi form
 - Khách tự đăng ký nay luôn phải nhập email; mỗi khách lưu tối đa 50 địa chỉ
