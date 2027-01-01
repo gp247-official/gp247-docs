@@ -181,6 +181,7 @@ flowchart TB
 - **Cart answer**: lines **grouped by store** (`stores[].lines[]`) with `unit_price`, `line_total`, `subtotal`; a line
   that can no longer be bought has `purchasable: false` and a `reason` (`not_for_sale`, `missing_options`) and is left
   out of `subtotal`.
+- **Stores that hide their prices**: a line left in the cart from before has `null` for `unit_price`, `line_total` and `add_price`, and cannot be bought.
 
 | Error code | HTTP | Meaning |
 | --- | --- | --- |
@@ -410,4 +411,4 @@ cancel the order.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-28 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2027-01-01 · ✍️ **Author:** GP247</sub>

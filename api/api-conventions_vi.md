@@ -53,6 +53,8 @@ tên được phép.
 | Banner | `type` | `sort`, `created_at` |
 | Trang nội dung | — | `created_at` |
 
+**Cửa hàng ẩn giá**: danh sách sản phẩm công khai không nhận `price_min`, `price_max` và `sort=price` (trả `422`); token quản trị vẫn dùng được.
+
 ### Chọn trường (`fields`) và lấy kèm (`include`)
 
 > ℹ️ **Có từ:** gp247/core 3.8.0, gp247/shop 3.7.0, gp247/front 3.5.0
@@ -209,4 +211,4 @@ gp247/core, gp247/shop, gp247/front, hãy tải lại `openapi.json` và sinh l�
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-13 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2027-01-01 · ✍️ **Tác giả (Author):** GP247</sub>

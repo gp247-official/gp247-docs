@@ -53,6 +53,8 @@ the allowed names.
 | Banners | `type` | `sort`, `created_at` |
 | Content pages | — | `created_at` |
 
+**Stores that hide their prices**: the public product list does not accept `price_min`, `price_max` and `sort=price` (it answers `422`); an admin token still may use them.
+
 ### Choosing fields (`fields`) and embedding related records (`include`)
 
 > ℹ️ **Available since:** gp247/core 3.8.0, gp247/shop 3.7.0, gp247/front 3.5.0
@@ -211,4 +213,4 @@ is in [Troubleshooting](./api-troubleshooting.md).
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-13 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2027-01-01 · ✍️ **Author:** GP247</sub>

@@ -177,6 +177,7 @@ flowchart TB
   **すべてのグループ** を選ぶ必要があります。追加料金は常に商品から取得し、アプリが送った価格は無視されます。
 - **カートの応答**: 行は **ストアごと** にまとめられ（`stores[].lines[]`）、`unit_price`、`line_total`、`subtotal` を持ちます。もう購入
   できない行は `purchasable: false` と `reason`（`not_for_sale`、`missing_options`）を持ち、`subtotal` に含まれません。
+- **価格を非表示にしているストア**：以前からカートに残っている行は `unit_price`、`line_total`、`add_price` が `null` になり、購入できません。
 
 | エラーコード | HTTP | 意味 |
 | --- | --- | --- |
@@ -401,4 +402,4 @@ v2 の商品（`product/list`、`product/detail/{id}`）には、アプリがバ
 
 ---
 
-<sub>📅 **最終更新:** 2026-12-28 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2027-01-01 · ✍️ **作成者 (Author):** GP247</sub>

@@ -178,6 +178,7 @@ flowchart TB
   khi sản phẩm có thuộc tính — phải chọn **đủ mọi nhóm**; phụ phí luôn lấy từ sản phẩm, giá app gửi bị bỏ qua.
 - **Phản hồi giỏ**: các dòng **nhóm theo cửa hàng** (`stores[].lines[]`) với `unit_price`, `line_total`, `subtotal`;
   dòng không còn mua được có `purchasable: false` và `reason` (`not_for_sale`, `missing_options`) và không tính vào `subtotal`.
+- **Cửa hàng ẩn giá**: dòng còn trong giỏ từ trước có `unit_price`, `line_total` và `add_price` là `null`, không mua được.
 
 | Mã lỗi | HTTP | Ý nghĩa |
 | --- | --- | --- |
@@ -398,4 +399,4 @@ hủy đơn.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-28 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2027-01-01 · ✍️ **Tác giả (Author):** GP247</sub>

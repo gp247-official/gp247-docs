@@ -4,17 +4,17 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.19.0** (2026-12-29).
+and how to update. Latest release: **S-Cart 3.19.1** (2027-01-01).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.28.0** | 3.28.0 |
-| gp247/front | **3.18.0** | 3.18.2 |
-| gp247/shop | **3.21.0** | 3.21.0 |
-| gp247/mcp | **2.0.1** | 2.2.0 |
+| gp247/core | **3.28.1** | 3.28.1 |
+| gp247/front | **3.18.3** | 3.18.3 |
+| gp247/shop | **3.21.1** | 3.21.1 |
+| gp247/mcp | **2.2.1** | 2.2.1 |
 
 - **Below** the "Recommended minimum" column → [update](#how-to-update) when you can.
 - **At or above it** → your site has all the important improvements, even if you have not reinstalled S-Cart.
@@ -64,6 +64,21 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.19.1 — 2027-01-01
+Fixes for stores that hide their prices and for customer and administrator accounts. **Update now.**
+
+**🔧 Improvements:** with prices turned off, product pages, filters, the cart and the API carry no price; a password change always keeps the password that was set
+last; an administrator who has to choose a new password uses the API and MCP again once it is set
+
+**📋 To do when updating**
+- Run `composer update`, then `php artisan gp247:update`
+- *(If you use them)* update to GP247EC 1.0.14, GP247MKP 1.1.16, MultiVendor 1.2.4, MultiVendorPro 1.0.8, ProductFlashSale 2.0.5
+- *(Store with hidden prices and an app on the API)* filtering and sorting by price answers `422`; prices in API v1 and in the cart are `null`
+  ([docs](../api/api-conventions.md))
+- *(Store with hidden prices and its own template)* the price filter no longer has an effect; hide it
+
+<sub>Includes core 3.28.1 · front 3.18.3 · shop 3.21.1 · mcp 2.2.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.19.1)</sub>
 
 ### S-Cart 3.19.0 — 2026-12-29
 **Your password is asked again before a change of who gets into the admin area; updates can be previewed.**
@@ -162,26 +177,10 @@ Administrators delete it or see what was typed; with email verification on, cust
 
 <sub>Includes core 3.25.0 · front 3.17.0 · shop 3.18.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.16.0)</sub>
 
-### S-Cart 3.15.4 — 2026-12-27
-Bug fixes for payments, shipping and the cart: money collected, delivery fees and email totals always match the order.
-
-**🔧 Improvements:** payment links close by themselves once the order is cancelled or paid in full, and administrators are told about overpayments; carts
-always use today's option surcharges, a cart of downloads skips the delivery step, and goods sold by weight are quoted at their real weight; order emails
-show the tax and other fees
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update`
-- An order with an open payment link, or whose customer chose to pay online within the last 24 hours, can no longer be deleted — cancel it instead
-  ([docs](../s-cart/order-processing/order-lifecycle.md))
-- A promotion price must now be above 0 and below the price; a product with an invalid one has to be corrected when you save it
-- *(Google Analytics / Tag Manager)* an order paid through an online gateway reports revenue only once the full amount is received, so figures may be lower than before
-- *(Product review plugin, or the GP247-EC or GP247MKP theme)* update to ProductRating 1.2.2, GP247EC 1.0.9, GP247MKP 1.1.11
-
-<sub>Includes core 3.23.3 · front 3.16.2 · shop 3.17.7 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.15.4)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.15.4](https://github.com/gp247-official/s-cart/releases/tag/3.15.4) | 2026-12-27 | Payments, delivery fees and the cart always match the order |
 | [S-Cart 3.15.3](https://github.com/gp247-official/s-cart/releases/tag/3.15.3) | 2026-12-27 | More accurate money, tax and stock in orders |
 | [S-Cart 3.15.2](https://github.com/gp247-official/s-cart/releases/tag/3.15.2) | 2026-12-27 | Tighter permissions between stores; delivery and payment checked again at checkout |
 | [S-Cart 3.15.1](https://github.com/gp247-official/s-cart/releases/tag/3.15.1) | 2026-12-23 | robots.txt edited in the admin takes effect; maintenance pages tell search engines correctly |
@@ -256,4 +255,4 @@ exposed before a fix is released.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2027-01-01 · ✍️ **Author:** GP247</sub>
