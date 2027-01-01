@@ -4,14 +4,14 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.19.1** (2027-01-01).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.19.2** (2027-01-01).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
 
 | Package | Tối thiểu khuyến nghị | Mới nhất |
 | --- | --- | --- |
-| gp247/core | **3.28.1** | 3.28.1 |
+| gp247/core | **3.28.2** | 3.28.2 |
 | gp247/front | **3.18.3** | 3.18.3 |
 | gp247/shop | **3.21.1** | 3.21.1 |
 | gp247/mcp | **2.2.1** | 2.2.1 |
@@ -47,7 +47,7 @@ Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từ
 
 **Bước 2 —** Cập nhật code:
 ```bash
-composer update gp247/core gp247/front gp247/shop gp247/mcp
+composer update gp247/core gp247/front gp247/shop gp247/mcp -W
 ```
 Site cài trước S-Cart 3.5.0 chưa có MCP server: chạy `composer require gp247/mcp -W` một lần thay cho lệnh trên.
 
@@ -63,6 +63,17 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.19.2 — 2027-01-01
+Bản vá cho thư viện Livewire mà trang cửa hàng và trang quản trị đều dùng. **Mọi site nên cập nhật ngay.**
+
+**🛡️ Thư viện bên thứ ba:** Livewire — [xem chi tiết](#thư-viện-bên-thứ-ba). **Nên cập nhật ngay.**
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update gp247/core gp247/front gp247/shop gp247/mcp -W` rồi `php artisan gp247:update`; **phải có `-W`** ở cuối thì Livewire mới được cập nhật theo
+- Kiểm bằng `composer show livewire/livewire`: phải là **4.4.14** trở lên
+
+<sub>Gồm core 3.28.2 · front 3.18.3 · shop 3.21.1 · mcp 2.2.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.19.2)</sub>
 
 ### S-Cart 3.19.1 — 2027-01-01
 Bản sửa lỗi cho cửa hàng tắt hiện giá và cho tài khoản khách, quản trị. **Nên cập nhật ngay.**
@@ -149,36 +160,10 @@ license được giữ khi kho plugin không phản hồi
 
 <sub>Gồm core 3.26.0 · front 3.18.0 · shop 3.19.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.17.0)</sub>
 
-### S-Cart 3.16.0 — 2026-12-28
-**Đổi mật khẩu là đăng xuất mọi thiết bị khác; captcha chặn đơn rác lúc đặt hàng.** Nên cập nhật ngay.
-
-**✨ Mới**
-- **Đổi mật khẩu là đăng xuất mọi thiết bị khác** — khách và quản trị viên giành lại tài khoản ngay khi nghi bị lộ; liên kết đặt lại mật khẩu cũ cũng
-  hết hiệu lực ([tài liệu](../security/security-accounts-and-access_vi.md))
-- **Captcha khi đặt hàng** — bật captcha cho trang thanh toán thì bot không tạo được đơn rác
-- **Nội dung của nhân viên an toàn hơn** — nhân viên định dạng trang, sản phẩm, banner như cũ; mã nhúng chỉ Administrator đặt được
-- **Ảnh tải lên không kèm vị trí chụp** — ảnh điện thoại được bỏ GPS và thông tin máy, giữ nguyên chất lượng
-- **Trang chủ quản trị theo quyền** — nhân viên chỉ thấy đơn hàng, khách và doanh thu khi được mở màn tương ứng
-- **Cho lập trình viên:** `StaffHtml`, `RichHtmlCleaner`, `ImageMetadata` và khoá `gp247-config.admin.home_block_screens` dùng được trong plugin
-
-**🔧 Cải thiện:** các form tài khoản có giới hạn số lần gửi và không cho biết ai có tài khoản; nhật ký thao tác ghi cả công tắc lưu ngay, chỉ
-Administrator xoá và xem dữ liệu đã nhập; bật xác minh email thì khách vẫn đăng xuất được và liên kết trong thư luôn chạy
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update`
-- *(Gửi thư bằng SMTP, bảo mật TLS)* gửi thử một thư: máy chủ thư không hỗ trợ TLS nay sẽ báo lỗi thay vì gửi không mã hoá
-  ([tài liệu](../system/mail-system_vi.md))
-- *(Site nhiều cửa hàng)* cửa hàng đang dùng máy chủ thư trong mạng nội bộ sẽ chuyển sang thư của site
-- Khối bố cục loại HTML và mã nhúng mới (bản đồ, script) nay cần Administrator lưu
-- *(Có ứng dụng riêng dùng REST API)* khách không còn tự đổi email và nhóm qua API hồ sơ
-- *(Dùng plugin, giao diện tương ứng)* cập nhật ProductRating 1.2.3, GoogleCaptcha 2.1.5, GP247EC 1.0.10, GP247MKP 1.1.12
-- *(Sàn nhiều người bán)* cập nhật MultiVendor 1.2.0, rồi chạy `php artisan gp247:vendor-clean-content` để xem nội dung cũ của người bán cần dọn
-
-<sub>Gồm core 3.25.0 · front 3.17.0 · shop 3.18.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.16.0)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.16.0](https://github.com/gp247-official/s-cart/releases/tag/3.16.0) | 2026-12-28 | Đổi mật khẩu đăng xuất mọi thiết bị khác; captcha chặn đơn rác lúc đặt hàng |
 | [S-Cart 3.15.4](https://github.com/gp247-official/s-cart/releases/tag/3.15.4) | 2026-12-27 | Thu tiền, phí giao và giỏ hàng luôn khớp với đơn |
 | [S-Cart 3.15.3](https://github.com/gp247-official/s-cart/releases/tag/3.15.3) | 2026-12-27 | Tiền, thuế và tồn kho trong đơn hàng chính xác hơn |
 | [S-Cart 3.15.2](https://github.com/gp247-official/s-cart/releases/tag/3.15.2) | 2026-12-27 | Quyền giữa các cửa hàng chặt chẽ hơn; kiểm lại giao hàng, thanh toán lúc đặt hàng |
@@ -232,11 +217,13 @@ Lỗi của PHP và web server do chính nhà phát hành của chúng vá, khô
 
 ## Thư viện bên thứ ba
 Lỗi của thư viện mà GP247 dùng (Livewire, Symfony…) do chính nhà phát hành thư viện vá; GP247 nâng mức tối thiểu khi cần.
-Với lỗi của Livewire và symfony/mime, mã của GP247 không dùng tính năng bị ảnh hưởng, nhưng plugin bên thứ ba có thể dùng — vẫn nên
-cập nhật cả bộ.
+Lỗi Livewire GHSA-cj62-77f8-5j8p ảnh hưởng trực tiếp tới S-Cart: trang cửa hàng và trang quản trị đều có danh sách phân trang bằng Livewire —
+hãy cập nhật ngay. Với lỗi của symfony/mime và lỗi Livewire cũ (GHSA-mhf7-xp6r-6qrc), mã của GP247 không dùng tính năng bị ảnh hưởng, nhưng
+plugin bên thứ ba có thể dùng — vẫn nên cập nhật cả bộ.
 
 | Sự cố | Mức độ | Đã vá ở |
 | --- | --- | --- |
+| **Livewire** — chạy mã từ xa trên máy chủ (GHSA-cj62-77f8-5j8p) | Nghiêm trọng | livewire/livewire 4.4.14 (core 3.28.2 yêu cầu bản này) |
 | **symfony/routing** — URL tạo ra có thể trỏ sang host khác (CVE-2026-133746, CVE-2026-133754) | Chưa công bố | symfony/routing 7.4.24 · 8.1.12 |
 | **symfony/http-kernel** — URL của `asset()` có thể đi theo header chuyển tiếp không tin cậy (CVE-2026-133743) | Chưa công bố | symfony/http-kernel 7.4.24 · 8.1.12 |
 | **symfony/mailer** — mail có thể gửi không mã hoá khi bị chặn giữa đường (CVE-2026-133751, CVE-2026-133755) | Chưa công bố | symfony/mailer 7.4.24 · 8.1.12 |
@@ -247,6 +234,8 @@ cập nhật cả bộ.
 **Cần làm gì**
 - **Cập nhật:** `composer update`, rồi kiểm bằng `composer show livewire/livewire "symfony/*"`.
 - **Kiểm mọi thư viện cùng lúc:** `composer audit` liệt kê các thư viện trong site đang có lỗi đã công bố.
+- **Nghi site đã bị tấn công trước khi cập nhật:** đổi khoá và mật khẩu đã lưu (cơ sở dữ liệu, mail, cổng thanh toán) — xem
+  [Cập nhật và xử lý sự cố](../security/security-updates-and-incidents_vi.md).
 
 ## Báo lỗ hổng bảo mật
 Phát hiện lỗ hổng, vui lòng gửi email tới **support@gp247.net** — **không** mở issue công khai trên GitHub để tránh lộ lỗi

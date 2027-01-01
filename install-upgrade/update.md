@@ -33,14 +33,15 @@ site uses:
 ```bash
 php artisan gp247:info
 
-composer update gp247/core gp247/front gp247/shop gp247/mcp    # S-Cart
-composer update gp247/core gp247/front                         # GP247 CMS (core + front)
-composer update gp247/core                                     # core only
+composer update gp247/core gp247/front gp247/shop gp247/mcp -W    # S-Cart
+composer update gp247/core gp247/front -W                         # GP247 CMS (core + front)
+composer update gp247/core -W                                     # core only
 
 php artisan gp247:update
 php artisan gp247:info
 ```
 
+- **`-W` at the end of the command** also updates the libraries the GP247 packages need (Livewire, Symfony…). Without it, Composer may keep the old versions and report no error.
 - **`composer update` only replaces code in `vendor/`** — it does not touch the database yet.
 - **`gp247:update` applies the changes to the site** — converts data, updates configuration, refreshes the cache. You never have
   to run `php artisan migrate` yourself.
@@ -74,10 +75,10 @@ php artisan gp247:info
 
    | Your site | Command |
    | --- | --- |
-   | S-Cart (core + front + shop + mcp) | `composer update gp247/core gp247/front gp247/shop gp247/mcp` |
-   | GP247 CMS (core + front) | `composer update gp247/core gp247/front` |
-   | Core + front + shop (no mcp) | `composer update gp247/core gp247/front gp247/shop` |
-   | Core only | `composer update gp247/core` |
+   | S-Cart (core + front + shop + mcp) | `composer update gp247/core gp247/front gp247/shop gp247/mcp -W` |
+   | GP247 CMS (core + front) | `composer update gp247/core gp247/front -W` |
+   | Core + front + shop (no mcp) | `composer update gp247/core gp247/front gp247/shop -W` |
+   | Core only | `composer update gp247/core -W` |
 
    Composer lists the packages whose version changed.
 
@@ -114,7 +115,7 @@ The Docker setup ships with the S-Cart source. Run the same commands inside the 
 `-f docker-compose.prod.yml` after `docker compose`):
 
 ```bash
-docker compose exec app composer update gp247/core gp247/front gp247/shop gp247/mcp
+docker compose exec app composer update gp247/core gp247/front gp247/shop gp247/mcp -W
 docker compose exec app php artisan gp247:update
 docker compose exec app php artisan gp247:info
 docker compose restart queue scheduler
@@ -293,4 +294,4 @@ tokens other than `core-public`, `front-public`).
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-23 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2027-01-01 · ✍️ **Author:** GP247</sub>

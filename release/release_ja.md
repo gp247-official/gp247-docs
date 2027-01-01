@@ -4,14 +4,14 @@
 
 ## はじめに
 このページは S-Cart（3.x 系）の**サイト運営者・管理者**向けです。各リリースの新機能、推奨バージョン、更新方法がわかります。
-最新リリース: **S-Cart 3.19.1**（2027-01-01）。
+最新リリース: **S-Cart 3.19.2**（2027-01-01）。
 
 ## 推奨バージョン
 `php artisan gp247:info`（または `composer show "gp247/*"`）を実行し、各行を **推奨最低バージョン** の列と比べます。
 
 | パッケージ | 推奨最低バージョン | 最新 |
 | --- | --- | --- |
-| gp247/core | **3.28.1** | 3.28.1 |
+| gp247/core | **3.28.2** | 3.28.2 |
 | gp247/front | **3.18.3** | 3.18.3 |
 | gp247/shop | **3.21.1** | 3.21.1 |
 | gp247/mcp | **2.2.1** | 2.2.1 |
@@ -48,7 +48,7 @@
 
 **手順 2 —** コードを更新します。
 ```bash
-composer update gp247/core gp247/front gp247/shop gp247/mcp
+composer update gp247/core gp247/front gp247/shop gp247/mcp -W
 ```
 S-Cart 3.5.0 より前にインストールしたサイトにはまだ MCP サーバーがありません。上のコマンドの代わりに `composer require gp247/mcp -W` を 1 回実行してください。
 
@@ -64,6 +64,17 @@ php artisan gp247:update
 
 ## リリース一覧
 新しい順です。*x.**Y*** リリースは新機能を含み、*x.y.**Z*** リリースは不具合の修正のみです。
+
+### S-Cart 3.19.2 — 2027-01-01
+ストアフロントと管理画面の両方で使われている Livewire ライブラリの修正です。**すべてのサイトで今すぐ更新してください。**
+
+**🛡️ サードパーティライブラリ:** Livewire — [詳細](#サードパーティライブラリ)。**今すぐの更新をおすすめします。**
+
+**📋 更新時の対応**
+- `composer update gp247/core gp247/front gp247/shop gp247/mcp -W` の後に `php artisan gp247:update` を実行してください。Livewire も更新するには、**末尾の `-W` が必須です**
+- `composer show livewire/livewire` で確認し、**4.4.14** 以上であることを確かめてください
+
+<sub>含まれるパッケージ: core 3.28.2 · front 3.18.3 · shop 3.21.1 · mcp 2.2.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.19.2)</sub>
 
 ### S-Cart 3.19.1 — 2027-01-01
 価格を非表示にしているストアと、お客様・管理者のアカウントに関する修正リリースです。**今すぐの更新をおすすめします。**
@@ -150,36 +161,10 @@ php artisan gp247:update
 
 <sub>含まれるパッケージ: core 3.26.0 · front 3.18.0 · shop 3.19.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.17.0)</sub>
 
-### S-Cart 3.16.0 — 2026-12-28
-**パスワードを変更すると他のすべての端末からログアウト。注文確定時のキャプチャで迷惑注文を防止します。** お早めの更新をおすすめします。
-
-**✨ 新機能**
-- **パスワード変更で他のすべての端末からログアウト** — 漏えいが疑われるとき、顧客も管理者もすぐにアカウントを取り戻せます。以前の再設定リンクも無効になります
-  （[ドキュメント](../security/security-accounts-and-access_ja.md)）
-- **注文確定時のキャプチャ** — 購入手続きでキャプチャを有効にすると、ボットは迷惑注文を作成できません
-- **スタッフの編集内容をより安全に** — ページ、商品、バナーの書式設定はこれまでどおり。埋め込みコードを追加できるのは Administrator のみです
-- **アップロード画像に撮影場所を残さない** — スマートフォンの写真から GPS と端末情報を取り除きます。画質は変わりません
-- **権限に応じた管理画面ホーム** — 注文、顧客、売上は、対応する画面を開けるスタッフにのみ表示されます
-- **開発者向け：** `StaffHtml`、`RichHtmlCleaner`、`ImageMetadata` と設定キー `gp247-config.admin.home_block_screens` をプラグインから利用できます
-
-**🔧 改善:** アカウント関連のフォームは連続送信を制限し、アカウントの有無を知らせません。操作ログは即時保存のスイッチも記録し、削除と入力内容の閲覧は
-Administrator のみ可能です。メール認証を有効にしていても顧客はログアウトでき、メール内のリンクは常に機能します
-
-**📋 更新時の対応**
-- `composer update` の後に `php artisan gp247:update` を実行
-- *（SMTP・TLS でメールを送信している場合）* テストメールを送信してください。TLS に対応していないメールサーバーは、暗号化せずに送信する代わりにエラーになります
-  （[ドキュメント](../system/mail-system_ja.md)）
-- *（マルチストアのサイト）* 内部ネットワークのメールサーバーを使うストアは、サイトのメール設定に切り替わります
-- HTML タイプのレイアウトブロックと新しい埋め込みコード（地図、スクリプト）は、Administrator が保存する必要があります
-- *（REST API を使う独自アプリがある場合）* 顧客はプロフィール API でメールアドレスとグループを変更できなくなりました
-- *（該当するプラグイン・テーマを利用している場合）* ProductRating 1.2.3、GoogleCaptcha 2.1.5、GP247EC 1.0.10、GP247MKP 1.1.12 に更新してください
-- *（マーケットプレイス）* MultiVendor 1.2.0 に更新し、`php artisan gp247:vendor-clean-content` で整理が必要な過去の出店者コンテンツを確認してください
-
-<sub>含まれるパッケージ: core 3.25.0 · front 3.17.0 · shop 3.18.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.16.0)</sub>
-
 ### 以前のリリース
 | リリース | 日付 | 概要 |
 | --- | --- | --- |
+| [S-Cart 3.16.0](https://github.com/gp247-official/s-cart/releases/tag/3.16.0) | 2026-12-28 | パスワード変更で他のすべてのデバイスをログアウト。注文時の captcha で迷惑注文を防止 |
 | [S-Cart 3.15.4](https://github.com/gp247-official/s-cart/releases/tag/3.15.4) | 2026-12-27 | 入金額・送料・カートが常に注文と一致 |
 | [S-Cart 3.15.3](https://github.com/gp247-official/s-cart/releases/tag/3.15.3) | 2026-12-27 | 注文の金額・税・在庫の計算がより正確に |
 | [S-Cart 3.15.2](https://github.com/gp247-official/s-cart/releases/tag/3.15.2) | 2026-12-27 | ストア間の権限を強化；注文時に配送と支払いを再確認 |
@@ -233,11 +218,13 @@ PHP と Web サーバーの不具合は GP247 のリリースではなく各提�
 
 ## サードパーティライブラリ
 GP247 が使うライブラリ（Livewire、Symfony など）の不具合は各ライブラリの提供元が修正します。必要に応じて GP247 は最低バージョンを引き上げます。
-Livewire と symfony/mime の件で影響を受ける機能は GP247 のコードでは使っていませんが、サードパーティのプラグインが使う場合があります。
-パッケージ一式の更新をおすすめします。
+Livewire の GHSA-cj62-77f8-5j8p は S-Cart に直接影響します。ストアフロントと管理画面のどちらにも、Livewire でページ分割する一覧があります。今すぐ更新してください。
+symfony/mime の件と以前の Livewire の件（GHSA-mhf7-xp6r-6qrc）で影響を受ける機能は GP247 のコードでは使っていませんが、サードパーティのプラグインが使う
+場合があります。パッケージ一式の更新をおすすめします。
 
 | 問題 | 深刻度 | 修正済みのバージョン |
 | --- | --- | --- |
+| **Livewire** — サーバー上でのリモートコード実行（GHSA-cj62-77f8-5j8p） | 緊急 | livewire/livewire 4.4.14（core 3.28.2 で必須） |
 | **symfony/routing** — 生成した URL が別のホストを指す場合がある（CVE-2026-133746、CVE-2026-133754） | 未公表 | symfony/routing 7.4.24 · 8.1.12 |
 | **symfony/http-kernel** — `asset()` の URL が信頼できない転送ヘッダーに従う場合がある（CVE-2026-133743） | 未公表 | symfony/http-kernel 7.4.24 · 8.1.12 |
 | **symfony/mailer** — 中間者がいるとメールが暗号化されずに送られる場合がある（CVE-2026-133751、CVE-2026-133755） | 未公表 | symfony/mailer 7.4.24 · 8.1.12 |
@@ -248,6 +235,8 @@ Livewire と symfony/mime の件で影響を受ける機能は GP247 のコー�
 **対応方法**
 - **更新:** `composer update` を実行し、`composer show livewire/livewire "symfony/*"` で確認します。
 - **すべてのライブラリをまとめて確認:** `composer audit` で、公開済みの問題があるライブラリを一覧できます。
+- **更新前に攻撃を受けた疑いがある場合:** 保存済みのキーとパスワード（データベース、メール、決済サービス）を変更してください。
+  [更新とインシデント対応](../security/security-updates-and-incidents_ja.md)を参照。
 
 ## 脆弱性の報告
 脆弱性を見つけた場合は、**support@gp247.net** へメールでお知らせください。修正版の公開前に問題が広まらないよう、GitHub の公開 Issue は

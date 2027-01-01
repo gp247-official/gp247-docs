@@ -33,14 +33,15 @@ flowchart LR
 ```bash
 php artisan gp247:info
 
-composer update gp247/core gp247/front gp247/shop gp247/mcp    # S-Cart
-composer update gp247/core gp247/front                         # GP247 CMS（core + front）
-composer update gp247/core                                     # core のみ
+composer update gp247/core gp247/front gp247/shop gp247/mcp -W    # S-Cart
+composer update gp247/core gp247/front -W                         # GP247 CMS（core + front）
+composer update gp247/core -W                                     # core のみ
 
 php artisan gp247:update
 php artisan gp247:info
 ```
 
+- **コマンド末尾の `-W`** は、GP247 のパッケージが必要とするライブラリ（Livewire、Symfony など）も一緒に更新します。付けないと、Composer はエラーを出さずに古いバージョンを残すことがあります。
 - **`composer update` が変えるのは `vendor/` 内のコードだけ** — データベースにはまだ触れません。
 - **変更をサイトに適用するのは `gp247:update`** — データの変換、設定の更新、キャッシュの再作成を行います。
   `php artisan migrate` を自分で実行する必要は一切ありません。
@@ -74,10 +75,10 @@ php artisan gp247:info
 
    | お使いのサイト | コマンド |
    | --- | --- |
-   | S-Cart（core + front + shop + mcp） | `composer update gp247/core gp247/front gp247/shop gp247/mcp` |
-   | GP247 CMS（core + front） | `composer update gp247/core gp247/front` |
-   | core + front + shop（mcp なし） | `composer update gp247/core gp247/front gp247/shop` |
-   | core のみ | `composer update gp247/core` |
+   | S-Cart（core + front + shop + mcp） | `composer update gp247/core gp247/front gp247/shop gp247/mcp -W` |
+   | GP247 CMS（core + front） | `composer update gp247/core gp247/front -W` |
+   | core + front + shop（mcp なし） | `composer update gp247/core gp247/front gp247/shop -W` |
+   | core のみ | `composer update gp247/core -W` |
 
    Composer が、バージョンが変わったパッケージの一覧を表示します。
 
@@ -114,7 +115,7 @@ Docker 一式は S-Cart のソースコードに含まれています。同じ�
 `docker compose` の後に `-f docker-compose.prod.yml` を付けます）。
 
 ```bash
-docker compose exec app composer update gp247/core gp247/front gp247/shop gp247/mcp
+docker compose exec app composer update gp247/core gp247/front gp247/shop gp247/mcp -W
 docker compose exec app php artisan gp247:update
 docker compose exec app php artisan gp247:info
 docker compose restart queue scheduler
@@ -292,4 +293,4 @@ php artisan gp247:ext-update --local --type=plugin --key=InOut       # または
 
 ---
 
-<sub>📅 **最終更新:** 2026-11-23 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2027-01-01 · ✍️ **作成者 (Author):** GP247</sub>

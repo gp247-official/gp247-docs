@@ -31,14 +31,15 @@ flowchart LR
 ```bash
 php artisan gp247:info
 
-composer update gp247/core gp247/front gp247/shop gp247/mcp    # S-Cart
-composer update gp247/core gp247/front                         # GP247 CMS (core + front)
-composer update gp247/core                                     # chỉ core
+composer update gp247/core gp247/front gp247/shop gp247/mcp -W    # S-Cart
+composer update gp247/core gp247/front -W                         # GP247 CMS (core + front)
+composer update gp247/core -W                                     # chỉ core
 
 php artisan gp247:update
 php artisan gp247:info
 ```
 
+- **`-W` ở cuối lệnh** cập nhật luôn thư viện mà gói GP247 cần (Livewire, Symfony…). Thiếu `-W`, Composer có thể giữ bản cũ mà không báo lỗi.
 - **`composer update` chỉ thay code trong `vendor/`** — chưa đụng tới cơ sở dữ liệu.
 - **`gp247:update` mới áp thay đổi vào site** — chuyển đổi dữ liệu, cập nhật cấu hình, làm mới cache. Bạn không bao giờ phải tự
   chạy `php artisan migrate`.
@@ -72,10 +73,10 @@ php artisan gp247:info
 
    | Site của bạn | Lệnh |
    | --- | --- |
-   | S-Cart (core + front + shop + mcp) | `composer update gp247/core gp247/front gp247/shop gp247/mcp` |
-   | GP247 CMS (core + front) | `composer update gp247/core gp247/front` |
-   | Core + front + shop (không có mcp) | `composer update gp247/core gp247/front gp247/shop` |
-   | Chỉ core | `composer update gp247/core` |
+   | S-Cart (core + front + shop + mcp) | `composer update gp247/core gp247/front gp247/shop gp247/mcp -W` |
+   | GP247 CMS (core + front) | `composer update gp247/core gp247/front -W` |
+   | Core + front + shop (không có mcp) | `composer update gp247/core gp247/front gp247/shop -W` |
+   | Chỉ core | `composer update gp247/core -W` |
 
    Composer in danh sách gói vừa đổi phiên bản.
 
@@ -110,7 +111,7 @@ Kết quả giống [các bước](#các-bước) chuẩn; mỗi mục dưới �
 Bộ Docker có sẵn trong mã nguồn S-Cart. Chạy cùng lệnh, bên trong container `app` (máy chủ thật thêm `-f docker-compose.prod.yml` sau `docker compose`):
 
 ```bash
-docker compose exec app composer update gp247/core gp247/front gp247/shop gp247/mcp
+docker compose exec app composer update gp247/core gp247/front gp247/shop gp247/mcp -W
 docker compose exec app php artisan gp247:update
 docker compose exec app php artisan gp247:info
 docker compose restart queue scheduler
@@ -281,4 +282,4 @@ thể lỗi.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-23 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2027-01-01 · ✍️ **Tác giả (Author):** GP247</sub>

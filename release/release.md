@@ -4,14 +4,14 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.19.1** (2027-01-01).
+and how to update. Latest release: **S-Cart 3.19.2** (2027-01-01).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.28.1** | 3.28.1 |
+| gp247/core | **3.28.2** | 3.28.2 |
 | gp247/front | **3.18.3** | 3.18.3 |
 | gp247/shop | **3.21.1** | 3.21.1 |
 | gp247/mcp | **2.2.1** | 2.2.1 |
@@ -48,7 +48,7 @@ Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each lin
 
 **Step 2 —** Update the code:
 ```bash
-composer update gp247/core gp247/front gp247/shop gp247/mcp
+composer update gp247/core gp247/front gp247/shop gp247/mcp -W
 ```
 A site installed before S-Cart 3.5.0 has no MCP server yet: run `composer require gp247/mcp -W` once instead of the command above.
 
@@ -64,6 +64,17 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.19.2 — 2027-01-01
+A patch for the Livewire library, used by both the storefront and the admin area. **Every site should update now.**
+
+**🛡️ Third-party libraries:** Livewire — [details](#third-party-libraries). **Update now.**
+
+**📋 To do when updating**
+- Run `composer update gp247/core gp247/front gp247/shop gp247/mcp -W`, then `php artisan gp247:update`; **the `-W` at the end is required** for Livewire to be updated too
+- Check with `composer show livewire/livewire`: it must be **4.4.14** or later
+
+<sub>Includes core 3.28.2 · front 3.18.3 · shop 3.21.1 · mcp 2.2.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.19.2)</sub>
 
 ### S-Cart 3.19.1 — 2027-01-01
 Fixes for stores that hide their prices and for customer and administrator accounts. **Update now.**
@@ -150,36 +161,10 @@ a license is kept when the plugin store does not answer
 
 <sub>Includes core 3.26.0 · front 3.18.0 · shop 3.19.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.17.0)</sub>
 
-### S-Cart 3.16.0 — 2026-12-28
-**A changed password signs every other device out; a captcha stops junk orders at checkout.** Update as soon as you can.
-
-**✨ New**
-- **A changed password signs every other device out** — customers and administrators take their account back at once when they suspect a leak; older
-  password-reset links stop working too ([docs](../security/security-accounts-and-access.md))
-- **Captcha when the order is placed** — with the captcha on for the checkout, bots cannot create junk orders
-- **Safer content from your staff** — staff format pages, products and banners as before; only an Administrator can add embed code
-- **Uploaded photos carry no location** — GPS and device details are removed from phone photos, with no loss of quality
-- **Admin home page by permission** — staff see orders, customers and revenue only when they may open the matching screen
-- **For developers:** `StaffHtml`, `RichHtmlCleaner`, `ImageMetadata` and the key `gp247-config.admin.home_block_screens` are available to plugins
-
-**🔧 Improvements:** account forms limit repeated requests and never tell who has an account; the operation log records switches saved at once, and only
-Administrators delete it or see what was typed; with email verification on, customers can still sign out and the link in the mail always works
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update`
-- *(Mail by SMTP with TLS)* send a test mail: a mail server without TLS now reports an error instead of sending unencrypted
-  ([docs](../system/mail-system.md))
-- *(Multi-store site)* a store that uses a mail server inside the internal network switches to the site mail
-- HTML layout blocks and new embed code (maps, scripts) now have to be saved by an Administrator
-- *(Own app on the REST API)* customers no longer change their email or group through the profile API
-- *(If you use them)* update to ProductRating 1.2.3, GoogleCaptcha 2.1.5, GP247EC 1.0.10, GP247MKP 1.1.12
-- *(Marketplace)* update to MultiVendor 1.2.0, then run `php artisan gp247:vendor-clean-content` to see which older vendor content needs cleaning
-
-<sub>Includes core 3.25.0 · front 3.17.0 · shop 3.18.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.16.0)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.16.0](https://github.com/gp247-official/s-cart/releases/tag/3.16.0) | 2026-12-28 | A password change signs out every other device; a captcha stops junk orders at checkout |
 | [S-Cart 3.15.4](https://github.com/gp247-official/s-cart/releases/tag/3.15.4) | 2026-12-27 | Payments, delivery fees and the cart always match the order |
 | [S-Cart 3.15.3](https://github.com/gp247-official/s-cart/releases/tag/3.15.3) | 2026-12-27 | More accurate money, tax and stock in orders |
 | [S-Cart 3.15.2](https://github.com/gp247-official/s-cart/releases/tag/3.15.2) | 2026-12-27 | Tighter permissions between stores; delivery and payment checked again at checkout |
@@ -233,11 +218,13 @@ Flaws in PHP and the web server are fixed by their own vendors, not by a GP247 r
 
 ## Third-party libraries
 Flaws in libraries GP247 uses (Livewire, Symfony…) are fixed by their own maintainers; GP247 raises its minimum when needed.
-For the Livewire and symfony/mime flaws, GP247's own code does not use the affected features, but third-party plugins may — update
-the whole set anyway.
+The Livewire flaw GHSA-cj62-77f8-5j8p affects S-Cart directly: the storefront and the admin area both have lists paged by Livewire — update
+now. For the symfony/mime flaw and the older Livewire one (GHSA-mhf7-xp6r-6qrc), GP247's own code does not use the affected features, but
+third-party plugins may — update the whole set anyway.
 
 | Issue | Severity | Fixed in |
 | --- | --- | --- |
+| **Livewire** — remote code execution on the server (GHSA-cj62-77f8-5j8p) | Critical | livewire/livewire 4.4.14 (required by core 3.28.2) |
 | **symfony/routing** — generated URLs could point to another host (CVE-2026-133746, CVE-2026-133754) | Not published | symfony/routing 7.4.24 · 8.1.12 |
 | **symfony/http-kernel** — `asset()` URLs could follow untrusted forwarded headers (CVE-2026-133743) | Not published | symfony/http-kernel 7.4.24 · 8.1.12 |
 | **symfony/mailer** — mail could be sent unencrypted under a man-in-the-middle (CVE-2026-133751, CVE-2026-133755) | Not published | symfony/mailer 7.4.24 · 8.1.12 |
@@ -248,6 +235,8 @@ the whole set anyway.
 **What to do**
 - **Update:** `composer update`, then check with `composer show livewire/livewire "symfony/*"`.
 - **Check every library at once:** `composer audit` lists the libraries on your site that have a published flaw.
+- **If you think the site was attacked before the update:** change the stored keys and passwords (database, mail, payment gateways) — see
+  [Updates and incidents](../security/security-updates-and-incidents.md).
 
 ## Reporting a vulnerability
 If you find a vulnerability, please email **support@gp247.net** — **do not** open a public GitHub issue, so the problem is not
