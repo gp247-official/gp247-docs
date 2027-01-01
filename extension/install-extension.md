@@ -148,6 +148,7 @@ Steps:
 2. The extension's `public/` folder (css/js/images) **does not need copying by hand**: when you click **Install** in
    step 4, GP247 copies it to `public/GP247/Plugins/<ExtensionName>` (or `public/GP247/Templates/<ExtensionName>`).
    Since the 2026-09-27 update; older versions still need the manual copy.
+   From gp247/core 3.28.3, PHP files and server configuration files (`.htaccess`, `.user.ini`…) in that folder are not copied: it is for static files only.
 
 3. In admin, open the **Plugin** (or **Template**) menu. The extension you just copied will **appear
    automatically** in the list (GP247 scans the folder to detect it). It is in the **not-installed** state.
@@ -433,4 +434,4 @@ flowchart TD
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-22 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2027-01-01 · ✍️ **Author:** GP247</sub>

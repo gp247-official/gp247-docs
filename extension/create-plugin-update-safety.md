@@ -134,7 +134,8 @@ public function update(?string $fromVersion = null)
 ### Rule 4 — Never store user files inside the plugin folder
 
 Images and files customers upload go in `storage/` or the shared `public/GP247/…` area. The plugin's own `public/` folder only
-holds assets shipped with the release (css, js, interface images).
+holds assets shipped with the release (css, js, interface images). From gp247/core 3.28.3, PHP files (`.php`, `.phtml`, `.phar`…) and server
+configuration files (`.htaccess`, `.user.ini`, `web.config`…) in it are not copied to the web folder; the log names the files left out. Serve PHP through a route of the plugin.
 
 ### Rule 5 — `requireCore` and `minUpdateFrom`
 
@@ -287,4 +288,4 @@ config(['Plugins/Other.my_provider' => \App\GP247\Plugins\MyPlugin\MyAdapter::cl
 
 ---
 
-<sub>📅 **Last updated:** 2026-11-17 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2027-01-01 · ✍️ **Author:** GP247</sub>

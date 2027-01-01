@@ -176,20 +176,29 @@ Mục này chặn việc tải trực tiếp các file nhạy cảm (`.env`, log
 - **Document root phải trỏ vào thư mục `public/`** của site, không phải thư mục gốc dự án. Mọi thứ ngoài `public/` (gồm `.env`, `storage/`, `vendor/`) khi đó không truy cập được từ web.
 - **Shared hosting chỉ có `public_html`**: đặt mã nguồn ngoài `public_html`, chỉ đưa nội dung `public/` vào `public_html`; hoặc đổi document root của tên miền sang `…/public` trong bảng điều khiển.
 - **Quyền ghi**: chỉ `storage/` và `bootstrap/cache/` cần ghi (thêm `app/GP247/`, `public/GP247/` nếu cài plugin qua trang quản trị). Không đặt `777` cho cả site.
-- **Không chạy PHP trong thư mục tải lên**: `/storage` chỉ chứa ảnh và tài liệu. S-Cart 3.15.2 trở đi có sẵn luật này trong `public/.htaccess` (Apache, LiteSpeed)
-  và cấu hình nginx của bộ Docker. Site cài trước đó tự thêm một lần: nginx đặt **trước** khối `location ~ \.php$`, Apache đặt ngay sau dòng `RewriteEngine On`.
+- **Chỉ `index.php` được chạy PHP**: thư mục tải lên (`/storage`) và file tĩnh của plugin, giao diện (`/GP247`, `/vendor`) chỉ chứa ảnh, tài liệu, CSS và JS.
+  S-Cart 3.19.3 trở đi có sẵn các luật này trong `public/.htaccess` (Apache, LiteSpeed) và cấu hình nginx của bộ Docker. Cập nhật bằng Composer không đổi hai file đó,
+  nên site cài trước đó, hoặc tự cấu hình nginx, sửa một lần:
+  - **nginx**: thay dòng `location ~ \.php$ {` bằng `location = /index.php {`, giữ nguyên phần bên trong, rồi thêm khối thứ hai ngay sau đó. Đây cũng là cách
+    [tài liệu Laravel](https://laravel.com/docs/13.x/deployment#nginx) khuyên dùng. Chương trình PHP khác đặt chung trong `public/` sẽ ngừng chạy — hãy cho nó tên miền hoặc khối `location` riêng.
+  - **Apache, LiteSpeed**: đặt dòng này ngay sau `RewriteEngine On`; nó thay cho dòng cũ bắt đầu bằng `RewriteRule ^storage/`.
 
 ```nginx
-location ~* ^/storage/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) {
-    deny all;
+# Chỉ index.php được chạy PHP
+location = /index.php {
+    # giữ các dòng fastcgi_... đang có
+}
+
+location ~ \.ph(p[0-9]?|tml|ar)$ {
+    return 404;
 }
 ```
 
 ```apache
-RewriteRule ^storage/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) - [F,L,NC]
+RewriteRule ^(?:storage|GP247|vendor)/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) - [F,L,NC]
 ```
 
-- **Kiểm thư mục tải lên**: `find storage/app/public -iname "*.php*" -o -iname "*.pht*" -o -iname "*.phar*"` phải không ra tệp nào. Có tệp `.php` lạ — coi như site có thể đã bị xâm nhập, làm theo [Cập nhật và xử lý sự cố](./security-updates-and-incidents_vi.md).
+- **Kiểm các thư mục này**: `find storage/app/public public/GP247 public/vendor -iname "*.php*" -o -iname "*.pht*" -o -iname "*.phar*"` phải không ra tệp nào. Có tệp `.php` lạ — coi như site có thể đã bị xâm nhập, làm theo [Cập nhật và xử lý sự cố](./security-updates-and-incidents_vi.md).
 - **Kiểm tra nhanh**: mở `https://ten-mien-cua-ban/.env` trong trình duyệt. Kết quả đúng là **lỗi 404 hoặc 403**. Nếu thấy nội dung file — sửa document root ngay và đổi mọi mật khẩu trong file.
 
 ## Cài mã nguồn cho production
@@ -207,7 +216,7 @@ Bộ Docker của S-Cart có sẵn vài lớp bảo vệ cho production:
 
 - **`docker-compose.prod.yml` ghim** `APP_ENV=production` và `APP_DEBUG=false` cho mọi dịch vụ PHP, không phụ thuộc `.env` trên máy.
 - **Từ chối khởi động** khi còn mật khẩu mẫu của `.env.example` (`DB_PASSWORD=password`, `SC_DOCKER_DB_ROOT_PASSWORD=change_me_root` khi dùng MySQL đóng gói).
-- **nginx chặn file ẩn** (`.env`, `.git`) và thư mục nội bộ; PHP tắt các tính năng không dùng.
+- **nginx chỉ chạy `index.php`**, chặn file ẩn (`.env`, `.git`) và thư mục nội bộ; PHP tắt các tính năng không dùng.
 - **Header bảo mật của trang do GP247 gửi** — nginx của bộ chỉ thêm `X-Content-Type-Options` cho file tĩnh, nên bật / tắt trên màn [Header bảo mật](#header-bảo-mật) có tác dụng thật. Đã tự sửa `default.conf` thì gộp thay đổi này khi cập nhật.
 
 Phần bạn làm: đặt **HTTPS ở proxy phía trước** container (nginx trong bộ chỉ nghe cổng 80), đổi mọi mật khẩu mẫu, cập nhật image theo
@@ -282,4 +291,4 @@ Làm lần lượt; mỗi bước có kết quả đúng để đối chiếu.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-27 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2027-01-01 · ✍️ **Tác giả (Author):** GP247</sub>

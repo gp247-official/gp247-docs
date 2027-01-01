@@ -176,20 +176,29 @@ This section stops sensitive files (`.env`, logs, backups) from being downloaded
 - **The document root must point to the site's `public/` folder**, not the project root. Everything outside `public/` (including `.env`, `storage/`, `vendor/`) is then not reachable from the web.
 - **Shared hosting with only `public_html`**: put the code outside `public_html` and copy only the contents of `public/` into `public_html`; or change the domain's document root to `…/public` in the control panel.
 - **Write permissions**: only `storage/` and `bootstrap/cache/` need write access (plus `app/GP247/` and `public/GP247/` if you install plugins from the admin). Do not set `777` on the whole site.
-- **Never run PHP in the upload folder**: `/storage` only holds pictures and documents. From S-Cart 3.15.2 this rule comes with `public/.htaccess` (Apache, LiteSpeed)
-  and the nginx configuration of the Docker setup. Sites installed earlier add it once: in nginx **before** the `location ~ \.php$` block, in Apache right after the `RewriteEngine On` line.
+- **Only `index.php` may run PHP**: the upload folder (`/storage`) and the static files of plugins and templates (`/GP247`, `/vendor`) only hold pictures, documents, CSS and JS.
+  From S-Cart 3.19.3 these rules come with `public/.htaccess` (Apache, LiteSpeed) and the nginx configuration of the Docker setup. Updating with Composer does not change
+  these two files, so sites installed earlier, or with their own nginx configuration, change them once:
+  - **nginx**: replace the line `location ~ \.php$ {` with `location = /index.php {`, keep what is inside, and add the second block right after it. This is also what the
+    [Laravel documentation](https://laravel.com/docs/13.x/deployment#nginx) recommends. Another PHP program placed in the same `public/` folder stops working — give it its own domain or `location`.
+  - **Apache, LiteSpeed**: put the line right after `RewriteEngine On`; it replaces the older line that starts with `RewriteRule ^storage/`.
 
 ```nginx
-location ~* ^/storage/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) {
-    deny all;
+# Only the front controller runs PHP
+location = /index.php {
+    # keep the fastcgi_... lines you already have
+}
+
+location ~ \.ph(p[0-9]?|tml|ar)$ {
+    return 404;
 }
 ```
 
 ```apache
-RewriteRule ^storage/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) - [F,L,NC]
+RewriteRule ^(?:storage|GP247|vendor)/.*\.(?:php\d*|phtml|pht|phps|phar)(?:[./]|$) - [F,L,NC]
 ```
 
-- **Check the upload folder**: `find storage/app/public -iname "*.php*" -o -iname "*.pht*" -o -iname "*.phar*"` must list nothing. An unknown `.php` file means the site may have been compromised — follow [Updates and incidents](./security-updates-and-incidents.md).
+- **Check these folders**: `find storage/app/public public/GP247 public/vendor -iname "*.php*" -o -iname "*.pht*" -o -iname "*.phar*"` must list nothing. An unknown `.php` file means the site may have been compromised — follow [Updates and incidents](./security-updates-and-incidents.md).
 - **Quick check**: open `https://your-domain/.env` in a browser. The correct result is a **404 or 403 error**. If you see the file's contents — fix the document root right away and change every password in the file.
 
 ## Installing the code for production
@@ -207,7 +216,7 @@ The S-Cart Docker setup has a few built-in protections for production:
 
 - **`docker-compose.prod.yml` pins** `APP_ENV=production` and `APP_DEBUG=false` for every PHP service, no matter what `.env` on the machine says.
 - **Refuses to start** while the sample passwords from `.env.example` remain (`DB_PASSWORD=password`, `SC_DOCKER_DB_ROOT_PASSWORD=change_me_root` when using the bundled MySQL).
-- **nginx blocks hidden files** (`.env`, `.git`) and internal folders; PHP turns off unused features.
+- **nginx runs only `index.php`** and blocks hidden files (`.env`, `.git`) and internal folders; PHP turns off unused features.
 - **Page security headers come from GP247** — the bundled nginx only adds `X-Content-Type-Options` to static files, so switching headers on the [Security headers](#security-headers) screen really takes effect. If you edited `default.conf` yourself, merge this change when you update.
 
 Your part: put **HTTPS at the proxy in front of** the containers (the bundled nginx only listens on port 80), change every sample password, and update images following
@@ -282,4 +291,4 @@ Do these in order; each step has a correct result to compare against.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-27 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2027-01-01 · ✍️ **Author:** GP247</sub>

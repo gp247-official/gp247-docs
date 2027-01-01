@@ -132,7 +132,8 @@ public function update(?string $fromVersion = null)
 ### Quy tắc 4 — Không lưu file người dùng trong thư mục plugin
 
 Ảnh, file khách tải lên lưu ở `storage/` hoặc khu dữ liệu chung `public/GP247/…`. Thư mục `public/` của plugin chỉ chứa asset đi
-kèm bản phát hành (css, js, ảnh giao diện).
+kèm bản phát hành (css, js, ảnh giao diện). Từ gp247/core 3.28.3, file PHP (`.php`, `.phtml`, `.phar`…) và file cấu hình máy chủ
+(`.htaccess`, `.user.ini`, `web.config`…) trong đó không được chép ra thư mục web; log ghi tên các file bị bỏ qua. Cần chạy PHP thì dùng route của plugin.
 
 ### Quy tắc 5 — `requireCore` và `minUpdateFrom`
 
@@ -284,4 +285,4 @@ config(['Plugins/Kia.my_provider' => \App\GP247\Plugins\MyPlugin\MyAdapter::clas
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-17 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2027-01-01 · ✍️ **Tác giả (Author):** GP247</sub>

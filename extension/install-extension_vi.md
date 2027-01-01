@@ -144,6 +144,7 @@ Các bước:
 2. Thư mục `public/` của extension (chứa css/js/ảnh) **không cần chép tay**: khi bạn bấm **Cài đặt** ở bước 4,
    GP247 tự chép nó sang `public/GP247/Plugins/<TênExtension>` (hoặc `public/GP247/Templates/<TênExtension>`).
    Từ bản cập nhật ngày 2026-09-27; bản cũ hơn cần tự chép như trước.
+   Từ gp247/core 3.28.3, file PHP và file cấu hình máy chủ (`.htaccess`, `.user.ini`…) trong thư mục đó không được chép: nó chỉ dành cho file tĩnh.
 
 3. Vào admin, mở menu **Plugin** (hoặc **Template**). Extension bạn vừa chép sẽ **tự động xuất hiện**
    trong danh sách (GP247 quét thư mục để phát hiện). Nó ở trạng thái **chưa cài**.
@@ -420,4 +421,4 @@ flowchart TD
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-11-22 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2027-01-01 · ✍️ **Tác giả (Author):** GP247</sub>

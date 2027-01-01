@@ -132,7 +132,8 @@ public function update(?string $fromVersion = null)
 ### ルール 4 — ユーザーのファイルをプラグインのフォルダーに保存しない
 
 お客様がアップロードした画像やファイルは、`storage/` または共通のデータ領域 `public/GP247/…` に保存します。プラグインの `public/` フォルダーには、
-リリースに含まれるアセット（css、js、UI 用の画像）だけを置きます。
+リリースに含まれるアセット（css、js、UI 用の画像）だけを置きます。gp247/core 3.28.3 以降、その中の PHP ファイル（`.php`、`.phtml`、`.phar` など）と
+サーバー設定ファイル（`.htaccess`、`.user.ini`、`web.config` など）は Web フォルダーにコピーされず、除外したファイル名がログに記録されます。PHP の処理はプラグインのルートで提供してください。
 
 ### ルール 5 — `requireCore` と `minUpdateFrom`
 
@@ -285,4 +286,4 @@ config(['Plugins/Other.my_provider' => \App\GP247\Plugins\MyPlugin\MyAdapter::cl
 
 ---
 
-<sub>📅 **最終更新:** 2026-11-17 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2027-01-01 · ✍️ **作成者 (Author):** GP247</sub>
