@@ -4,14 +4,14 @@
 
 ## Introduction
 This page is for S-Cart (3.x line) **site owners and operators**: it tells you what each release brings, which version to run
-and how to update. Latest release: **S-Cart 3.19.2** (2027-01-01).
+and how to update. Latest release: **S-Cart 3.19.3** (2027-01-01).
 
 ## Recommended versions
 Run `php artisan gp247:info` (or `composer show "gp247/*"`) and compare each line with the **Recommended minimum** column:
 
 | Package | Recommended minimum | Latest |
 | --- | --- | --- |
-| gp247/core | **3.28.2** | 3.28.2 |
+| gp247/core | **3.28.3** | 3.28.3 |
 | gp247/front | **3.18.3** | 3.18.3 |
 | gp247/shop | **3.21.1** | 3.21.1 |
 | gp247/mcp | **2.2.1** | 2.2.1 |
@@ -64,6 +64,17 @@ Step-by-step details: [Updating GP247 and S-Cart](../install-upgrade/update.md).
 
 ## Releases
 Newest first. An *x.**Y*** release brings new features; an *x.y.**Z*** release only fixes bugs.
+
+### S-Cart 3.19.3 — 2027-01-01
+Stronger protection of the web folder. **Every site should update.**
+
+**🔧 Improvements:** PHP files and server configuration files in the `public/` folder of a plugin or template are no longer copied to the web folder; the nginx of the Docker setup runs only `index.php`; `.htaccess` blocks PHP in `/storage`, `/GP247` and `/vendor`
+
+**📋 To do when updating**
+- Run `composer update gp247/core gp247/front gp247/shop gp247/mcp -W`, then `php artisan gp247:update`
+- *(Sites installed earlier)* Composer does not change your nginx configuration or `public/.htaccess`: change them once, see [Safe production configuration](../security/security-production-config.md)
+
+<sub>Includes core 3.28.3 · front 3.18.3 · shop 3.21.1 · mcp 2.2.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.19.3)</sub>
 
 ### S-Cart 3.19.2 — 2027-01-01
 A patch for the Livewire library, used by both the storefront and the admin area. **Every site should update now.**
@@ -137,33 +148,10 @@ a license is kept when the plugin store does not answer
 
 <sub>Includes core 3.27.0 · front 3.18.1 · shop 3.20.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.18.0)</sub>
 
-### S-Cart 3.17.0 — 2026-12-28
-**Shoppers can pay an order they left unpaid; a new text editor that still receives security fixes.** Update as soon as you can.
-
-**✨ New**
-- **A "Pay now" button for unpaid orders** — a shopper who left the payment page halfway pays that very order, without ordering again
-- **A new text editor** — replaces the old one, which no longer received fixes, with the same buttons; pictures also show in emails and apps
-- **Customers see every amount of an order** — subtotal, tax, delivery, discount and total in the currency of the order; the order list has pages
-- **Checkout keeps what was entered** — a reload stays on the same step with the address and the choices
-- **The cart follows the customer** — signing in by "remember me", sign-up or a password reset keeps the saved cart
-- **For developers:** `$orderResult` and `$order->amountLines()` for templates; the key `gp247-config.front.maintenance_open_routes` keeps a page open during maintenance
-
-**🛡️ Third-party libraries:** the TinyMCE editor was replaced — [details](#third-party-libraries). **Update as soon as you can.**
-
-**🔧 Improvements:** more than the stock is reported right in the cart; a price filter with only "from" works, and a code such as `AB-2-1` finds the right product; payment links stay open during maintenance
-
-**📋 To do when updating**
-- Run `composer update`, then `php artisan gp247:update`
-- *(If you use them)* update to GP247EC 1.0.11, GP247MKP 1.1.13, GoogleCaptcha 2.1.6, MultiVendor 1.2.1
-- *(Own template with an order history page)* add the pagination line, or customers only see their 20 newest orders ([docs](../extension/create-template.md))
-- *(Own nginx configuration)* add `fastcgi_buffer_size 16k;` and `fastcgi_buffers 16 16k;` as in the sample file `docker/nginx/default.conf`
-- Pictures can no longer be pasted or dropped into a text: use the image button
-
-<sub>Includes core 3.26.0 · front 3.18.0 · shop 3.19.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.17.0)</sub>
-
 ### Older releases
 | Release | Date | Summary |
 | --- | --- | --- |
+| [S-Cart 3.17.0](https://github.com/gp247-official/s-cart/releases/tag/3.17.0) | 2026-12-28 | Shoppers can pay an order they left unpaid; a new text editor that still receives security fixes |
 | [S-Cart 3.16.0](https://github.com/gp247-official/s-cart/releases/tag/3.16.0) | 2026-12-28 | A password change signs out every other device; a captcha stops junk orders at checkout |
 | [S-Cart 3.15.4](https://github.com/gp247-official/s-cart/releases/tag/3.15.4) | 2026-12-27 | Payments, delivery fees and the cart always match the order |
 | [S-Cart 3.15.3](https://github.com/gp247-official/s-cart/releases/tag/3.15.3) | 2026-12-27 | More accurate money, tax and stock in orders |

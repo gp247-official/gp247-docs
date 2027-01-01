@@ -4,14 +4,14 @@
 
 ## Giới thiệu
 Trang này dành cho **chủ site và người vận hành** S-Cart (dòng 3.x): cho biết mỗi bản phát hành có gì mới, nên dùng phiên
-bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.19.2** (2027-01-01).
+bản nào và cách cập nhật. Bản mới nhất: **S-Cart 3.19.3** (2027-01-01).
 
 ## Phiên bản nên dùng
 Chạy `php artisan gp247:info` (hoặc `composer show "gp247/*"`) rồi so từng dòng với cột **Tối thiểu khuyến nghị**:
 
 | Package | Tối thiểu khuyến nghị | Mới nhất |
 | --- | --- | --- |
-| gp247/core | **3.28.2** | 3.28.2 |
+| gp247/core | **3.28.3** | 3.28.3 |
 | gp247/front | **3.18.3** | 3.18.3 |
 | gp247/shop | **3.21.1** | 3.21.1 |
 | gp247/mcp | **2.2.1** | 2.2.1 |
@@ -63,6 +63,17 @@ Chi tiết từng bước: [Cập nhật GP247 và S-Cart](../install-upgrade/up
 
 ## Các bản phát hành
 Mới nhất ở trên. Bản *x.**Y*** có tính năng mới; bản *x.y.**Z*** chỉ sửa lỗi.
+
+### S-Cart 3.19.3 — 2027-01-01
+Bản tăng cường bảo vệ thư mục web. **Mọi site nên cập nhật.**
+
+**🔧 Cải thiện:** file PHP và file cấu hình máy chủ trong `public/` của plugin, giao diện không còn được chép ra thư mục web; nginx của bộ Docker chỉ chạy `index.php`; `.htaccess` chặn PHP trong `/storage`, `/GP247`, `/vendor`
+
+**📋 Cần làm khi cập nhật**
+- Chạy `composer update gp247/core gp247/front gp247/shop gp247/mcp -W` rồi `php artisan gp247:update`
+- *(Site đã cài từ trước)* Composer không đổi cấu hình nginx và `public/.htaccess`: sửa một lần theo [Cấu hình production an toàn](../security/security-production-config_vi.md)
+
+<sub>Gồm core 3.28.3 · front 3.18.3 · shop 3.21.1 · mcp 2.2.1 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.19.3)</sub>
 
 ### S-Cart 3.19.2 — 2027-01-01
 Bản vá cho thư viện Livewire mà trang cửa hàng và trang quản trị đều dùng. **Mọi site nên cập nhật ngay.**
@@ -136,33 +147,10 @@ license được giữ khi kho plugin không phản hồi
 
 <sub>Gồm core 3.27.0 · front 3.18.1 · shop 3.20.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.18.0)</sub>
 
-### S-Cart 3.17.0 — 2026-12-28
-**Khách trả tiếp được đơn chưa thanh toán; trình soạn thảo mới còn được vá bảo mật.** Nên cập nhật ngay.
-
-**✨ Mới**
-- **Nút "Thanh toán ngay" cho đơn chưa trả tiền** — khách rời cổng thanh toán giữa chừng vẫn trả được đúng đơn đó, không phải đặt lại
-- **Trình soạn thảo mới** — thay cho bản cũ đã ngừng được vá, các nút giữ nguyên; ảnh trong bài hiện đúng cả ở email và ứng dụng
-- **Khách xem đủ các khoản tiền của đơn** — tạm tính, thuế, phí giao, giảm giá, tổng theo đúng đồng tiền của đơn; danh sách đơn chia trang
-- **Đặt hàng không mất phần đã nhập** — tải lại trang vẫn ở đúng bước với địa chỉ và lựa chọn
-- **Giỏ hàng luôn đi theo khách** — đăng nhập bằng "ghi nhớ", đăng ký hay đặt lại mật khẩu đều giữ giỏ đã lưu
-- **Cho lập trình viên:** `$orderResult`, `$order->amountLines()` cho giao diện; khoá `gp247-config.front.maintenance_open_routes` để giữ trang mở khi bảo trì
-
-**🛡️ Thư viện bên thứ ba:** thay trình soạn thảo TinyMCE — [xem chi tiết](#thư-viện-bên-thứ-ba). **Nên cập nhật ngay.**
-
-**🔧 Cải thiện:** vượt tồn kho được báo ngay ở giỏ; lọc giá chỉ nhập "từ" có tác dụng, tìm mã như `AB-2-1` ra đúng sản phẩm; link trả tiền vẫn mở khi bảo trì
-
-**📋 Cần làm khi cập nhật**
-- Chạy `composer update` rồi `php artisan gp247:update`
-- *(Dùng plugin, giao diện tương ứng)* cập nhật GP247EC 1.0.11, GP247MKP 1.1.13, GoogleCaptcha 2.1.6, MultiVendor 1.2.1
-- *(Giao diện tự viết có trang lịch sử đơn)* thêm dòng phân trang, nếu không khách chỉ thấy 20 đơn mới nhất ([tài liệu](../extension/create-template_vi.md))
-- *(nginx tự cấu hình)* thêm `fastcgi_buffer_size 16k;` và `fastcgi_buffers 16 16k;` như file mẫu `docker/nginx/default.conf`
-- Dán hoặc kéo ảnh vào bài viết không còn được nhận: dùng nút chèn ảnh
-
-<sub>Gồm core 3.26.0 · front 3.18.0 · shop 3.19.0 · mcp 2.2.0 · [GitHub Release](https://github.com/gp247-official/s-cart/releases/tag/3.17.0)</sub>
-
 ### Các bản cũ hơn
 | Bản | Ngày | Tóm tắt |
 | --- | --- | --- |
+| [S-Cart 3.17.0](https://github.com/gp247-official/s-cart/releases/tag/3.17.0) | 2026-12-28 | Khách trả tiếp được đơn chưa thanh toán; trình soạn thảo mới còn được vá bảo mật |
 | [S-Cart 3.16.0](https://github.com/gp247-official/s-cart/releases/tag/3.16.0) | 2026-12-28 | Đổi mật khẩu đăng xuất mọi thiết bị khác; captcha chặn đơn rác lúc đặt hàng |
 | [S-Cart 3.15.4](https://github.com/gp247-official/s-cart/releases/tag/3.15.4) | 2026-12-27 | Thu tiền, phí giao và giỏ hàng luôn khớp với đơn |
 | [S-Cart 3.15.3](https://github.com/gp247-official/s-cart/releases/tag/3.15.3) | 2026-12-27 | Tiền, thuế và tồn kho trong đơn hàng chính xác hơn |
